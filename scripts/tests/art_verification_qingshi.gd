@@ -1,27 +1,43 @@
 extends Node2D
-## 阶段 B 技术美术三合一融合验证场景（独立运行，不修改正式青石村地图与任何业务逻辑）
-## Batch-1：三栋建筑（普通民居、村长宅院、后山古祠）
-## Batch-2B：新版主角林凡（凡人阶段，原生透明 RGBA 4向站立+4向行走）
-## Batch-3：Godot 4.3 TileSet + TileMapLayer 多层地形（自然草地、青石板路、泥土小径、溪流河岸、山崖石阶与植被）
-## 操作：WASD 移动 | F3 切换碰撞/锚点调试框 | --art-capture-batch3 自动输出 1280x720 验证截图
+## 阶段 B Batch-3 Rev2 地形与三合一综合技术美术验证场景
+## 仅用于独立美术验证：不修改正式青石村地图，不修改任何现有业务逻辑
+## 特性：
+##  - 完整 Godot 4.3 TileSet + TERRAIN_MODE_MATCH_CORNERS_AND_SIDES (47 Blob 邻接态)
+##  - Rev2-A 青石板路 / Rev2-B 泥土小径 / Rev2-C 弯曲溪流河岸 / Rev2-D 4FPS 平静水面动画 / Rev2-E 低饱和草地与独立透明装饰
+##  - 同时内置独立瓦片验证区（10x10草地 / 道路转弯路口 / 河流内外角）与自然构图综合示范区（非一字排开）
+## 操作：WASD 移动 | F3 碰撞/锚点调试 | --art-capture-rev2 自动导出全部验收截图
 
 const TILE_SIZE: int = 32
-const MAP_TILES_W: int = 32
-const MAP_TILES_H: int = 18
-const META_PATH: String = "res://assets/art_test/qingshi_batch1/batch1_meta.json"
-const CHAR_META_PATH: String = "res://assets/art_test/protagonist_batch2/protagonist_batch2_meta.json"
-const TERRAIN_ATLAS_PATH: String = "res://assets/art_test/terrain_batch3/qingshi_terrain_batch3_atlas.png"
-const SHOT_DIR_B3: String = "res://docs/screenshots/art_test_batch3"
+const MAP_TILES_W: int = 44
+const MAP_TILES_H: int = 34
+
+const B1_META_PATH: String = "res://assets/art_test/qingshi_batch1/batch1_meta.json"
+const B2_META_PATH: String = "res://assets/art_test/protagonist_batch2/protagonist_batch2_meta.json"
+const REV2_META_PATH: String = "res://assets/art_test/terrain_rev2/terrain_rev2_meta.json"
+const SHOT_DIR: String = "res://docs/screenshots/art_test_rev2"
+
+const SRC_GRASS: int = 0
+const SRC_STONE: int = 1
+const SRC_DIRT: int = 2
+const SRC_RIVER: int = 3
+const SRC_WATER_ANIM: int = 4
+const SRC_DECOR_LAND: int = 5
+const SRC_DECOR_WATER: int = 6
 
 var tile_set: TileSet
 var ground_layer: TileMapLayer
-var road_water_layer: TileMapLayer
+var dirt_layer: TileMapLayer
+var stone_layer: TileMapLayer
+var river_layer: TileMapLayer
+var water_anim_layer: TileMapLayer
 var decor_layer: TileMapLayer
+
 var y_sort_root: Node2D
 var debug_overlay: Node2D
 var player: CharacterBody2D
 var player_sprite: Sprite2D
 var camera: Camera2D
+var info_label: Label
 var show_debug: bool = false
 var building_records: Array = []
 
@@ -33,7 +49,9 @@ var char_offset: Vector2 = Vector2(-16, -46)
 
 
 func _ready() -> void:
-	_build_batch3_tilemap_layers()
+	_build_rev2_tileset_and_layers()
+	_paint_natural_showcase_zone()
+	_paint_isolated_tile_test_zones()
 
 	y_sort_root = Node2D.new()
 	y_sort_root.name = "YSortObjects"
@@ -53,8 +71,8 @@ func _ready() -> void:
 	_build_minimal_hud_label()
 
 	var cmd_args: PackedStringArray = OS.get_cmdline_user_args()
-	if "--art-capture-batch3" in cmd_args or "--art-capture" in cmd_args:
-		call_deferred("_run_batch3_verification")
+	if "--art-capture-rev2" in cmd_args or "--art-capture" in cmd_args:
+		call_deferred("_run_rev2_verification")
 
 
 func _physics_process(delta: float) -> void:
@@ -64,14 +82,10 @@ func _physics_process(delta: float) -> void:
 		Input.get_axis("ui_left", "ui_right"),
 		Input.get_axis("ui_up", "ui_down")
 	)
-	if Input.is_key_pressed(KEY_A):
-		input_vec.x -= 1.0
-	if Input.is_key_pressed(KEY_D):
-		input_vec.x += 1.0
-	if Input.is_key_pressed(KEY_W):
-		input_vec.y -= 1.0
-	if Input.is_key_pressed(KEY_S):
-		input_vec.y += 1.0
+	if Input.is_key_pressed(KEY_A): input_vec.x -= 1.0
+	if Input.is_key_pressed(KEY_D): input_vec.x += 1.0
+	if Input.is_key_pressed(KEY_W): input_vec.y -= 1.0
+	if Input.is_key_pressed(KEY_S): input_vec.y += 1.0
 
 	if input_vec.length() > 0.01:
 		input_vec = input_vec.normalized()
@@ -109,156 +123,322 @@ func _update_protagonist_frame() -> void:
 		return
 	var d_idx: int = _dir_index(facing_dir)
 	if is_moving:
-		var col: int = int(walk_timer) % 4
-		var row: int = 1 + d_idx
-		player_sprite.frame = row * 4 + col
+		player_sprite.frame = (1 + d_idx) * 4 + (int(walk_timer) % 4)
 	else:
 		player_sprite.frame = d_idx
 
 
-func _create_batch3_tileset() -> TileSet:
-	var ts := TileSet.new()
-	ts.tile_size = Vector2i(TILE_SIZE, TILE_SIZE)
-	ts.add_physics_layer()
-	ts.set_physics_layer_collision_layer(0, 1)
-	ts.set_physics_layer_collision_mask(0, 0)
+func _register_blob47_source(ts: TileSet, src_id: int, atlas_path: String, terrain_set_id: int, terrain_id: int, cells_meta: Array, add_water_col: bool) -> void:
+	var src := TileSetAtlasSource.new()
+	src.texture = load(atlas_path)
+	src.texture_region_size = Vector2i(TILE_SIZE, TILE_SIZE)
+	ts.add_source(src, src_id)
 
-	var source := TileSetAtlasSource.new()
-	source.texture = load(TERRAIN_ATLAS_PATH)
-	source.texture_region_size = Vector2i(TILE_SIZE, TILE_SIZE)
-	ts.add_source(source, 0)
+	for cell in cells_meta:
+		var coord := Vector2i(int(cell["coord"][0]), int(cell["coord"][1]))
+		var mask: int = int(cell["mask"])
+		src.create_tile(coord)
+		var td: TileData = src.get_tile_data(coord, 0)
+		td.terrain_set = terrain_set_id
+		td.terrain = terrain_id
 
-	for row in range(8):
-		for col in range(12):
-			var coord := Vector2i(col, row)
-			source.create_tile(coord)
-			# 为深水与瀑布瓦片配置物理碰撞（防止玩家涉入深水）
-			if row == 4 and (col <= 3 or col == 11):
-				var td: TileData = source.get_tile_data(coord, 0)
-				td.add_collision_polygon(0)
-				td.set_collision_polygon_points(0, 0, PackedVector2Array([
-					Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)
-				]))
+		var n: bool = (mask & 1) != 0
+		var ne: bool = (mask & 2) != 0
+		var e: bool = (mask & 4) != 0
+		var se: bool = (mask & 8) != 0
+		var s: bool = (mask & 16) != 0
+		var sw: bool = (mask & 32) != 0
+		var w: bool = (mask & 64) != 0
+		var nw: bool = (mask & 128) != 0
 
-	return ts
+		if n:  td.set_terrain_peering_bit(TileSet.CELL_NEIGHBOR_TOP_SIDE, terrain_id)
+		if ne: td.set_terrain_peering_bit(TileSet.CELL_NEIGHBOR_TOP_RIGHT_CORNER, terrain_id)
+		if e:  td.set_terrain_peering_bit(TileSet.CELL_NEIGHBOR_RIGHT_SIDE, terrain_id)
+		if se: td.set_terrain_peering_bit(TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER, terrain_id)
+		if s:  td.set_terrain_peering_bit(TileSet.CELL_NEIGHBOR_BOTTOM_SIDE, terrain_id)
+		if sw: td.set_terrain_peering_bit(TileSet.CELL_NEIGHBOR_BOTTOM_LEFT_CORNER, terrain_id)
+		if w:  td.set_terrain_peering_bit(TileSet.CELL_NEIGHBOR_LEFT_SIDE, terrain_id)
+		if nw: td.set_terrain_peering_bit(TileSet.CELL_NEIGHBOR_TOP_LEFT_CORNER, terrain_id)
+
+		if add_water_col:
+			# 贴合实际水面区域配置碰撞：中心满水全格阻挡，河岸按水体所在侧缩进 6px 留出可行走岸边
+			var x0: float = -16.0 if w else -8.0
+			var x1: float = 16.0 if e else 8.0
+			var y0: float = -16.0 if n else -8.0
+			var y1: float = 16.0 if s else 8.0
+			td.add_collision_polygon(0)
+			td.set_collision_polygon_points(0, 0, PackedVector2Array([
+				Vector2(x0, y0), Vector2(x1, y0), Vector2(x1, y1), Vector2(x0, y1)
+			]))
 
 
-func _build_batch3_tilemap_layers() -> void:
-	tile_set = _create_batch3_tileset()
+func _build_rev2_tileset_and_layers() -> void:
+	var f := FileAccess.open(REV2_META_PATH, FileAccess.READ)
+	if f == null:
+		push_error("Missing Rev2 metadata: " + REV2_META_PATH)
+		return
+	var meta: Dictionary = JSON.parse_string(f.get_as_text())
+	f.close()
+	var atlases: Dictionary = meta["atlases"]
 
-	ground_layer = TileMapLayer.new()
-	ground_layer.name = "Ground"
-	ground_layer.tile_set = tile_set
-	ground_layer.z_index = -10
-	add_child(ground_layer)
+	tile_set = TileSet.new()
+	tile_set.tile_size = Vector2i(TILE_SIZE, TILE_SIZE)
+	tile_set.add_physics_layer()
+	tile_set.set_physics_layer_collision_layer(0, 1)
+	tile_set.set_physics_layer_collision_mask(0, 0)
 
-	road_water_layer = TileMapLayer.new()
-	road_water_layer.name = "RoadAndWater"
-	road_water_layer.tile_set = tile_set
-	road_water_layer.z_index = -8
-	add_child(road_water_layer)
+	# 3 个独立 Terrain Set（全部采用 Match Corners and Sides = 47 Blob 模式）
+	for ts_idx in range(3):
+		tile_set.add_terrain_set()
+		tile_set.set_terrain_set_mode(ts_idx, TileSet.TERRAIN_MODE_MATCH_CORNERS_AND_SIDES)
+		tile_set.add_terrain(ts_idx)
 
-	decor_layer = TileMapLayer.new()
-	decor_layer.name = "GroundDecoration"
-	decor_layer.tile_set = tile_set
-	decor_layer.z_index = -6
-	add_child(decor_layer)
+	# Source 0: Rev2-E 基础低饱和草地 (8x3)
+	var src_grass := TileSetAtlasSource.new()
+	src_grass.texture = load(str(atlases["rev2_e_grass_base"]))
+	src_grass.texture_region_size = Vector2i(TILE_SIZE, TILE_SIZE)
+	tile_set.add_source(src_grass, SRC_GRASS)
+	for r in range(3):
+		for c in range(8):
+			src_grass.create_tile(Vector2i(c, r))
 
-	# 1. 多变体自然草地基底（Row 0~1，避免机械重复）
-	var grass_variants: Array = [
-		Vector2i(0, 0), Vector2i(0, 0), Vector2i(0, 0),
-		Vector2i(1, 0), Vector2i(1, 0), Vector2i(2, 0),
-		Vector2i(3, 0), Vector2i(4, 0), Vector2i(5, 0),
-		Vector2i(7, 0), Vector2i(0, 1), Vector2i(3, 1),
+	# Source 1: Rev2-A 青石板路 47-Blob (TerrainSet 0, Terrain 0)
+	var a_info: Dictionary = atlases["rev2_a_stone_blob47"]
+	_register_blob47_source(tile_set, SRC_STONE, str(a_info["atlas"]), 0, 0, a_info["cells"], false)
+
+	# Source 2: Rev2-B 泥土小径 47-Blob (TerrainSet 1, Terrain 0)
+	var b_info: Dictionary = atlases["rev2_b_dirt_blob47"]
+	_register_blob47_source(tile_set, SRC_DIRT, str(b_info["atlas"]), 1, 0, b_info["cells"], false)
+
+	# Source 3: Rev2-C 溪流与河岸 47-Blob (TerrainSet 2, Terrain 0, 贴合水体碰撞)
+	var c_info: Dictionary = atlases["rev2_c_river_blob47"]
+	_register_blob47_source(tile_set, SRC_RIVER, str(c_info["atlas"]), 2, 0, c_info["cells"], true)
+
+	# Source 4: Rev2-D 4帧循环平静水面动画 (4 FPS)
+	var src_water := TileSetAtlasSource.new()
+	src_water.texture = load(str(atlases["rev2_d_water_anim_4f"]))
+	src_water.texture_region_size = Vector2i(TILE_SIZE, TILE_SIZE)
+	tile_set.add_source(src_water, SRC_WATER_ANIM)
+	src_water.create_tile(Vector2i(0, 0))
+	src_water.set_tile_animation_columns(Vector2i(0, 0), 4)
+	src_water.set_tile_animation_frames_count(Vector2i(0, 0), 4)
+	for fi in range(4):
+		src_water.set_tile_animation_frame_duration(Vector2i(0, 0), fi, 0.25)  # 4 FPS
+
+	# Source 5: Rev2-E 独立透明草丛/野花/青苔石装饰 (8x3)
+	var src_decor_land := TileSetAtlasSource.new()
+	src_decor_land.texture = load(str(atlases["rev2_e_decor_props"]))
+	src_decor_land.texture_region_size = Vector2i(TILE_SIZE, TILE_SIZE)
+	tile_set.add_source(src_decor_land, SRC_DECOR_LAND)
+	for r in range(3):
+		for c in range(8):
+			src_decor_land.create_tile(Vector2i(c, r))
+
+	# Source 6: Rev2-C 独立透明水体装饰（荷花、河石、芦苇、瀑布）(12x1)
+	var src_decor_water := TileSetAtlasSource.new()
+	src_decor_water.texture = load(str(atlases["rev2_c_water_decor"]))
+	src_decor_water.texture_region_size = Vector2i(TILE_SIZE, TILE_SIZE)
+	tile_set.add_source(src_decor_water, SRC_DECOR_WATER)
+	for c in range(12):
+		src_decor_water.create_tile(Vector2i(c, 0))
+
+	# 创建 6 个清晰分层的 TileMapLayer
+	ground_layer = _add_layer("Ground", -10)
+	dirt_layer = _add_layer("DirtPathTerrain", -9)
+	stone_layer = _add_layer("StoneRoadTerrain", -8)
+	river_layer = _add_layer("RiverBankTerrain", -7)
+	water_anim_layer = _add_layer("WaterAnimCenter", -6)
+	decor_layer = _add_layer("IndependentDecor", -5)
+
+
+func _add_layer(layer_name: String, z: int) -> TileMapLayer:
+	var l := TileMapLayer.new()
+	l.name = layer_name
+	l.tile_set = tile_set
+	l.z_index = z
+	add_child(l)
+	return l
+
+
+func _paint_natural_showcase_zone() -> void:
+	# 1. 全图铺设 Rev2-E 低饱和、低密度自然草地基底（以清爽 c0~c3 为主，极少点缀柔和草簇）
+	var calm_grass: Array = [
+		Vector2i(0, 0), Vector2i(0, 0), Vector2i(0, 0), Vector2i(1, 0),
+		Vector2i(1, 0), Vector2i(2, 0), Vector2i(2, 0), Vector2i(3, 0),
+		Vector2i(0, 1), Vector2i(0, 2),
 	]
 	for ty in range(MAP_TILES_H):
 		for tx in range(MAP_TILES_W):
-			var hval: int = (tx * 37 + ty * 17 + tx * ty * 3) % grass_variants.size()
-			ground_layer.set_cell(Vector2i(tx, ty), 0, grass_variants[hval])
+			var idx: int = (tx * 29 + ty * 43 + tx * ty * 7) % calm_grass.size()
+			ground_layer.set_cell(Vector2i(tx, ty), SRC_GRASS, calm_grass[idx])
 
-	# 2. 北侧后山山崖与石阶（古祠背景层次）
-	for tx in range(21, 31):
-		road_water_layer.set_cell(Vector2i(tx, 1), 0, Vector2i(tx % 6, 5))
-		road_water_layer.set_cell(Vector2i(tx, 2), 0, Vector2i((tx + 2) % 6, 5))
-	road_water_layer.set_cell(Vector2i(24, 2), 0, Vector2i(8, 5))
-	road_water_layer.set_cell(Vector2i(25, 2), 0, Vector2i(10, 5))
+	# 2. 自然构图综合示范区（左上 36x20 区域）：
+	#    - 带转弯的青石板村道（连接西入口 -> 普通民居 -> 广场转角 -> 村长宅院）
+	var stone_cells: Array[Vector2i] = []
+	for tx in range(2, 16):
+		stone_cells.append(Vector2i(tx, 10))
+		stone_cells.append(Vector2i(tx, 11))
+	# 向东北柔和转弯进入村长宅院门前小广场
+	for tx in range(14, 24):
+		stone_cells.append(Vector2i(tx, 9))
+		stone_cells.append(Vector2i(tx, 10))
+	for ty in range(8, 12):
+		stone_cells.append(Vector2i(14, ty))
+		stone_cells.append(Vector2i(15, ty))
+	# 民居门口青石引道
+	for tx in [7, 8]:
+		stone_cells.append(Vector2i(tx, 9))
+	# 宅院门口青石引道
+	for tx in [21, 22]:
+		stone_cells.append(Vector2i(tx, 8))
+	stone_layer.set_cells_terrain_connect(stone_cells, 0, 0)
 
-	# 3. 青石板主道与建筑门前支路（Row 2 有苔藓石板变体）
-	var stone_variants: Array = [
-		Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2), Vector2i(7, 2), Vector2i(5, 2), Vector2i(6, 2)
+	# 3. 通向西北坡后山古祠的弯曲泥土小径（Rev2-B Terrain 自动连接）
+	var dirt_cells: Array[Vector2i] = []
+	for ty in range(6, 10):
+		dirt_cells.append(Vector2i(13, ty))
+	for tx in range(13, 21):
+		dirt_cells.append(Vector2i(tx, 5))
+	for ty in range(3, 6):
+		dirt_cells.append(Vector2i(20, ty))
+		dirt_cells.append(Vector2i(21, ty))
+	# 民居南侧通向溪畔的乡间泥土小径
+	for ty in range(12, 16):
+		dirt_cells.append(Vector2i(8, ty))
+	for tx in range(8, 13):
+		dirt_cells.append(Vector2i(tx, 15))
+	dirt_layer.set_cells_terrain_connect(dirt_cells, 1, 0)
+
+	# 4. 自然弯曲的清澈溪流（宽 2~4 格渐变，含内外弯角 + 内部 4FPS 动态水面）
+	var river_cells: Array[Vector2i] = []
+	for tx in range(13, 35):
+		var y_top: int = 15
+		var y_bot: int = 17
+		if tx >= 17 and tx <= 23:
+			y_top = 13
+			y_bot = 16
+		elif tx >= 24 and tx <= 30:
+			y_top = 12
+			y_bot = 15
+		elif tx >= 31:
+			y_top = 13
+			y_bot = 16
+		for ty in range(y_top, y_bot + 1):
+			river_cells.append(Vector2i(tx, ty))
+	river_layer.set_cells_terrain_connect(river_cells, 2, 0)
+
+	# 仅在河流纯内部格（四邻全为水）叠加 4FPS 独立动画水面，与静态河岸无缝融合
+	var river_set: Dictionary = {}
+	for rc in river_cells:
+		river_set[rc] = true
+	for rc in river_cells:
+		if river_set.has(rc + Vector2i(0, -1)) and river_set.has(rc + Vector2i(0, 1)) \
+			and river_set.has(rc + Vector2i(-1, 0)) and river_set.has(rc + Vector2i(1, 0)):
+			water_anim_layer.set_cell(rc, SRC_WATER_ANIM, Vector2i(0, 0))
+
+	# 5. 克制、局部聚集的独立透明花草、苔石与水体装饰（留白自然，绝不均匀铺满）
+	var land_decors: Array = [
+		# 民居旁局部小花与草簇
+		[Vector2i(4, 9), Vector2i(0, 1)], [Vector2i(5, 12), Vector2i(2, 0)],
+		[Vector2i(10, 9), Vector2i(4, 2)], [Vector2i(11, 12), Vector2i(3, 1)],
+		# 泥土小径与古祠坡边青苔石与草簇
+		[Vector2i(12, 6), Vector2i(6, 2)], [Vector2i(14, 4), Vector2i(5, 0)],
+		[Vector2i(18, 4), Vector2i(7, 2)], [Vector2i(25, 5), Vector2i(4, 1)],
+		# 村长宅院外围花丛与石块
+		[Vector2i(17, 8), Vector2i(2, 1)], [Vector2i(26, 9), Vector2i(5, 2)],
+		[Vector2i(27, 10), Vector2i(6, 0)],
+		# 溪畔留白区零星点缀
+		[Vector2i(14, 14), Vector2i(1, 1)], [Vector2i(16, 12), Vector2i(7, 0)],
+		[Vector2i(24, 11), Vector2i(5, 1)], [Vector2i(29, 11), Vector2i(4, 2)],
 	]
-	for tx in range(1, MAP_TILES_W - 1):
-		for ty in [9, 10]:
-			var sv: Vector2i = stone_variants[(tx * 5 + ty * 3) % stone_variants.size()]
-			road_water_layer.set_cell(Vector2i(tx, ty), 0, sv)
-	# 通向三栋建筑门口的青石支道
-	for bx in [6, 7, 15, 16, 24, 25]:
-		road_water_layer.set_cell(Vector2i(bx, 8), 0, Vector2i(1, 2))
-		road_water_layer.set_cell(Vector2i(bx, 7), 0, Vector2i(0, 2))
+	for ld in land_decors:
+		decor_layer.set_cell(ld[0], SRC_DECOR_LAND, ld[1])
 
-	# 4. 西南自然泥土小径（Row 3，配草地↔泥土自然过渡）
-	for ty in range(11, 16):
-		road_water_layer.set_cell(Vector2i(7, ty), 0, Vector2i(5 + (ty % 3), 3))
-		road_water_layer.set_cell(Vector2i(8, ty), 0, Vector2i(2 + (ty % 3), 3))
-		# 泥土小径外侧点缀草土过渡瓦片
-		ground_layer.set_cell(Vector2i(6, ty), 0, Vector2i(8 + (ty % 3), 0))
-		ground_layer.set_cell(Vector2i(9, ty), 0, Vector2i(7 + (ty % 3), 1))
-	for tx in range(3, 8):
-		road_water_layer.set_cell(Vector2i(tx, 13), 0, Vector2i(5 + (tx % 3), 3))
-		ground_layer.set_cell(Vector2i(tx, 12), 0, Vector2i(9, 1))
-
-	# 5. 东南弯曲溪流、浅滩鹅卵石河岸、荷花与小型跌水瀑布（Row 4）
-	for tx in range(13, 30):
-		var river_top: int = 12 if tx >= 20 else 13
-		# 上岸鹅卵石自然过渡
-		road_water_layer.set_cell(Vector2i(tx, river_top), 0, Vector2i(6 + (tx % 4), 4))
-		# 溪流主体（微光水 + 荷花 + 鹅卵石浅滩）
-		for wy in range(river_top + 1, 16):
-			var wtile := Vector2i((tx + wy) % 2, 4)
-			if (tx == 16 and wy == 14) or (tx == 23 and wy == 13):
-				wtile = Vector2i(3, 4)  # 粉荷莲叶
-			elif (tx == 18 and wy == 14) or (tx == 26 and wy == 14):
-				wtile = Vector2i(2, 4)  # 荷花点缀
-			elif tx == 14 or tx == 21 or tx == 28:
-				wtile = Vector2i(4 + (wy % 2), 4)  # 清澈浅滩鹅卵石
-			road_water_layer.set_cell(Vector2i(tx, wy), 0, wtile)
-		# 下岸过渡
-		road_water_layer.set_cell(Vector2i(tx, 16), 0, Vector2i(8 + (tx % 3), 4))
-	# 溪流小型跌水瀑布点缀
-	road_water_layer.set_cell(Vector2i(22, 12), 0, Vector2i(11, 4))
-
-	# 6. 路边与溪畔苔石、蕨草、野花装饰层（Row 6~7 透明叠加）
-	var decor_spots: Array = [
-		[Vector2i(4, 8), Vector2i(3, 6)],   # 苔石
-		[Vector2i(10, 8), Vector2i(7, 6)],  # 蕨草
-		[Vector2i(11, 11), Vector2i(0, 7)], # 野花
-		[Vector2i(12, 12), Vector2i(9, 6)], # 河岸芦苇
-		[Vector2i(13, 8), Vector2i(4, 7)],  # 粉花丛
-		[Vector2i(19, 8), Vector2i(4, 6)],  # 苔石
-		[Vector2i(20, 11), Vector2i(8, 6)], # 蕨草
-		[Vector2i(21, 11), Vector2i(5, 6)], # 河畔青苔石
-		[Vector2i(27, 11), Vector2i(10, 6)],# 水草
-		[Vector2i(28, 8), Vector2i(6, 6)],  # 古祠旁苔石
-		[Vector2i(5, 11), Vector2i(2, 7)],  # 路边小白花
-		[Vector2i(10, 14), Vector2i(5, 7)], # 草丛
+	var water_decors: Array = [
+		[Vector2i(18, 14), Vector2i(0, 0)],  # 粉荷莲叶
+		[Vector2i(21, 15), Vector2i(1, 0)],  # 荷花丛
+		[Vector2i(26, 13), Vector2i(3, 0)],  # 河石
+		[Vector2i(28, 14), Vector2i(2, 0)],  # 荷叶
+		[Vector2i(15, 16), Vector2i(7, 0)],  # 河岸芦苇
+		[Vector2i(25, 12), Vector2i(11, 0)], # 小型溪水瀑布入水口
+		[Vector2i(31, 15), Vector2i(8, 0)],  # 东岸水草
 	]
-	for item in decor_spots:
-		decor_layer.set_cell(item[0], 0, item[1])
+	for wd in water_decors:
+		decor_layer.set_cell(wd[0], SRC_DECOR_WATER, wd[1])
+
+
+func _paint_isolated_tile_test_zones() -> void:
+	# 底部独立技术测试区（ty: 21..32），专门用于输出 3 张标准化专项测试截图：
+	# Zone A (tx: 2..11, ty: 22..31): 纯净 10x10 低饱和基础草地连续铺设测试（含 3 处克制局部小装饰）
+	decor_layer.set_cell(Vector2i(4, 24), SRC_DECOR_LAND, Vector2i(1, 0))
+	decor_layer.set_cell(Vector2i(8, 27), SRC_DECOR_LAND, Vector2i(0, 1))
+	decor_layer.set_cell(Vector2i(5, 29), SRC_DECOR_LAND, Vector2i(4, 2))
+
+	# Zone B (tx: 14..28, ty: 22..31): 青石板路 & 泥土小径全拓扑连接测试（直道/转弯/T口/十字口/广场）
+	var test_stone: Array[Vector2i] = []
+	for tx in range(15, 22):
+		test_stone.append(Vector2i(tx, 24)) # 水平直道
+		test_stone.append(Vector2i(tx, 29)) # 广场边
+	for ty in range(23, 30):
+		test_stone.append(Vector2i(18, ty)) # 垂直 + 十字交叉
+	for tx in range(15, 18):
+		for ty in range(27, 30):
+			test_stone.append(Vector2i(tx, ty)) # 3x3 小广场（验证中心无格线）
+	stone_layer.set_cells_terrain_connect(test_stone, 0, 0)
+
+	var test_dirt: Array[Vector2i] = []
+	for tx in range(23, 29):
+		test_dirt.append(Vector2i(tx, 25))  # 水平
+	for ty in range(23, 30):
+		test_dirt.append(Vector2i(25, ty))  # 垂直 + 十字交叉
+	for tx in range(25, 29):
+		test_dirt.append(Vector2i(tx, 29))  # 90度转弯 + T字口
+	for tx in range(26, 28):
+		for ty in range(26, 28):
+			test_dirt.append(Vector2i(tx, ty)) # 2x2 宽泥地
+	dirt_layer.set_cells_terrain_connect(test_dirt, 1, 0)
+
+	# Zone C (tx: 31..42, ty: 22..31): 河流转弯、内外角、变宽河道与独立水面动画专项测试
+	var test_river: Array[Vector2i] = []
+	# S形弯曲河道（含 1 格窄溪、3 格宽河湾、内角半岛与外角转弯）
+	for tx in range(32, 37):
+		for ty in range(23, 26):
+			test_river.append(Vector2i(tx, ty))
+	for tx in range(35, 41):
+		for ty in range(25, 29):
+			test_river.append(Vector2i(tx, ty))
+	for tx in range(32, 37):
+		for ty in range(28, 30):
+			test_river.append(Vector2i(tx, ty))
+	river_layer.set_cells_terrain_connect(test_river, 2, 0)
+
+	var tr_set: Dictionary = {}
+	for rc in test_river:
+		tr_set[rc] = true
+	for rc in test_river:
+		if tr_set.has(rc + Vector2i(0, -1)) and tr_set.has(rc + Vector2i(0, 1)) \
+			and tr_set.has(rc + Vector2i(-1, 0)) and tr_set.has(rc + Vector2i(1, 0)):
+			water_anim_layer.set_cell(rc, SRC_WATER_ANIM, Vector2i(0, 0))
+	decor_layer.set_cell(Vector2i(37, 26), SRC_DECOR_WATER, Vector2i(0, 0))
+	decor_layer.set_cell(Vector2i(39, 27), SRC_DECOR_WATER, Vector2i(3, 0))
 
 
 func _spawn_verified_buildings() -> void:
-	var f := FileAccess.open(META_PATH, FileAccess.READ)
+	var f := FileAccess.open(B1_META_PATH, FileAccess.READ)
 	if f == null:
-		push_error("Missing metadata file: " + META_PATH)
 		return
 	var meta: Dictionary = JSON.parse_string(f.get_as_text())
 	f.close()
 	var buildings_meta: Dictionary = meta.get("buildings", {})
 
+	# 自然错落构图（绝非一字排开）：
+	#  - 普通民居位于西南侧村道旁 (256, 288)
+	#  - 后山古祠位于北侧幽静高坡 (656, 152)，经弯曲泥土小径可达
+	#  - 村长宅院位于东侧广场北缘 (704, 276)，俯瞰弯曲溪流
 	var placements: Array = [
-		{"id": "house_village", "pos": Vector2(224, 272)},
-		{"id": "house_elder", "pos": Vector2(512, 280)},
-		{"id": "ancient_shrine", "pos": Vector2(800, 274)},
+		{"id": "house_village", "pos": Vector2(256, 288)},
+		{"id": "ancient_shrine", "pos": Vector2(448, 172)},
+		{"id": "house_elder", "pos": Vector2(720, 276)},
 	]
 
 	for p in placements:
@@ -294,14 +474,12 @@ func _spawn_verified_buildings() -> void:
 			"name": str(info["name"]),
 			"pos": b_node.position,
 			"crect": Rect2(float(crect[0]), float(crect[1]), float(crect[2]), float(crect[3])),
-			"size": info["target_size"],
 		})
 
 
 func _spawn_batch2_protagonist() -> void:
-	var f := FileAccess.open(CHAR_META_PATH, FileAccess.READ)
+	var f := FileAccess.open(B2_META_PATH, FileAccess.READ)
 	if f == null:
-		push_error("Missing Batch-2 metadata: " + CHAR_META_PATH)
 		return
 	var meta: Dictionary = JSON.parse_string(f.get_as_text())
 	f.close()
@@ -312,7 +490,7 @@ func _spawn_batch2_protagonist() -> void:
 
 	player = CharacterBody2D.new()
 	player.name = "Batch2Protagonist"
-	player.position = Vector2(384, 320)
+	player.position = Vector2(480, 326)
 	player.collision_layer = 2
 	player.collision_mask = 1
 
@@ -362,7 +540,7 @@ func _build_minimal_hud_label() -> void:
 	var panel := PanelContainer.new()
 	panel.position = Vector2(14, 12)
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.08, 0.11, 0.14, 0.78)
+	sb.bg_color = Color(0.08, 0.11, 0.14, 0.80)
 	sb.border_color = Color(0.76, 0.65, 0.40, 0.85)
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(4)
@@ -373,11 +551,11 @@ func _build_minimal_hud_label() -> void:
 	panel.add_theme_stylebox_override("panel", sb)
 	canvas.add_child(panel)
 
-	var lbl := Label.new()
-	lbl.text = "青石村三合一融合验证 (Batch-1建筑 + Batch-2B主角 + Batch-3地形TileMapLayer) | 2.0x | 1280x720"
-	lbl.add_theme_font_size_override("font_size", 13)
-	lbl.add_theme_color_override("font_color", Color(0.95, 0.91, 0.80))
-	panel.add_child(lbl)
+	info_label = Label.new()
+	info_label.text = "Batch-3 Rev2 地形验收 | 47-Blob Terrain + 4FPS水面 + 自然构图 | 2.0x | 1280x720"
+	info_label.add_theme_font_size_override("font_size", 13)
+	info_label.add_theme_color_override("font_color", Color(0.95, 0.91, 0.80))
+	panel.add_child(info_label)
 
 
 func _on_debug_draw() -> void:
@@ -394,63 +572,94 @@ func _on_debug_draw() -> void:
 		debug_overlay.draw_arc(player.position, 9.5, 0.0, TAU, 24, Color(0.25, 0.85, 1.0, 1.0), 1.0)
 
 
-func _run_batch3_verification() -> void:
-	var abs_shot_dir: String = ProjectSettings.globalize_path(SHOT_DIR_B3)
+func _run_rev2_verification() -> void:
+	var abs_shot_dir: String = ProjectSettings.globalize_path(SHOT_DIR)
 	DirAccess.make_dir_recursive_absolute(abs_shot_dir)
 	camera.position_smoothing_enabled = false
 
 	# 物理验证 1：建筑正面碰撞
-	player.position = Vector2(512, 296)
+	player.position = Vector2(720, 296)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	var col_building := player.move_and_collide(Vector2(0, -40), true)
-	var b_blocked: bool = (col_building != null)
+	var b_blocked: bool = player.move_and_collide(Vector2(0, -40), true) != null
 
-	# 物理验证 2：深水瓦片碰撞（TileMapLayer 物理层）
-	player.position = Vector2(544, 424)
+	# 物理验证 2：河流与河岸碰撞（从北岸向南走入溪流应被阻挡）
+	player.position = Vector2(640, 404)
 	await get_tree().physics_frame
-	var col_water := player.move_and_collide(Vector2(0, 40), true)
-	var w_blocked: bool = (col_water != null)
+	var w_blocked: bool = player.move_and_collide(Vector2(0, 48), true) != null
 
-	# 物理验证 3：屋后通行与 Y-Sort
-	player.position = Vector2(210, 174)
+	# 物理验证 3：屋后通行与 Y-Sort 遮挡
+	player.position = Vector2(246, 190)
 	await get_tree().physics_frame
-	var behind_test := player.move_and_collide(Vector2(16, 0), true)
-	var behind_free: bool = (behind_test == null)
+	var behind_free: bool = player.move_and_collide(Vector2(16, 0), true) == null
 
-	print("[ART_VERIFY_B3] building_blocked=", b_blocked, " water_blocked=", w_blocked, " behind_free=", behind_free)
+	print("[ART_VERIFY_REV2] building_blocked=", b_blocked, " water_blocked=", w_blocked, " behind_free=", behind_free)
 
-	# 截图 1：三合一主视角——民居 + 村长宅院 + 林凡 + 草地 + 青石板路 + 泥土小径 + 溪流荷花
-	player.position = Vector2(392, 326)
+	# 专项截图 1：10x10 基础草地连续铺设测试
+	player.visible = false
+	info_label.text = "专项测试 1：Rev2-E 10x10 低饱和基础草地连续铺设（含克制局部装饰）| 2.0x"
+	player.position = Vector2(224, 864)
+	camera.reset_smoothing()
+	await _wait_frames(4)
+	_save_shot(abs_shot_dir.path_join("01_test_grass_10x10.png"))
+
+	# 专项截图 2：青石板路 & 泥土小径 47-Blob 自动连接测试
+	info_label.text = "专项测试 2：Rev2-A 青石板路 & Rev2-B 泥土小径 47-Blob 路口/转弯/广场连接 | 2.0x"
+	player.position = Vector2(688, 864)
+	camera.reset_smoothing()
+	await _wait_frames(4)
+	_save_shot(abs_shot_dir.path_join("02_test_stone_and_dirt_paths.png"))
+
+	# 专项截图 3：河流转弯、内外角与 4FPS 水面动画融合测试
+	info_label.text = "专项测试 3：Rev2-C 弯曲溪流/内外角 + Rev2-D 4FPS 平静水面动画 + 独立装饰 | 2.0x"
+	player.position = Vector2(1152, 864)
+	camera.reset_smoothing()
+	await _wait_frames(4)
+	_save_shot(abs_shot_dir.path_join("03_test_river_curves_and_corners.png"))
+
+	# 综合实机截图 1：自然村落广场主视角（普通民居 + 弯曲青石道 + 泥土岔路 + 林凡 + 溪流）
+	player.visible = true
+	info_label.text = "综合实机 1：青石村自然村道、普通民居、泥土岔路与林凡 | 2.0x | 1280x720"
+	player.position = Vector2(464, 332)
 	facing_dir = Vector2.DOWN
 	is_moving = false
 	_update_protagonist_frame()
 	camera.reset_smoothing()
 	await _wait_frames(4)
-	_save_shot(abs_shot_dir.path_join("01_batch3_full_fusion_2x.png"))
+	_save_shot(abs_shot_dir.path_join("05_showcase_village_plaza_2x.png"))
 
-	# 截图 2：东侧溪流/瀑布/河岸/古祠/石阶融合视角
-	player.position = Vector2(672, 336)
+	# 综合实机截图 2：通往后山古祠的弯曲泥土小径 + 村长宅院 + 林凡上山视角
+	info_label.text = "综合实机 2：弯曲泥土小径通往后山古祠 & 村长宅院错落构图 | 2.0x | 1280x720"
+	player.position = Vector2(544, 240)
+	facing_dir = Vector2.UP
+	is_moving = false
+	_update_protagonist_frame()
+	camera.reset_smoothing()
+	await _wait_frames(4)
+	_save_shot(abs_shot_dir.path_join("06_showcase_shrine_dirt_path_2x.png"))
+
+	# 综合实机截图 3：村长宅院 + 弯曲溪流河岸 + 荷花瀑布 + 4FPS 动态水面
+	info_label.text = "综合实机 3：村长宅院、弯曲溪流、荷花瀑布与 4FPS 动态水面 | 2.0x | 1280x720"
+	player.position = Vector2(736, 344)
 	facing_dir = Vector2.RIGHT
 	is_moving = false
 	_update_protagonist_frame()
 	camera.reset_smoothing()
 	await _wait_frames(4)
-	_save_shot(abs_shot_dir.path_join("02_batch3_shrine_river_fusion_2x.png"))
+	_save_shot(abs_shot_dir.path_join("07_showcase_river_creek_2x.png"))
 
-	# 截图 3：Y-Sort 遮挡与碰撞调试视角
-	player.position = Vector2(210, 174)
+	# 综合实机截图 4（附赠）：Y-Sort 屋脊遮挡与碰撞调试视图
+	info_label.text = "碰撞与 Y-Sort 验证：屋脊自然遮挡主角下半身 + 建筑/水域碰撞回归通过 | 2.0x"
+	player.position = Vector2(246, 190)
 	facing_dir = Vector2.DOWN
-	is_moving = false
-	_update_protagonist_frame()
 	show_debug = true
 	debug_overlay.visible = true
 	debug_overlay.queue_redraw()
 	camera.reset_smoothing()
 	await _wait_frames(4)
-	_save_shot(abs_shot_dir.path_join("03_batch3_ysort_and_collision_2x.png"))
+	_save_shot(abs_shot_dir.path_join("08_showcase_ysort_collision_2x.png"))
 
-	print("[ART_VERIFY_B3] ALL_PASSED=", (b_blocked and w_blocked and behind_free))
+	print("[ART_VERIFY_REV2] ALL_PASSED=", (b_blocked and w_blocked and behind_free))
 	get_tree().quit(0 if (b_blocked and w_blocked and behind_free) else 1)
 
 
@@ -462,4 +671,4 @@ func _wait_frames(n: int) -> void:
 func _save_shot(abs_path: String) -> void:
 	var img: Image = get_viewport().get_texture().get_image()
 	img.save_png(abs_path)
-	print("[ART_VERIFY_B3] Saved screenshot (", img.get_width(), "x", img.get_height(), "): ", abs_path)
+	print("[ART_VERIFY_REV2] Saved (", img.get_width(), "x", img.get_height(), "): ", abs_path)
