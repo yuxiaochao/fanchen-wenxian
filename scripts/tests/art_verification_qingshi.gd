@@ -17,6 +17,9 @@ const REV2_META_PATH: String = "res://assets/art_test/terrain_rev2/terrain_rev2_
 const B4_META_PATH: String = "res://assets/art_test/environment_batch4/batch4_meta.json"
 const SHOT_DIR: String = "res://docs/screenshots/art_test_rev2"
 const SHOT_DIR_B4: String = "res://docs/screenshots/art_test_batch4"
+const SHOT_DIR_B4R2: String = "res://docs/screenshots/art_test_batch4_rev2"
+
+var rotating_wheel_sprite: Sprite2D = null
 
 const SRC_GRASS: int = 0
 const SRC_STONE: int = 1
@@ -74,7 +77,9 @@ func _ready() -> void:
 	_build_minimal_hud_label()
 
 	var cmd_args: PackedStringArray = OS.get_cmdline_user_args()
-	if "--art-capture-batch4" in cmd_args:
+	if "--art-capture-batch4-rev2" in cmd_args:
+		call_deferred("_run_batch4_rev2_verification")
+	elif "--art-capture-batch4" in cmd_args:
 		call_deferred("_run_batch4_verification")
 	elif "--art-capture-rev2" in cmd_args or "--art-capture" in cmd_args:
 		call_deferred("_run_rev2_verification")
@@ -105,6 +110,8 @@ func _physics_process(delta: float) -> void:
 		player.velocity = Vector2.ZERO
 
 	_update_protagonist_frame()
+	if rotating_wheel_sprite != null:
+		rotating_wheel_sprite.rotation += delta * 1.15
 	if show_debug:
 		debug_overlay.queue_redraw()
 
@@ -532,19 +539,57 @@ func _spawn_batch4_environment() -> void:
 		{"id": "peach_tree",    "pos": Vector2(862, 270)},
 		{"id": "stone_lantern", "pos": Vector2(534, 386)},
 		{"id": "stone_lantern", "pos": Vector2(692, 386)},
-		# 后山古祠竹林、苍松、灯笼
-		{"id": "bamboo_clump",  "pos": Vector2(334, 174)},
-		{"id": "bamboo_clump",  "pos": Vector2(558, 170)},
-		{"id": "pine_tree",     "pos": Vector2(358, 118)},
-		{"id": "pine_tree",     "pos": Vector2(560, 114)},
-		{"id": "stone_lantern", "pos": Vector2(394, 212)},
-		{"id": "stone_lantern", "pos": Vector2(502, 212)},
-		# 溪畔水车、垂柳与灌木
-		{"id": "waterwheel",    "pos": Vector2(786, 434)},
-		{"id": "willow_tree",   "pos": Vector2(886, 396)},
-		{"id": "willow_tree",   "pos": Vector2(478, 432)},
-		{"id": "shrub_pink",    "pos": Vector2(314, 376)},
+		# 后山古祠山体岩壁、竹林、苍松、灯笼
+		{"id": "cliff_large",      "pos": Vector2(282, 162)},
+		{"id": "cliff_mid",        "pos": Vector2(362, 166)},
+		{"id": "cliff_rock_spire", "pos": Vector2(548, 168)},
+		{"id": "cliff_large",      "pos": Vector2(612, 160)},
+		{"id": "bamboo_clump",     "pos": Vector2(334, 186)},
+		{"id": "bamboo_clump",     "pos": Vector2(558, 184)},
+		{"id": "pine_tree",        "pos": Vector2(358, 118)},
+		{"id": "pine_tree",        "pos": Vector2(560, 114)},
+		{"id": "stone_lantern",    "pos": Vector2(394, 212)},
+		{"id": "stone_lantern",    "pos": Vector2(502, 212)},
+		# 溪畔垂柳与灌木（独立水车三件套下方单独装配）
+		{"id": "willow_tree",      "pos": Vector2(886, 396)},
+		{"id": "willow_tree",      "pos": Vector2(478, 432)},
+		{"id": "shrub_pink",       "pos": Vector2(314, 376)},
 	]
+
+	# 装配独立三件套水车（木支架 + 中心轴旋转轮体 + 水槽水花）
+	if assets_meta.has("waterwheel_frame") and assets_meta.has("waterwheel_wheel") and assets_meta.has("waterwheel_splash"):
+		var ww_root := StaticBody2D.new()
+		ww_root.name = "AnimatedWaterwheel"
+		ww_root.position = Vector2(786, 434)
+		ww_root.collision_layer = 1
+		ww_root.collision_mask = 0
+		var ww_col := CollisionShape2D.new()
+		var ww_rect := RectangleShape2D.new()
+		ww_rect.size = Vector2(52, 24)
+		ww_col.shape = ww_rect
+		ww_col.position = Vector2(0, -10)
+		ww_root.add_child(ww_col)
+
+		var splash_sp := Sprite2D.new()
+		splash_sp.texture = load(str(assets_meta["waterwheel_splash"]["res_path"]))
+		splash_sp.centered = true
+		splash_sp.position = Vector2(-12, -4)
+		ww_root.add_child(splash_sp)
+
+		var frame_sp := Sprite2D.new()
+		frame_sp.texture = load(str(assets_meta["waterwheel_frame"]["res_path"]))
+		frame_sp.centered = true
+		frame_sp.position = Vector2(4, -18)
+		ww_root.add_child(frame_sp)
+
+		rotating_wheel_sprite = Sprite2D.new()
+		rotating_wheel_sprite.name = "RotatingWheel"
+		rotating_wheel_sprite.texture = load(str(assets_meta["waterwheel_wheel"]["res_path"]))
+		rotating_wheel_sprite.centered = true
+		rotating_wheel_sprite.position = Vector2(4, -26)
+		ww_root.add_child(rotating_wheel_sprite)
+
+		y_sort_root.add_child(ww_root)
 
 	for p in ysort_props:
 		var aid: String = str(p["id"])
@@ -840,6 +885,55 @@ func _run_batch4_verification() -> void:
 
 	print("[ART_VERIFY_B4] ALL_PASSED=", (tree_blocked and tree_behind_free and b_blocked))
 	get_tree().quit(0 if (tree_blocked and tree_behind_free and b_blocked) else 1)
+
+
+func _run_batch4_rev2_verification() -> void:
+	var abs_shot_dir: String = ProjectSettings.globalize_path(SHOT_DIR_B4R2)
+	DirAccess.make_dir_recursive_absolute(abs_shot_dir)
+	camera.position_smoothing_enabled = false
+
+	# 物理验证
+	player.position = Vector2(544, 310)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var tree_blocked: bool = player.move_and_collide(Vector2(0, -32), true) != null
+	player.position = Vector2(544, 244)
+	await get_tree().physics_frame
+	var tree_behind_free: bool = player.move_and_collide(Vector2(16, 0), true) == null
+	print("[ART_VERIFY_B4R2] tree_blocked=", tree_blocked, " tree_behind_free=", tree_behind_free)
+
+	# 截图 1：无灰雾镂空验收——垂柳、古树、古石井、木栅栏同屏
+	info_label.text = "Batch-4 Rev2 验收 1：垂柳/古井/古树/木栅栏 100% 无灰雾透底 | 2.0x | 1280x720"
+	player.position = Vector2(452, 336)
+	facing_dir = Vector2.DOWN
+	is_moving = false
+	_update_protagonist_frame()
+	camera.reset_smoothing()
+	await _wait_frames(4)
+	_save_shot(abs_shot_dir.path_join("01_rev2_plaza_willow_well_2x.png"))
+
+	# 截图 2：三件套旋转水车（支架+旋转轮体+水花）+ 无灰雾垂柳 + 动态溪流
+	info_label.text = "Batch-4 Rev2 验收 2：独立三件套旋转水车 + 垂柳 + 动态溪流 | 2.0x | 1280x720"
+	player.position = Vector2(686, 376)
+	facing_dir = Vector2.RIGHT
+	is_moving = false
+	_update_protagonist_frame()
+	camera.reset_smoothing()
+	await _wait_frames(6)
+	_save_shot(abs_shot_dir.path_join("02_rev2_rotating_waterwheel_2x.png"))
+
+	# 截图 3：后山古祠 + 新增山体岩壁群 + 青石石阶 + 翠竹苍松
+	info_label.text = "Batch-4 Rev2 验收 3：后山古祠山体岩壁高差、青石石阶与翠竹苍松 | 2.0x | 1280x720"
+	player.position = Vector2(452, 232)
+	facing_dir = Vector2.UP
+	is_moving = false
+	_update_protagonist_frame()
+	camera.reset_smoothing()
+	await _wait_frames(4)
+	_save_shot(abs_shot_dir.path_join("03_rev2_shrine_cliffs_stairs_2x.png"))
+
+	print("[ART_VERIFY_B4R2] ALL_PASSED=", (tree_blocked and tree_behind_free))
+	get_tree().quit(0 if (tree_blocked and tree_behind_free) else 1)
 
 
 func _wait_frames(n: int) -> void:

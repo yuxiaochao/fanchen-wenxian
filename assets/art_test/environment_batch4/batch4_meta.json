@@ -1,28 +1,28 @@
 {
-  "batch_version": "Batch-4 (Qingshi Large Environment Assets)",
+  "batch_version": "Batch-4 Rev2 (Pure #000000 Perforated Cutouts + Separated Waterwheel + Cliffs)",
   "raw_source": "res://assets/raw/chatgpt_environment_batch4_raw.png",
   "assets": {
     "ancient_tree": {
       "name": "千年祈福古树",
       "res_path": "res://assets/art_test/environment_batch4/ancient_tree_v3.png",
       "raw_size": [
-        231,
+        236,
         184
       ],
       "target_size": [
-        184,
+        188,
         148
       ],
       "display_size_2x": [
-        368,
+        376,
         296
       ],
       "anchor_px": [
-        92,
+        94,
         138
       ],
       "sprite_offset_uncentered": [
-        -92,
+        -94,
         -138
       ],
       "collision_rect": [
@@ -30,44 +30,46 @@
         -20,
         44,
         22
-      ]
+      ],
+      "source_revision": "Batch-4 Rev2"
     },
     "peach_tree": {
       "name": "盛开粉霞桃树",
       "res_path": "res://assets/art_test/environment_batch4/peach_tree_v3.png",
       "raw_size": [
-        170,
-        172
+        172,
+        177
       ],
       "target_size": [
-        126,
-        128
+        128,
+        132
       ],
       "display_size_2x": [
-        252,
-        256
+        256,
+        264
       ],
       "anchor_px": [
-        63,
-        118
+        64,
+        122
       ],
       "sprite_offset_uncentered": [
-        -63,
-        -118
+        -64,
+        -122
       ],
       "collision_rect": [
         -14,
         -16,
         28,
         18
-      ]
+      ],
+      "source_revision": "Batch-4 Rev2"
     },
     "pine_tree": {
       "name": "苍劲古松",
       "res_path": "res://assets/art_test/environment_batch4/pine_tree_v3.png",
       "raw_size": [
-        166,
-        177
+        167,
+        178
       ],
       "target_size": [
         124,
@@ -90,67 +92,70 @@
         -16,
         32,
         18
-      ]
+      ],
+      "source_revision": "Batch-4 Rev2"
     },
     "willow_tree": {
       "name": "河畔垂柳",
       "res_path": "res://assets/art_test/environment_batch4/willow_tree_v3.png",
       "raw_size": [
-        154,
-        180
+        164,
+        182
       ],
       "target_size": [
-        116,
-        134
+        122,
+        136
       ],
       "display_size_2x": [
-        232,
-        268
+        244,
+        272
       ],
       "anchor_px": [
-        58,
-        124
+        61,
+        126
       ],
       "sprite_offset_uncentered": [
-        -58,
-        -124
+        -61,
+        -126
       ],
       "collision_rect": [
         -14,
         -16,
         28,
         18
-      ]
+      ],
+      "source_revision": "Batch-4 Rev2"
     },
     "bamboo_clump": {
       "name": "翠竹林丛",
       "res_path": "res://assets/art_test/environment_batch4/bamboo_clump_v3.png",
       "raw_size": [
-        145,
-        145
+        121,
+        138
       ],
       "target_size": [
-        108,
-        108
+        92,
+        104
       ],
       "display_size_2x": [
-        216,
-        216
+        184,
+        208
       ],
       "anchor_px": [
-        54,
-        98
+        46,
+        94
       ],
       "sprite_offset_uncentered": [
-        -54,
-        -98
+        -46,
+        -94
       ],
       "collision_rect": [
         -22,
         -18,
         44,
         20
-      ]
+      ],
+      "source_revision": "Batch-4 Rev2"
     },
     "shrub_pink": {
       "name": "粉花灌木",
@@ -186,26 +191,27 @@
       "name": "青石拱桥",
       "res_path": "res://assets/art_test/environment_batch4/stone_bridge_v3.png",
       "raw_size": [
-        196,
-        105
+        248,
+        126
       ],
       "target_size": [
-        150,
-        82
+        164,
+        86
       ],
       "display_size_2x": [
-        300,
-        164
+        328,
+        172
       ],
       "anchor_px": [
-        75,
-        70
+        82,
+        74
       ],
       "sprite_offset_uncentered": [
-        -75,
-        -70
+        -82,
+        -74
       ],
-      "collision_rect": []
+      "collision_rect": [],
+      "source_revision": "Batch-4 Rev2"
     },
     "waterwheel": {
       "name": "河岸木水车",
@@ -241,206 +247,213 @@
       "name": "村口古石井",
       "res_path": "res://assets/art_test/environment_batch4/village_well_v3.png",
       "raw_size": [
-        88,
-        95
+        111,
+        116
       ],
       "target_size": [
-        68,
-        72
+        80,
+        84
       ],
       "display_size_2x": [
-        136,
-        144
+        160,
+        168
       ],
       "anchor_px": [
-        34,
-        64
+        40,
+        76
       ],
       "sprite_offset_uncentered": [
-        -34,
-        -64
+        -40,
+        -76
       ],
       "collision_rect": [
         -18,
         -18,
         36,
         20
-      ]
+      ],
+      "source_revision": "Batch-4 Rev2"
     },
     "stone_lantern": {
       "name": "青石灯笼",
       "res_path": "res://assets/art_test/environment_batch4/stone_lantern_v3.png",
       "raw_size": [
-        43,
-        86
+        49,
+        95
       ],
       "target_size": [
-        34,
-        62
+        36,
+        68
       ],
       "display_size_2x": [
-        68,
-        124
+        72,
+        136
       ],
       "anchor_px": [
-        17,
-        56
+        18,
+        62
       ],
       "sprite_offset_uncentered": [
-        -17,
-        -56
+        -18,
+        -62
       ],
       "collision_rect": [
         -9,
         -10,
         18,
         12
-      ]
+      ],
+      "source_revision": "Batch-4 Rev2"
     },
     "herb_stall": {
       "name": "草顶药材摊",
       "res_path": "res://assets/art_test/environment_batch4/herb_stall_v3.png",
       "raw_size": [
-        76,
-        78
+        84,
+        91
       ],
       "target_size": [
-        60,
-        62
+        64,
+        68
       ],
       "display_size_2x": [
-        120,
-        124
+        128,
+        136
       ],
       "anchor_px": [
-        30,
-        56
+        32,
+        62
       ],
       "sprite_offset_uncentered": [
-        -30,
-        -56
+        -32,
+        -62
       ],
       "collision_rect": [
         -22,
         -14,
         44,
         16
-      ]
+      ],
+      "source_revision": "Batch-4 Rev2"
     },
     "ceramic_jars": {
       "name": "陶罐水缸组",
       "res_path": "res://assets/art_test/environment_batch4/ceramic_jars_v3.png",
       "raw_size": [
-        84,
-        49
+        93,
+        53
       ],
       "target_size": [
-        60,
-        36
+        66,
+        40
       ],
       "display_size_2x": [
-        120,
-        72
+        132,
+        80
       ],
       "anchor_px": [
-        30,
-        30
+        33,
+        34
       ],
       "sprite_offset_uncentered": [
-        -30,
-        -30
+        -33,
+        -34
       ],
       "collision_rect": [
         -18,
         -12,
         36,
         14
-      ]
+      ],
+      "source_revision": "Batch-4 Rev2"
     },
     "firewood": {
       "name": "村居柴堆",
       "res_path": "res://assets/art_test/environment_batch4/firewood_v3.png",
       "raw_size": [
-        70,
-        50
+        81,
+        55
       ],
       "target_size": [
-        50,
-        38
+        58,
+        40
       ],
       "display_size_2x": [
-        100,
-        76
+        116,
+        80
       ],
       "anchor_px": [
-        25,
-        32
+        29,
+        34
       ],
       "sprite_offset_uncentered": [
-        -25,
-        -32
+        -29,
+        -34
       ],
       "collision_rect": [
         -16,
         -12,
         32,
         14
-      ]
+      ],
+      "source_revision": "Batch-4 Rev2"
     },
     "fence_wood": {
       "name": "木质农田围栏",
       "res_path": "res://assets/art_test/environment_batch4/fence_wood_v3.png",
       "raw_size": [
-        99,
-        52
+        87,
+        45
       ],
       "target_size": [
         68,
-        38
+        36
       ],
       "display_size_2x": [
         136,
-        76
+        72
       ],
       "anchor_px": [
         34,
-        32
+        30
       ],
       "sprite_offset_uncentered": [
         -34,
-        -32
+        -30
       ],
       "collision_rect": [
-        -30,
+        -28,
         -10,
-        60,
+        56,
         12
-      ]
+      ],
+      "source_revision": "Batch-4 Rev2"
     },
     "village_gate": {
       "name": "青瓦木院门",
       "res_path": "res://assets/art_test/environment_batch4/village_gate_v3.png",
       "raw_size": [
-        91,
-        84
+        115,
+        88
       ],
       "target_size": [
-        72,
-        66
+        88,
+        68
       ],
       "display_size_2x": [
-        144,
-        132
+        176,
+        136
       ],
       "anchor_px": [
-        36,
-        58
+        44,
+        60
       ],
       "sprite_offset_uncentered": [
-        -36,
-        -58
+        -44,
+        -60
       ],
-      "collision_rect": []
+      "collision_rect": [],
+      "source_revision": "Batch-4 Rev2"
     },
     "village_stele": {
       "name": "青石村石碑",
@@ -506,106 +519,318 @@
       "name": "青石山道石阶",
       "res_path": "res://assets/art_test/environment_batch4/mountain_stairs_v3.png",
       "raw_size": [
-        159,
-        133
+        151,
+        119
       ],
       "target_size": [
-        116,
-        98
+        120,
+        94
       ],
       "display_size_2x": [
-        232,
-        196
+        240,
+        188
       ],
       "anchor_px": [
-        58,
-        88
+        60,
+        84
       ],
       "sprite_offset_uncentered": [
-        -58,
-        -88
+        -60,
+        -84
       ],
-      "collision_rect": []
+      "collision_rect": [],
+      "source_revision": "Batch-4 Rev2"
     },
     "farmland_wheat": {
       "name": "金色麦田",
       "res_path": "res://assets/art_test/environment_batch4/farmland_wheat_v3.png",
       "raw_size": [
-        91,
-        64
+        79,
+        58
       ],
       "target_size": [
-        74,
-        54
+        68,
+        50
       ],
       "display_size_2x": [
-        148,
-        108
+        136,
+        100
       ],
       "anchor_px": [
-        37,
-        46
+        34,
+        42
       ],
       "sprite_offset_uncentered": [
-        -37,
-        -46
+        -34,
+        -42
       ],
-      "collision_rect": []
+      "collision_rect": [],
+      "source_revision": "Batch-4 Rev2"
     },
     "farmland_cabbage": {
       "name": "青菜药圃",
       "res_path": "res://assets/art_test/environment_batch4/farmland_cabbage_v3.png",
       "raw_size": [
-        127,
-        64
-      ],
-      "target_size": [
-        102,
-        54
-      ],
-      "display_size_2x": [
-        204,
-        108
-      ],
-      "anchor_px": [
-        51,
+        120,
         46
       ],
-      "sprite_offset_uncentered": [
-        -51,
-        -46
+      "target_size": [
+        100,
+        42
       ],
-      "collision_rect": []
+      "display_size_2x": [
+        200,
+        84
+      ],
+      "anchor_px": [
+        50,
+        34
+      ],
+      "sprite_offset_uncentered": [
+        -50,
+        -34
+      ],
+      "collision_rect": [],
+      "source_revision": "Batch-4 Rev2"
     },
     "scarecrow": {
       "name": "斗笠稻草人",
       "res_path": "res://assets/art_test/environment_batch4/scarecrow_v3.png",
       "raw_size": [
         74,
-        86
+        72
       ],
       "target_size": [
-        54,
-        62
+        60,
+        58
       ],
       "display_size_2x": [
-        108,
-        124
+        120,
+        116
       ],
       "anchor_px": [
-        27,
-        56
+        30,
+        52
       ],
       "sprite_offset_uncentered": [
-        -27,
-        -56
+        -30,
+        -52
       ],
       "collision_rect": [
         -8,
         -10,
         16,
         12
-      ]
+      ],
+      "source_revision": "Batch-4 Rev2"
+    },
+    "waterwheel_wheel": {
+      "name": "水车独立旋转轮体",
+      "res_path": "res://assets/art_test/environment_batch4/waterwheel_wheel_v3.png",
+      "raw_size": [
+        92,
+        91
+      ],
+      "target_size": [
+        74,
+        74
+      ],
+      "display_size_2x": [
+        148,
+        148
+      ],
+      "anchor_px": [
+        37,
+        37
+      ],
+      "sprite_offset_uncentered": [
+        -37,
+        -37
+      ],
+      "collision_rect": [],
+      "source_revision": "Batch-4 Rev2"
+    },
+    "waterwheel_frame": {
+      "name": "水车独立木支架",
+      "res_path": "res://assets/art_test/environment_batch4/waterwheel_frame_v3.png",
+      "raw_size": [
+        85,
+        71
+      ],
+      "target_size": [
+        70,
+        58
+      ],
+      "display_size_2x": [
+        140,
+        116
+      ],
+      "anchor_px": [
+        35,
+        50
+      ],
+      "sprite_offset_uncentered": [
+        -35,
+        -50
+      ],
+      "collision_rect": [
+        -24,
+        -18,
+        48,
+        20
+      ],
+      "source_revision": "Batch-4 Rev2"
+    },
+    "waterwheel_splash": {
+      "name": "水车水槽与水花",
+      "res_path": "res://assets/art_test/environment_batch4/waterwheel_splash_v3.png",
+      "raw_size": [
+        150,
+        91
+      ],
+      "target_size": [
+        112,
+        70
+      ],
+      "display_size_2x": [
+        224,
+        140
+      ],
+      "anchor_px": [
+        56,
+        60
+      ],
+      "sprite_offset_uncentered": [
+        -56,
+        -60
+      ],
+      "collision_rect": [],
+      "source_revision": "Batch-4 Rev2"
+    },
+    "cliff_large": {
+      "name": "后山大型岩壁",
+      "res_path": "res://assets/art_test/environment_batch4/cliff_large_v3.png",
+      "raw_size": [
+        142,
+        134
+      ],
+      "target_size": [
+        118,
+        112
+      ],
+      "display_size_2x": [
+        236,
+        224
+      ],
+      "anchor_px": [
+        59,
+        102
+      ],
+      "sprite_offset_uncentered": [
+        -59,
+        -102
+      ],
+      "collision_rect": [
+        -50,
+        -48,
+        100,
+        48
+      ],
+      "source_revision": "Batch-4 Rev2"
+    },
+    "cliff_mid": {
+      "name": "后山中型岩壁",
+      "res_path": "res://assets/art_test/environment_batch4/cliff_mid_v3.png",
+      "raw_size": [
+        75,
+        110
+      ],
+      "target_size": [
+        64,
+        92
+      ],
+      "display_size_2x": [
+        128,
+        184
+      ],
+      "anchor_px": [
+        32,
+        82
+      ],
+      "sprite_offset_uncentered": [
+        -32,
+        -82
+      ],
+      "collision_rect": [
+        -26,
+        -38,
+        52,
+        38
+      ],
+      "source_revision": "Batch-4 Rev2"
+    },
+    "cliff_rock_spire": {
+      "name": "后山峻石岩峰",
+      "res_path": "res://assets/art_test/environment_batch4/cliff_rock_spire_v3.png",
+      "raw_size": [
+        81,
+        113
+      ],
+      "target_size": [
+        70,
+        94
+      ],
+      "display_size_2x": [
+        140,
+        188
+      ],
+      "anchor_px": [
+        35,
+        84
+      ],
+      "sprite_offset_uncentered": [
+        -35,
+        -84
+      ],
+      "collision_rect": [
+        -28,
+        -32,
+        56,
+        32
+      ],
+      "source_revision": "Batch-4 Rev2"
+    },
+    "stone_wall": {
+      "name": "青石院墙",
+      "res_path": "res://assets/art_test/environment_batch4/stone_wall_v3.png",
+      "raw_size": [
+        85,
+        45
+      ],
+      "target_size": [
+        70,
+        38
+      ],
+      "display_size_2x": [
+        140,
+        76
+      ],
+      "anchor_px": [
+        35,
+        32
+      ],
+      "sprite_offset_uncentered": [
+        -35,
+        -32
+      ],
+      "collision_rect": [
+        -30,
+        -14,
+        60,
+        14
+      ],
+      "source_revision": "Batch-4 Rev2"
     }
-  }
+  },
+  "raw_source_rev2": "res://assets/raw/chatgpt_environment_batch4_rev2_raw.png"
 }
