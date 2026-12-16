@@ -1,0 +1,62 @@
+{
+  "batch_version": "Batch-3 (Qingshi Terrain 12x8 Tileset)",
+  "raw_source": "res://assets/raw/chatgpt_terrain_batch3_raw.png",
+  "atlas": "res://assets/art_test/terrain_batch3/qingshi_terrain_batch3_atlas.png",
+  "atlas_size": [
+    384,
+    256
+  ],
+  "tile_size": [
+    32,
+    32
+  ],
+  "grid": {
+    "cols": 12,
+    "rows": 8
+  },
+  "row_catalog": {
+    "row_0": "Natural grass variants (c0-c7) + grass-to-dirt scatter transitions (c8-c11)",
+    "row_1": "Wildflower grass variants (c0-c5) + grass-to-dirt edge transitions (c6-c11)",
+    "row_2": "Mossy bluestone flagstones & cobblestone road (c0-c7) + road corner/T-junction masks (c8-c11)",
+    "row_3": "Natural dirt path & grassy edges (c0-c8) + dirt intersection masks (c9-c11)",
+    "row_4": "Sparkling creek water (c0-c1), lotus water (c2-c3), pebble shallows (c4-c5), curved banks (c6-c10), waterfall (c11)",
+    "row_5": "Layered rock cliff faces (c0-c7), bluestone stairs (c8-c10), cliff cap (c11)",
+    "row_6": "Cliff corners (c0-c2), mossy boulders (c3-c6), ferns & reeds (c7-c11)",
+    "row_7": "Wildflower patches, grass tufts & mossy foliage borders (c0-c11)"
+  },
+  "edge_seam_metrics": {
+    "(0,0)": {
+      "lr_mean_diff": 11.94,
+      "tb_mean_diff": 8.4
+    },
+    "(1,0)": {
+      "lr_mean_diff": 18.22,
+      "tb_mean_diff": 10.91
+    },
+    "(2,2)": {
+      "lr_mean_diff": 30.75,
+      "tb_mean_diff": 34.36
+    },
+    "(3,2)": {
+      "lr_mean_diff": 31.39,
+      "tb_mean_diff": 40.51
+    },
+    "(6,3)": {
+      "lr_mean_diff": 16.99,
+      "tb_mean_diff": 31.58
+    },
+    "(0,4)": {
+      "lr_mean_diff": 12.79,
+      "tb_mean_diff": 24.84
+    },
+    "(1,4)": {
+      "lr_mean_diff": 12.75,
+      "tb_mean_diff": 23.26
+    }
+  },
+  "audit_notes": [
+    "GRID_DIVIDERS_CLEANED: Dark 4-5px grid bars in the raw 1024x682 sheet were completely trimmed before 32x32 downscaling.",
+    "SEAMLESSNESS_CHECK: Base grass (0,0)/(1,0), bluestone (2,2)/(3,2), dirt (6,3), and water (0,4)/(1,4) tile cleanly with low border delta when mixed across variants; dedicated 3x3 minimal 16-state autotile bitmask sheets for Riverbank & Bluestone Road are recommended if full Godot Terrain auto-painting is desired in Phase C.",
+    "WATER_ANIMATION: Row 4 provides 2 sparkling water variants (c0, c1) suitable for gentle 2-frame shimmer; a dedicated 4-frame directional flow strip can be added in Phase C."
+  ]
+}
