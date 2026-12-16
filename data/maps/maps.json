@@ -1,0 +1,280 @@
+{
+  "world_name": "九州灵域",
+  "regions_roadmap": [
+    {"id": "qingyun_mortal_domain", "name": "青云凡域", "implemented": true, "recommended_realm": "凡人 ~ 炼气十三层"},
+    {"id": "luoxia_mountain_range", "name": "落霞山脉深处", "implemented": false, "recommended_realm": "筑基期"},
+    {"id": "xuanshuang_snowfield", "name": "玄霜雪原", "implemented": false, "recommended_realm": "筑基 ~ 结丹期"},
+    {"id": "chiyan_desert", "name": "赤炎荒漠", "implemented": false, "recommended_realm": "结丹期"},
+    {"id": "tianyan_peaks", "name": "天衍群山", "implemented": false, "recommended_realm": "元婴期"},
+    {"id": "youming_swamp", "name": "幽冥古泽", "implemented": false, "recommended_realm": "元婴 ~ 化神期"},
+    {"id": "canghai_isles", "name": "沧海诸岛", "implemented": false, "recommended_realm": "化神 ~ 炼虚期"},
+    {"id": "zhongzhou_spirit_domain", "name": "中州灵域", "implemented": false, "recommended_realm": "合体 ~ 大乘期"},
+    {"id": "ancient_remnant_realm", "name": "上古遗界", "implemented": false, "recommended_realm": "渡劫期"}
+  ],
+  "maps": {
+    "qingshi_village": {
+      "id": "qingshi_village",
+      "name": "青石村",
+      "region": "青云凡域",
+      "size": [1280, 800],
+      "theme": "grass",
+      "ambient_qi": 0.45,
+      "danger_level": 0,
+      "high_risk_warning": false,
+      "bgm": "peaceful",
+      "player_default_spawn": [340, 430],
+      "description": "群山环抱的古朴凡人村落，白墙黛瓦、溪水石桥、炊烟袅袅。村东北翠竹环绕的山坡坐落着一座荒废多年的残破古祠，灵气隐现。",
+      "buildings": [
+        {"type": "house_village", "pos": [250, 275], "label": "自家瓦舍", "chimney": true},
+        {"type": "house_elder", "pos": [505, 255], "label": "陈村长宅院", "chimney": true},
+        {"type": "village_well", "pos": [445, 425], "label": "村口古石井"},
+        {"type": "house_village", "pos": [855, 575], "label": "猎户阿虎家", "chimney": true},
+        {"type": "ancient_shrine", "pos": [1010, 225], "label": "后山残破古祠"},
+        {"type": "meditation_mat", "pos": [1010, 325], "label": "古祠聚灵蒲团", "qi_bonus": 0.45},
+        {"type": "stone_lantern", "pos": [370, 375], "label": ""},
+        {"type": "stone_lantern", "pos": [760, 390], "label": ""},
+        {"type": "stone_lantern", "pos": [935, 295], "label": ""},
+        {"type": "notice_board", "pos": [305, 485], "label": "村口石碑"}
+      ],
+      "portals": [
+        {"pos": [64, 415], "target_map": "linchuan_city", "target_pos": [930, 340], "label": "西行：往【临川城】"},
+        {"pos": [1215, 435], "target_map": "luoxia_forest", "target_pos": [90, 340], "label": "东行：入【落霞森林】"}
+      ],
+      "gather_nodes": [
+        {"id": "qs_herb_1", "item_id": "zhixue_herb", "sprite": "mortal_herb_node", "pos": [210, 565], "respawn_days": 2},
+        {"id": "qs_herb_2", "item_id": "zhixue_herb", "sprite": "mortal_herb_node", "pos": [295, 610], "respawn_days": 2},
+        {"id": "qs_herb_3", "item_id": "qingxin_grass", "sprite": "mortal_herb_node", "pos": [745, 550], "respawn_days": 2},
+        {"id": "qs_herb_4", "item_id": "ninglu_herb", "sprite": "spirit_herb_node", "pos": [1125, 255], "respawn_days": 4}
+      ],
+      "enemies": [],
+      "chests": [
+        {"id": "chest_qs_shrine", "pos": [1105, 195], "items": [{"item_id": "stone_chipped", "count": 6}, {"item_id": "qingxin_grass", "count": 2}]}
+      ]
+    },
+    "linchuan_city": {
+      "id": "linchuan_city",
+      "name": "临川城",
+      "region": "青云凡域",
+      "size": [1024, 640],
+      "theme": "market",
+      "ambient_qi": 0.55,
+      "danger_level": 0,
+      "high_risk_warning": false,
+      "bgm": "market",
+      "player_default_spawn": [860, 340],
+      "description": "青云凡域繁华的凡俗城镇，商贾云集。城北石阶通往云雾掩映的修仙者交易地——青云坊市。",
+      "buildings": [
+        {"type": "pavilion_jade", "pos": [350, 210], "label": "济世药堂"},
+        {"type": "house_town", "pos": [620, 210], "label": "临川悦来客栈"},
+        {"type": "house_town", "pos": [260, 470], "label": "百炼凡铁铺"},
+        {"type": "notice_board", "pos": [505, 340], "label": "临川城悬赏皇榜"}
+      ],
+      "portals": [
+        {"pos": [965, 340], "target_map": "qingshi_village", "target_pos": [110, 340], "label": "东归：回【青石村】"},
+        {"pos": [512, 65], "target_map": "qingyun_market", "target_pos": [512, 560], "label": "北上山道：往【青云坊市】"}
+      ],
+      "gather_nodes": [
+        {"id": "lc_herb_1", "item_id": "qingxin_grass", "sprite": "mortal_herb_node", "pos": [155, 220], "respawn_days": 2}
+      ],
+      "enemies": [],
+      "chests": [
+        {"id": "chest_lc_inn", "pos": [705, 225], "items": [{"item_id": "zhixue_herb", "count": 2}, {"item_id": "stone_chipped", "count": 8}]}
+      ]
+    },
+    "luoxia_forest": {
+      "id": "luoxia_forest",
+      "name": "落霞森林",
+      "region": "青云凡域",
+      "size": [1280, 800],
+      "theme": "forest",
+      "ambient_qi": 1.15,
+      "danger_level": 2,
+      "high_risk_warning": false,
+      "bgm": "peaceful",
+      "player_default_spawn": [110, 360],
+      "description": "古木蔽日、翠竹伴溪的灵气山林。外围多野兽草药，深处栖息着妖兽、血煞劫修与千年树妖守护兽。",
+      "buildings": [
+        {"type": "meditation_mat", "pos": [620, 170], "label": "林间灵泉石台", "qi_bonus": 0.35}
+      ],
+      "portals": [
+        {"pos": [50, 360], "target_map": "qingshi_village", "target_pos": [910, 340], "label": "西行：回【青石村】"},
+        {"pos": [640, 60], "target_map": "qingyun_market", "target_pos": [910, 340], "label": "北径：往【青云坊市】"},
+        {"pos": [1220, 420], "target_map": "yinwu_mountains", "target_pos": [100, 360], "label": "东入险境：【隐雾山脉】"}
+      ],
+      "gather_nodes": [
+        {"id": "lx_herb_1", "item_id": "zhixue_herb", "sprite": "mortal_herb_node", "pos": [230, 260], "respawn_days": 2},
+        {"id": "lx_sherb_1", "item_id": "ninglu_herb", "sprite": "spirit_herb_node", "pos": [480, 220], "respawn_days": 3},
+        {"id": "lx_sherb_2", "item_id": "ninglu_herb", "sprite": "spirit_herb_node", "pos": [760, 580], "respawn_days": 3},
+        {"id": "lx_sherb_3", "item_id": "chiyang_flower", "sprite": "spirit_herb_node", "pos": [1060, 220], "respawn_days": 4},
+        {"id": "lx_wood_1", "item_id": "lingzhu_wood", "sprite": "spirit_herb_node", "pos": [560, 460], "respawn_days": 3},
+        {"id": "lx_ore_1", "item_id": "black_iron_ore", "sprite": "ore_vein_node", "pos": [860, 250], "respawn_days": 4}
+      ],
+      "enemies": [
+        {"enemy_id": "wild_boar", "pos": [290, 460]},
+        {"enemy_id": "wild_boar", "pos": [380, 310]},
+        {"enemy_id": "crimson_wolf", "pos": [670, 380]},
+        {"enemy_id": "venom_serpent", "pos": [820, 520]},
+        {"enemy_id": "bloodfiend_rogue", "pos": [980, 310]},
+        {"enemy_id": "ancient_treant", "pos": [1080, 620]}
+      ],
+      "chests": [
+        {"id": "chest_lx_ruin", "pos": [1040, 175], "items": [{"item_id": "cave_map_fragment", "count": 1}, {"item_id": "stone_low", "count": 2}]}
+      ]
+    },
+    "qingyun_market": {
+      "id": "qingyun_market",
+      "name": "青云坊市",
+      "region": "青云凡域",
+      "size": [1024, 680],
+      "theme": "market",
+      "ambient_qi": 1.45,
+      "danger_level": 0,
+      "high_risk_warning": false,
+      "bgm": "market",
+      "player_default_spawn": [512, 550],
+      "description": "群山环抱的修仙者坊市，受万宝商盟与青玄宗联手庇护，严禁私斗。设有万宝阁、百草丹铺、天工铁肆与公共丹炉器炉。",
+      "buildings": [
+        {"type": "pavilion_market", "pos": [340, 175], "label": "万宝阁"},
+        {"type": "pavilion_jade", "pos": [680, 175], "label": "百草丹铺"},
+        {"type": "house_town", "pos": [440, 430], "label": "天工铁肆"},
+        {"type": "alchemy_furnace", "pos": [765, 275], "label": "百草公共三足丹鼎", "station": "alchemy_furnace"},
+        {"type": "forging_anvil", "pos": [575, 455], "label": "天工地火炼器炉", "station": "forging_anvil"},
+        {"type": "meditation_mat", "pos": [210, 275], "label": "坊市聚灵阵盘", "qi_bonus": 0.55}
+      ],
+      "portals": [
+        {"pos": [512, 625], "target_map": "linchuan_city", "target_pos": [512, 120], "label": "南下：回【临川城】"},
+        {"pos": [965, 340], "target_map": "luoxia_forest", "target_pos": [640, 120], "label": "东南山径：入【落霞森林】"},
+        {"pos": [512, 65], "target_map": "qingxuan_outskirts", "target_pos": [512, 560], "label": "北登云阶：往【青玄宗外围】"}
+      ],
+      "gather_nodes": [],
+      "enemies": [],
+      "chests": []
+    },
+    "yinwu_mountains": {
+      "id": "yinwu_mountains",
+      "name": "隐雾山脉",
+      "region": "青云凡域",
+      "size": [1152, 720],
+      "theme": "mountain",
+      "ambient_qi": 1.85,
+      "danger_level": 3,
+      "high_risk_warning": true,
+      "bgm": "cave",
+      "player_default_spawn": [100, 360],
+      "description": "【高危区域】终年浓雾不散的险峻灵山，寒晶灵矿裸露，血煞门劫修出没。山腹深处隐藏着太虚古修洞府封印石门。",
+      "buildings": [
+        {"type": "cave_portal", "pos": [1010, 210], "label": "古修洞府封印入口"},
+        {"type": "notice_board", "pos": [180, 300], "label": "散修警示残碑"}
+      ],
+      "portals": [
+        {"pos": [50, 360], "target_map": "luoxia_forest", "target_pos": [1160, 420], "label": "西退：返【落霞森林】"},
+        {"pos": [1010, 255], "target_map": "ancient_cave", "target_pos": [120, 380], "label": "踏入秘境：【古修洞府】（高危秘境）", "warn_danger": true}
+      ],
+      "gather_nodes": [
+        {"id": "yw_ore_1", "item_id": "black_iron_ore", "sprite": "ore_vein_node", "pos": [380, 220], "respawn_days": 3},
+        {"id": "yw_ore_2", "item_id": "hanjing_ore", "sprite": "ore_vein_node", "pos": [680, 190], "respawn_days": 4},
+        {"id": "yw_ore_3", "item_id": "hanjing_ore", "sprite": "ore_vein_node", "pos": [820, 560], "respawn_days": 4},
+        {"id": "yw_herb_1", "item_id": "chiyang_flower", "sprite": "spirit_herb_node", "pos": [560, 540], "respawn_days": 4}
+      ],
+      "enemies": [
+        {"enemy_id": "crimson_wolf", "pos": [360, 440]},
+        {"enemy_id": "venom_serpent", "pos": [580, 360]},
+        {"enemy_id": "bloodfiend_rogue", "pos": [760, 300]},
+        {"enemy_id": "bloodfiend_rogue", "pos": [890, 440]}
+      ],
+      "chests": [
+        {"id": "chest_yw_cliff", "pos": [920, 590], "items": [{"item_id": "stone_low", "count": 4}, {"item_id": "talisman_shenxing", "count": 2}]}
+      ]
+    },
+    "ancient_cave": {
+      "id": "ancient_cave",
+      "name": "古修洞府·太虚秘境",
+      "region": "青云凡域",
+      "size": [1280, 768],
+      "theme": "cave",
+      "ambient_qi": 2.60,
+      "danger_level": 4,
+      "high_risk_warning": true,
+      "bgm": "cave",
+      "player_default_spawn": [120, 380],
+      "description": "【秘境险地】上古太虚散人坐化洞府。设有五行相生石碑大阵、地火机关、青铜傀儡卫、破壁隐藏密室及核心传承祭坛！死亡将承受秘境风险惩罚。",
+      "buildings": [
+        {"type": "meditation_mat", "pos": [1090, 380], "label": "太虚灵眼祭坛蒲团", "qi_bonus": 1.20},
+        {"type": "alchemy_furnace", "pos": [940, 165], "label": "古修遗留紫金丹鼎", "station": "alchemy_furnace"}
+      ],
+      "portals": [
+        {"pos": [65, 380], "target_map": "yinwu_mountains", "target_pos": [960, 290], "label": "离开洞府：返【隐雾山脉】"}
+      ],
+      "puzzle_pillars": [
+        {"element": "gold", "index": 0, "pos": [350, 250], "label": "庚金石碑"},
+        {"element": "water", "index": 2, "pos": [470, 250], "label": "玄水石碑"},
+        {"element": "wood", "index": 1, "pos": [590, 250], "label": "乙木石碑"},
+        {"element": "fire", "index": 3, "pos": [410, 500], "label": "离火石碑"},
+        {"element": "earth", "index": 4, "pos": [530, 500], "label": "厚土石碑"}
+      ],
+      "traps": [
+        {"pos": [270, 380], "period": 2.6, "phase": 0.0, "damage": 28},
+        {"pos": [450, 380], "period": 2.6, "phase": 1.3, "damage": 28},
+        {"pos": [660, 380], "period": 2.4, "phase": 0.6, "damage": 32},
+        {"pos": [790, 380], "period": 2.4, "phase": 1.5, "damage": 32}
+      ],
+      "secret_room": {
+        "seal_pos": [740, 180],
+        "chest_id": "chest_cave_secret",
+        "chest_pos": [740, 115],
+        "items": [
+          {"item_id": "qingxuan_token", "count": 1},
+          {"item_id": "bagua_jade_plate", "count": 1},
+          {"item_id": "taixu_relic_shard", "count": 2}
+        ]
+      },
+      "legacy_altar": {
+        "pos": [1090, 320],
+        "base_manual": "item_manual_taixu",
+        "options": [
+          {"id": "sword_path", "label": "择取【太虚古剑】（攻伐飞剑极品）", "item_id": "taixu_ancient_sword", "count": 1},
+          {"id": "pill_path", "label": "择取【破障灵丹x2 + 聚气丹x4】（冲关破境至宝）", "item_id": "pill_pozhang", "count": 2, "extra_item": "pill_juqi", "extra_count": 4},
+          {"id": "wealth_path", "label": "择取【中品灵石x1 + 下品灵石x20】（雄厚财力）", "item_id": "stone_mid", "count": 1, "extra_item": "stone_low", "extra_count": 20}
+        ]
+      },
+      "gather_nodes": [
+        {"id": "cv_ore_1", "item_id": "hanjing_ore", "sprite": "ore_vein_node", "pos": [310, 610], "respawn_days": 5}
+      ],
+      "enemies": [
+        {"enemy_id": "bronze_puppet", "pos": [520, 380]},
+        {"enemy_id": "bronze_puppet", "pos": [860, 330]},
+        {"enemy_id": "bronze_puppet", "pos": [860, 450]}
+      ],
+      "chests": [
+        {"id": "chest_cave_entry", "pos": [230, 210], "items": [{"item_id": "pill_huichun", "count": 2}, {"item_id": "talisman_fireball", "count": 2}]},
+        {"id": "chest_cave_hall", "pos": [960, 560], "items": [{"item_id": "stone_low", "count": 8}, {"item_id": "manual_fragment_ancient", "count": 2}]}
+      ]
+    },
+    "qingxuan_outskirts": {
+      "id": "qingxuan_outskirts",
+      "name": "青玄宗外围·迎仙山门",
+      "region": "青云凡域",
+      "size": [1024, 640],
+      "theme": "market",
+      "ambient_qi": 2.25,
+      "danger_level": 0,
+      "high_risk_warning": false,
+      "bgm": "market",
+      "player_default_spawn": [512, 540],
+      "description": "青云凡域正道魁首【青玄宗】外围迎仙广场，白玉牌坊直入云霄，天地灵气极为浓郁。",
+      "buildings": [
+        {"type": "sect_gate", "pos": [512, 145], "label": "青玄宗白玉山门"},
+        {"type": "meditation_mat", "pos": [330, 340], "label": "迎仙台灵脉蒲团", "qi_bonus": 0.75},
+        {"type": "meditation_mat", "pos": [694, 340], "label": "迎仙台灵脉蒲团", "qi_bonus": 0.75}
+      ],
+      "portals": [
+        {"pos": [512, 595], "target_map": "qingyun_market", "target_pos": [512, 120], "label": "南下云阶：返【青云坊市】"}
+      ],
+      "gather_nodes": [
+        {"id": "qx_sherb_1", "item_id": "ninglu_herb", "sprite": "spirit_herb_node", "pos": [190, 250], "respawn_days": 3}
+      ],
+      "enemies": [],
+      "chests": []
+    }
+  }
+}

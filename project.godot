@@ -1,0 +1,52 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="凡尘问仙"
+config/description="东方仙侠开放世界 2D 俯视角像素 RPG"
+config/version="1.0.0"
+run/main_scene="res://scenes/main/main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://assets/ui/icon.png"
+
+[autoload]
+
+EventBus="*res://scripts/core/event_bus.gd"
+DataManager="*res://scripts/core/data_manager.gd"
+AudioManager="*res://scripts/core/audio_manager.gd"
+TimeManager="*res://scripts/core/time_manager.gd"
+GameState="*res://scripts/core/game_state.gd"
+CultivationSystem="*res://scripts/cultivation/cultivation_system.gd"
+InventorySystem="*res://scripts/inventory/inventory_system.gd"
+CraftingSystem="*res://scripts/crafting/crafting_system.gd"
+QuestSystem="*res://scripts/quest/quest_system.gd"
+CombatSystem="*res://scripts/combat/combat_system.gd"
+SaveManager="*res://scripts/save/save_manager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[debug]
+
+file_logging/enable_file_logging=false
+
+[rendering]
+
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.06, 0.09, 0.12, 1)

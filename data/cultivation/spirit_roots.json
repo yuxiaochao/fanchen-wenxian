@@ -1,0 +1,172 @@
+{
+  "elements": {
+    "gold": {
+      "id": "gold",
+      "name": "金灵根",
+      "short": "金",
+      "is_special": false,
+      "color": "#F4D462",
+      "counters": "wood",
+      "spell_power_bonus": 0.14,
+      "pill_absorb_bonus": 0.0,
+      "forging_bonus": 0.12,
+      "alchemy_bonus": 0.0,
+      "speed_bonus": 0.05,
+      "description": "庚金锋锐，御剑与金系攻伐威力卓绝，兼通炼器百炼之术。"
+    },
+    "wood": {
+      "id": "wood",
+      "name": "木灵根",
+      "short": "木",
+      "is_special": false,
+      "color": "#5CDC76",
+      "counters": "earth",
+      "spell_power_bonus": 0.06,
+      "pill_absorb_bonus": 0.22,
+      "forging_bonus": 0.0,
+      "alchemy_bonus": 0.15,
+      "speed_bonus": 0.05,
+      "description": "乙木生机绵长，丹药吸收效率极高，天然亲和百草丹道。"
+    },
+    "water": {
+      "id": "water",
+      "name": "水灵根",
+      "short": "水",
+      "is_special": false,
+      "color": "#56BAF6",
+      "counters": "fire",
+      "spell_power_bonus": 0.08,
+      "pill_absorb_bonus": 0.12,
+      "forging_bonus": 0.0,
+      "alchemy_bonus": 0.05,
+      "speed_bonus": 0.08,
+      "description": "玄水润脉，灵力恢复与吐纳行气尤为绵密顺畅。"
+    },
+    "fire": {
+      "id": "fire",
+      "name": "火灵根",
+      "short": "火",
+      "is_special": false,
+      "color": "#F66648",
+      "counters": "gold",
+      "spell_power_bonus": 0.16,
+      "pill_absorb_bonus": 0.04,
+      "forging_bonus": 0.10,
+      "alchemy_bonus": 0.16,
+      "speed_bonus": 0.04,
+      "description": "离火炽烈，火法爆裂无匹，控火炼丹与熔矿炼器皆得天独厚。"
+    },
+    "earth": {
+      "id": "earth",
+      "name": "土灵根",
+      "short": "土",
+      "is_special": false,
+      "color": "#CE9E5C",
+      "counters": "water",
+      "spell_power_bonus": 0.06,
+      "pill_absorb_bonus": 0.10,
+      "forging_bonus": 0.08,
+      "alchemy_bonus": 0.04,
+      "speed_bonus": 0.04,
+      "description": "厚土载物，根基沉稳，护体防御与破境护脉更为牢靠。"
+    },
+    "wind": {
+      "id": "wind",
+      "name": "风灵根",
+      "short": "风",
+      "is_special": true,
+      "color": "#7AF4D2",
+      "counters": "earth",
+      "spell_power_bonus": 0.15,
+      "pill_absorb_bonus": 0.08,
+      "forging_bonus": 0.04,
+      "alchemy_bonus": 0.04,
+      "speed_bonus": 0.18,
+      "description": "异灵根·巽风化形，身法与御风遁术迅捷绝伦，吐纳如长鲸吸川。"
+    },
+    "thunder": {
+      "id": "thunder",
+      "name": "雷灵根",
+      "short": "雷",
+      "is_special": true,
+      "color": "#C688FF",
+      "counters": "wood",
+      "spell_power_bonus": 0.25,
+      "pill_absorb_bonus": 0.05,
+      "forging_bonus": 0.10,
+      "alchemy_bonus": 0.0,
+      "speed_bonus": 0.15,
+      "description": "异灵根·九霄天雷，至刚至阳，破邪克魔，法术杀伐冠绝同阶。"
+    },
+    "ice": {
+      "id": "ice",
+      "name": "冰灵根",
+      "short": "冰",
+      "is_special": true,
+      "color": "#A4ECFF",
+      "counters": "fire",
+      "spell_power_bonus": 0.18,
+      "pill_absorb_bonus": 0.12,
+      "forging_bonus": 0.0,
+      "alchemy_bonus": 0.08,
+      "speed_bonus": 0.14,
+      "description": "异灵根·玄冰凝魄，心神澄澈，兼具冰封迟缓之力与高神识清明度。"
+    },
+    "dark": {
+      "id": "dark",
+      "name": "暗灵根",
+      "short": "暗",
+      "is_special": true,
+      "color": "#8E6CC8",
+      "counters": "water",
+      "spell_power_bonus": 0.18,
+      "pill_absorb_bonus": 0.10,
+      "forging_bonus": 0.05,
+      "alchemy_bonus": 0.05,
+      "speed_bonus": 0.12,
+      "description": "异灵根·幽冥隐曜，收敛气息如入无人之境，奇袭偷袭威力倍增。"
+    }
+  },
+  "count_tiers": {
+    "1": {
+      "title": "天灵根（单灵根）",
+      "cultivation_mult": 1.60,
+      "breakthrough_bonus": 0.15,
+      "pill_efficiency": 1.15,
+      "hunyuan_synergy": 1.0,
+      "weight": 8
+    },
+    "2": {
+      "title": "真灵根（双灵根）",
+      "cultivation_mult": 1.32,
+      "breakthrough_bonus": 0.08,
+      "pill_efficiency": 1.10,
+      "hunyuan_synergy": 1.05,
+      "weight": 22
+    },
+    "3": {
+      "title": "普通灵根（三灵根）",
+      "cultivation_mult": 1.10,
+      "breakthrough_bonus": 0.03,
+      "pill_efficiency": 1.05,
+      "hunyuan_synergy": 1.15,
+      "weight": 36
+    },
+    "4": {
+      "title": "杂灵根（四灵根）",
+      "cultivation_mult": 0.94,
+      "breakthrough_bonus": 0.0,
+      "pill_efficiency": 1.12,
+      "hunyuan_synergy": 1.35,
+      "weight": 22
+    },
+    "5": {
+      "title": "伪灵根（五行俱全）",
+      "cultivation_mult": 0.86,
+      "breakthrough_bonus": -0.02,
+      "pill_efficiency": 1.20,
+      "hunyuan_synergy": 1.55,
+      "weight": 12
+    }
+  }
+}

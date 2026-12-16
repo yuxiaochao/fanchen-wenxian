@@ -1,0 +1,277 @@
+{
+  "factions": [
+    {"id": "mortal_folk", "name": "凡俗黎庶", "alignment": "中立", "specialty": "农耕采药、市井百业", "relations": {}},
+    {"id": "qingxuan_sect", "name": "青玄宗", "alignment": "正道宗门", "specialty": "御剑正法、镇守青云凡域", "relations": {"bloodfiend_sect": -80, "baicao_valley": 50}},
+    {"id": "baicao_valley", "name": "百草谷", "alignment": "正道丹宗", "specialty": "灵植培育、岐黄炼丹", "relations": {"wanbao_alliance": 60}},
+    {"id": "tiangong_forge", "name": "天工坊", "alignment": "中立器宗", "specialty": "百炼法器、机关傀儡", "relations": {"wanbao_alliance": 60}},
+    {"id": "wanbao_alliance", "name": "万宝商盟", "alignment": "中立商盟", "specialty": "九州灵石与奇珍流通", "relations": {"rogue_union": 40}},
+    {"id": "bloodfiend_sect", "name": "血煞门", "alignment": "诡秘邪派", "specialty": "夺宝劫修、血煞秘术", "relations": {"qingxuan_sect": -80, "rogue_union": -50}},
+    {"id": "rogue_union", "name": "散修联盟", "alignment": "松散互助", "specialty": "山野探秘、地摊互通有无", "relations": {"bloodfiend_sect": -50}},
+    {"id": "ancient_clan", "name": "古修遗族", "alignment": "隐世传承", "specialty": "守护上古太虚阵道秘辛", "relations": {}}
+  ],
+  "shops": {
+    "linchuan_apothecary": {
+      "name": "临川城·济世药堂",
+      "currency_label": "碎灵石/铜钱折算",
+      "refresh_days": 3,
+      "items": [
+        {"item_id": "zhixue_herb", "stock": 12, "base_mult": 1.0},
+        {"item_id": "qingxin_grass", "stock": 10, "base_mult": 1.0},
+        {"item_id": "mortal_wood_stick", "stock": 2, "base_mult": 1.0},
+        {"item_id": "pill_huichun", "stock": 3, "base_mult": 1.15}
+      ]
+    },
+    "wanbao_pavilion": {
+      "name": "青云坊市·万宝阁",
+      "currency_label": "灵石结算",
+      "refresh_days": 5,
+      "items": [
+        {"item_id": "talisman_paper", "stock": 20, "base_mult": 1.0},
+        {"item_id": "cinnabar_ink", "stock": 15, "base_mult": 1.0},
+        {"item_id": "talisman_fireball", "stock": 6, "base_mult": 1.05},
+        {"item_id": "talisman_shenxing", "stock": 6, "base_mult": 1.0},
+        {"item_id": "talisman_jingang", "stock": 3, "base_mult": 1.1},
+        {"item_id": "item_manual_gold", "stock": 1, "base_mult": 1.0},
+        {"item_id": "item_manual_wood", "stock": 1, "base_mult": 1.0},
+        {"item_id": "item_manual_water", "stock": 1, "base_mult": 1.0},
+        {"item_id": "item_manual_fire", "stock": 1, "base_mult": 1.0},
+        {"item_id": "item_manual_earth", "stock": 1, "base_mult": 1.0},
+        {"item_id": "qingfeng_sword", "stock": 1, "base_mult": 1.1}
+      ]
+    },
+    "baicao_pill_shop": {
+      "name": "青云坊市·百草丹铺",
+      "currency_label": "灵石结算",
+      "refresh_days": 4,
+      "items": [
+        {"item_id": "ninglu_herb", "stock": 8, "base_mult": 1.0},
+        {"item_id": "chiyang_flower", "stock": 4, "base_mult": 1.05},
+        {"item_id": "pill_huichun", "stock": 8, "base_mult": 1.0},
+        {"item_id": "pill_juqi", "stock": 6, "base_mult": 1.0},
+        {"item_id": "pill_ningshen", "stock": 3, "base_mult": 1.05},
+        {"item_id": "pill_pozhang", "stock": 2, "base_mult": 1.15}
+      ]
+    },
+    "tiangong_forge_shop": {
+      "name": "青云坊市·天工铁肆",
+      "currency_label": "灵石结算",
+      "refresh_days": 5,
+      "items": [
+        {"item_id": "black_iron_ore", "stock": 10, "base_mult": 1.0},
+        {"item_id": "hanjing_ore", "stock": 4, "base_mult": 1.05},
+        {"item_id": "iron_flying_sword", "stock": 2, "base_mult": 1.0},
+        {"item_id": "xuantie_mirror", "stock": 2, "base_mult": 1.0}
+      ]
+    }
+  },
+  "npcs": [
+    {
+      "id": "elder_chen",
+      "name": "村长陈伯",
+      "title": "青石村老村长",
+      "realm": "凡人",
+      "spirit_root": "无灵根",
+      "faction": "mortal_folk",
+      "personality": "慈厚谨慎、关爱晚辈",
+      "current_goal": "照拂青石村安宁，担忧后山古祠近日频发的夜半青光异象",
+      "home_map": "qingshi_village",
+      "spawn_pos": [485, 370],
+      "patrol_pos": [430, 465],
+      "work_pos": [515, 335],
+      "sprite": "res://assets/characters/npc_elder.png",
+      "portrait": "res://assets/portraits/elder_chen.png",
+      "affinity": 30,
+      "relations": {"villager_ahu": "同村晚辈", "taoist_xuanchen": "素未谋面"},
+      "shop_id": "",
+      "schedule": {
+        "morning": {"activity": "巡视村落", "target": "patrol"},
+        "noon": {"activity": "村口议事", "target": "work"},
+        "evening": {"activity": "古井旁纳凉", "target": "spawn"},
+        "night": {"activity": "归家安歇", "target": "spawn"}
+      },
+      "greeting": "孩子，山外世道不太平。村东药圃长了些止血草，你若进山可得多备着些；对了，昨夜后山古祠又有青光闪动，切莫贸然莽撞啊。"
+    },
+    {
+      "id": "villager_ahu",
+      "name": "猎户阿虎",
+      "title": "青石村青年猎手",
+      "realm": "凡人",
+      "spirit_root": "四灵根(未觉醒)",
+      "faction": "mortal_folk",
+      "personality": "豪爽直率",
+      "current_goal": "攒够皮货去临川城换把好铁刀",
+      "home_map": "qingshi_village",
+      "spawn_pos": [790, 495],
+      "patrol_pos": [875, 455],
+      "work_pos": [815, 530],
+      "sprite": "res://assets/characters/npc_villager.png",
+      "portrait": "res://assets/portraits/villager_ahu.png",
+      "affinity": 20,
+      "relations": {"elder_chen": "敬重长辈"},
+      "shop_id": "",
+      "schedule": {
+        "morning": {"activity": "操练刀法", "target": "work"},
+        "noon": {"activity": "林边巡猎", "target": "patrol"},
+        "evening": {"activity": "整理兽皮", "target": "spawn"},
+        "night": {"activity": "歇息", "target": "spawn"}
+      },
+      "greeting": "前几日我在东边落霞森林外围撞见一头红眼恶狼，普通柴刀砍上去竟溅出火星！莫非真如老人所言，世上有吸纳灵气的妖兽与仙师？"
+    },
+    {
+      "id": "taoist_xuanchen",
+      "name": "玄尘道人",
+      "title": "负伤云游散修",
+      "realm": "炼气七层(重伤)",
+      "spirit_root": "水木双灵根",
+      "faction": "rogue_union",
+      "personality": "清冷守信、知恩图报",
+      "current_goal": "觅药压制血煞掌毒，寻一有缘人传下引气道统",
+      "home_map": "qingshi_village",
+      "spawn_pos": [970, 305],
+      "patrol_pos": [955, 330],
+      "work_pos": [975, 295],
+      "sprite": "res://assets/characters/npc_taoist.png",
+      "portrait": "res://assets/portraits/taoist_xuanchen.png",
+      "affinity": 10,
+      "relations": {"elder_chen": "借宿古祠", "master_wanbao": "坊市旧识"},
+      "shop_id": "",
+      "schedule": {
+        "morning": {"activity": "打坐疗伤", "target": "work"},
+        "noon": {"activity": "观摩古祠石碑", "target": "patrol"},
+        "evening": {"activity": "吐纳调息", "target": "work"},
+        "night": {"activity": "闭目养神", "target": "spawn"}
+      },
+      "greeting": "咳……贫道在隐雾山脉偶得半卷古修洞府线索，不料遭血煞门宵小暗算。小友若肯采来两株【止血草】助贫道封住外创，贫道便以祠中测灵古碑为你一探仙缘！"
+    },
+    {
+      "id": "physician_lin",
+      "name": "林掌柜",
+      "title": "临川济世药堂坐堂医",
+      "realm": "凡人(通晓药理)",
+      "spirit_root": "五灵根(未修行)",
+      "faction": "mortal_folk",
+      "personality": "仁心济世、精明干练",
+      "current_goal": "搜集山中凝露灵草救治城中寒疾百姓",
+      "home_map": "linchuan_city",
+      "spawn_pos": [350, 290],
+      "patrol_pos": [390, 315],
+      "work_pos": [350, 290],
+      "sprite": "res://assets/characters/npc_physician.png",
+      "portrait": "res://assets/portraits/physician_lin.png",
+      "affinity": 15,
+      "relations": {"alchemist_su": "药材往来"},
+      "shop_id": "linchuan_apothecary",
+      "schedule": {
+        "morning": {"activity": "晾晒百草", "target": "patrol"},
+        "noon": {"activity": "坐堂开方交易", "target": "work"},
+        "evening": {"activity": "盘点药柜", "target": "work"},
+        "night": {"activity": "歇业夜读医书", "target": "spawn"}
+      },
+      "greeting": "凡药医凡病，灵草续仙命。客官是要抓些草药，还是打听城北通往【青云坊市】的雾隐山道？"
+    },
+    {
+      "id": "master_wanbao",
+      "name": "钱万钧",
+      "title": "万宝商盟青云阁主",
+      "realm": "炼气九层",
+      "spirit_root": "金土双灵根",
+      "faction": "wanbao_alliance",
+      "personality": "八面玲珑、唯信誉与灵石是从",
+      "current_goal": "收购落霞森林与古修遗迹出土的奇珍异宝",
+      "home_map": "qingyun_market",
+      "spawn_pos": [340, 250],
+      "patrol_pos": [420, 300],
+      "work_pos": [340, 250],
+      "sprite": "res://assets/characters/npc_merchant.png",
+      "portrait": "res://assets/portraits/master_wanbao.png",
+      "affinity": 10,
+      "relations": {"alchemist_su": "商盟盟友", "smith_tie": "合作供货"},
+      "shop_id": "wanbao_pavilion",
+      "schedule": {
+        "morning": {"activity": "巡视坊市行情", "target": "patrol"},
+        "noon": {"activity": "坐镇万宝阁交易", "target": "work"},
+        "evening": {"activity": "鉴宝结账", "target": "work"},
+        "night": {"activity": "静室吐纳", "target": "spawn"}
+      },
+      "greeting": "踏入我万宝阁，不论道友是天灵根还是五灵根，只要灵石充足，五行功法、保命灵符、中品飞剑应有尽有！"
+    },
+    {
+      "id": "alchemist_su",
+      "name": "苏清荷",
+      "title": "百草谷驻坊炼丹师",
+      "realm": "炼气六层",
+      "spirit_root": "木火双灵根",
+      "faction": "baicao_valley",
+      "personality": "温婉专注、痴迷丹道",
+      "current_goal": "钻研上古破障丹方，愿意指点散修开炉炼丹",
+      "home_map": "qingyun_market",
+      "spawn_pos": [670, 255],
+      "patrol_pos": [635, 300],
+      "work_pos": [670, 255],
+      "sprite": "res://assets/characters/npc_alchemist.png",
+      "portrait": "res://assets/portraits/alchemist_su.png",
+      "affinity": 20,
+      "relations": {"master_wanbao": "商盟合作"},
+      "shop_id": "baicao_pill_shop",
+      "schedule": {
+        "morning": {"activity": "看护丹鼎灵火", "target": "work"},
+        "noon": {"activity": "丹铺售丹收购灵草", "target": "work"},
+        "evening": {"activity": "坊市散步采买", "target": "patrol"},
+        "night": {"activity": "打坐调养木火灵气", "target": "spawn"}
+      },
+      "greeting": "丹铺旁设有公共【三足丹鼎】，道友若备齐灵草，尽可借灵火开炉炼丹（靠近丹鼎按 E 或 K 键）。"
+    },
+    {
+      "id": "smith_tie",
+      "name": "铁山河",
+      "title": "天工坊执锤匠师",
+      "realm": "炼气七层",
+      "spirit_root": "金火双灵根",
+      "faction": "tiangong_forge",
+      "personality": "刚直豪迈",
+      "current_goal": "觅得古傀儡灵核参悟上古天工铸器术",
+      "home_map": "qingyun_market",
+      "spawn_pos": [500, 440],
+      "patrol_pos": [545, 415],
+      "work_pos": [500, 440],
+      "sprite": "res://assets/characters/npc_smith.png",
+      "portrait": "res://assets/portraits/smith_tie.png",
+      "affinity": 15,
+      "relations": {"master_wanbao": "法器寄售"},
+      "shop_id": "tiangong_forge_shop",
+      "schedule": {
+        "morning": {"activity": "锤炼玄铁剑胎", "target": "work"},
+        "noon": {"activity": "铁肆迎客", "target": "work"},
+        "evening": {"activity": "校验器炉地火", "target": "patrol"},
+        "night": {"activity": "饮酒歇息", "target": "spawn"}
+      },
+      "greeting": "修仙界弱肉强食，没有一口趁手飞剑与护心宝镜怎敢进隐雾山？旁边的【炼器灵炉】随时可借你锻造法器！"
+    },
+    {
+      "id": "envoy_ling",
+      "name": "凌云霄",
+      "title": "青玄宗山门接引执事",
+      "realm": "炼气十层",
+      "spirit_root": "冰风异灵根",
+      "faction": "qingxuan_sect",
+      "personality": "清傲公正",
+      "current_goal": "遴选根基扎实的散修或持升仙令者入宗",
+      "home_map": "qingxuan_outskirts",
+      "spawn_pos": [512, 240],
+      "patrol_pos": [512, 310],
+      "work_pos": [512, 240],
+      "sprite": "res://assets/characters/npc_sect_envoy.png",
+      "portrait": "res://assets/portraits/envoy_ling.png",
+      "affinity": 5,
+      "relations": {},
+      "shop_id": "",
+      "schedule": {
+        "morning": {"activity": "镇守白玉山门", "target": "work"},
+        "noon": {"activity": "巡视迎仙广场", "target": "patrol"},
+        "evening": {"activity": "演练青玄剑气", "target": "patrol"},
+        "night": {"activity": "山门盘坐守夜", "target": "work"}
+      },
+      "greeting": "此处乃【青玄宗】外门山门。凡修为达【炼气四层】以上，或持有本宗【青玄升仙令】者，皆可登记入册，获赐宗门灵石俸禄！"
+    }
+  ]
+}

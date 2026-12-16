@@ -1,0 +1,186 @@
+{
+  "recipes": [
+    {
+      "id": "recipe_pill_huichun",
+      "category": "alchemy",
+      "name": "炼制·回春丹",
+      "output_item": "pill_huichun",
+      "output_count": 2,
+      "requires_station": "alchemy_furnace",
+      "min_realm_order": 1,
+      "mp_cost": 15,
+      "shichen_cost": 1,
+      "base_success_rate": 0.82,
+      "fail_item": "alchemy_slag",
+      "ingredients": [
+        {"item_id": "zhixue_herb", "count": 2},
+        {"item_id": "ninglu_herb", "count": 1}
+      ],
+      "description": "以止血草辅佐凝露灵草文火成丹，一炉可出两枚回春丹。"
+    },
+    {
+      "id": "recipe_pill_juqi",
+      "category": "alchemy",
+      "name": "炼制·聚气丹",
+      "output_item": "pill_juqi",
+      "output_count": 1,
+      "requires_station": "alchemy_furnace",
+      "min_realm_order": 1,
+      "mp_cost": 22,
+      "shichen_cost": 2,
+      "base_success_rate": 0.74,
+      "fail_item": "alchemy_slag",
+      "ingredients": [
+        {"item_id": "ninglu_herb", "count": 2},
+        {"item_id": "qingxin_grass", "count": 1}
+      ],
+      "description": "萃取双份凝露灵草精华凝成聚气灵丹，助益炼气期快速精进修为。"
+    },
+    {
+      "id": "recipe_pill_ningshen",
+      "category": "alchemy",
+      "name": "炼制·凝神丹",
+      "output_item": "pill_ningshen",
+      "output_count": 1,
+      "requires_station": "alchemy_furnace",
+      "min_realm_order": 1,
+      "mp_cost": 28,
+      "shichen_cost": 2,
+      "base_success_rate": 0.68,
+      "fail_item": "alchemy_slag",
+      "ingredients": [
+        {"item_id": "qingxin_grass", "count": 2},
+        {"item_id": "serpent_gall", "count": 1}
+      ],
+      "description": "取碧鳞蛇胆寒凉之意调和清心草，温养识海、壮大神识。"
+    },
+    {
+      "id": "recipe_pill_pozhang",
+      "category": "alchemy",
+      "name": "炼制·破障灵丹",
+      "output_item": "pill_pozhang",
+      "output_count": 1,
+      "requires_station": "alchemy_furnace",
+      "min_realm_order": 1,
+      "mp_cost": 45,
+      "shichen_cost": 3,
+      "base_success_rate": 0.58,
+      "fail_item": "alchemy_slag",
+      "ingredients": [
+        {"item_id": "chiyang_flower", "count": 2},
+        {"item_id": "monster_core_low", "count": 1}
+      ],
+      "description": "以一阶妖丹药力融合赤阳灵花，炼制冲破炼气期各大瓶颈的珍贵宝丹。"
+    },
+    {
+      "id": "recipe_sword_iron",
+      "category": "forging",
+      "name": "锻造·精铁飞剑",
+      "output_item": "iron_flying_sword",
+      "output_count": 1,
+      "requires_station": "forging_anvil",
+      "min_realm_order": 1,
+      "mp_cost": 25,
+      "shichen_cost": 2,
+      "base_success_rate": 0.78,
+      "fail_item": "black_iron_ore",
+      "ingredients": [
+        {"item_id": "black_iron_ore", "count": 3},
+        {"item_id": "lingzhu_wood", "count": 1}
+      ],
+      "description": "百炼玄铁成剑胎，铭刻御风轻灵阵纹，成器时随机附加锋锐或通灵词条。"
+    },
+    {
+      "id": "recipe_mirror_xuantie",
+      "category": "forging",
+      "name": "锻造·玄铁护心镜",
+      "output_item": "xuantie_mirror",
+      "output_count": 1,
+      "requires_station": "forging_anvil",
+      "min_realm_order": 1,
+      "mp_cost": 25,
+      "shichen_cost": 2,
+      "base_success_rate": 0.78,
+      "fail_item": "black_iron_ore",
+      "ingredients": [
+        {"item_id": "black_iron_ore", "count": 3},
+        {"item_id": "boar_tusk", "count": 2}
+      ],
+      "description": "熔铸玄铁打造护身圆镜，装备后可主动撑开护体灵罩。"
+    },
+    {
+      "id": "recipe_sword_qingfeng",
+      "category": "forging",
+      "name": "锻造·青锋灵剑",
+      "output_item": "qingfeng_sword",
+      "output_count": 1,
+      "requires_station": "forging_anvil",
+      "min_realm_order": 1,
+      "mp_cost": 45,
+      "shichen_cost": 3,
+      "base_success_rate": 0.62,
+      "fail_item": "black_iron_ore",
+      "ingredients": [
+        {"item_id": "hanjing_ore", "count": 2},
+        {"item_id": "black_iron_ore", "count": 2},
+        {"item_id": "monster_core_low", "count": 1}
+      ],
+      "description": "以寒晶灵矿融妖丹灵火铸就的中品飞剑，锋芒毕露。"
+    },
+    {
+      "id": "recipe_talisman_fire",
+      "category": "talisman",
+      "name": "绘制·烈焰火球符",
+      "output_item": "talisman_fireball",
+      "output_count": 2,
+      "requires_station": "anywhere",
+      "min_realm_order": 1,
+      "mp_cost": 18,
+      "shichen_cost": 1,
+      "base_success_rate": 0.80,
+      "fail_item": "",
+      "ingredients": [
+        {"item_id": "talisman_paper", "count": 2},
+        {"item_id": "cinnabar_ink", "count": 1}
+      ],
+      "description": "以神识引灵墨落笔成符，无需炉鼎即可随身绘制。"
+    },
+    {
+      "id": "recipe_talisman_speed",
+      "category": "talisman",
+      "name": "绘制·御风神行符",
+      "output_item": "talisman_shenxing",
+      "output_count": 2,
+      "requires_station": "anywhere",
+      "min_realm_order": 1,
+      "mp_cost": 14,
+      "shichen_cost": 1,
+      "base_success_rate": 0.84,
+      "fail_item": "",
+      "ingredients": [
+        {"item_id": "talisman_paper", "count": 2},
+        {"item_id": "cinnabar_ink", "count": 1}
+      ],
+      "description": "勾勒巽风轻身符纹，遇险激发可瞬息远遁。"
+    },
+    {
+      "id": "recipe_talisman_shield",
+      "category": "talisman",
+      "name": "绘制·金刚护身符",
+      "output_item": "talisman_jingang",
+      "output_count": 1,
+      "requires_station": "anywhere",
+      "min_realm_order": 1,
+      "mp_cost": 24,
+      "shichen_cost": 1,
+      "base_success_rate": 0.72,
+      "fail_item": "",
+      "ingredients": [
+        {"item_id": "talisman_paper", "count": 1},
+        {"item_id": "cinnabar_ink", "count": 1},
+        {"item_id": "wolf_pelt", "count": 1}
+      ],
+      "description": "混合妖皮灵血封入厚土金刚真意，关键时刻可抵挡致命杀招。"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "techniques": [
+    {
+      "id": "basic_qi_art",
+      "name": "《引气诀》",
+      "grade": "凡阶下品",
+      "elements": ["all"],
+      "is_hunyuan": false,
+      "cultivation_speed_mult": 1.0,
+      "mismatch_mult": 1.0,
+      "bonus_stats": {"mp_max": 20, "spirit_sense": 3},
+      "unlock_skills": ["flying_sword_basic", "wind_dash"],
+      "required_elements": [],
+      "description": "修仙界流传最广的基础吐纳法门，中正平和，不挑灵根，可助凡人引气入体并习得基础御器与御风遁法。"
+    },
+    {
+      "id": "gengjin_sword_art",
+      "name": "《庚金剑诀》",
+      "grade": "灵阶中品",
+      "elements": ["gold", "thunder"],
+      "is_hunyuan": false,
+      "cultivation_speed_mult": 1.38,
+      "mismatch_mult": 0.85,
+      "bonus_stats": {"atk": 14, "spirit_sense": 8},
+      "unlock_skills": ["spell_gold_blade", "flying_sword_basic"],
+      "required_elements": ["gold", "thunder"],
+      "description": "凝练锋锐庚金剑气的攻伐功法，需身怀金灵根或雷灵根方可参悟，修成后可施展【金刃破空术】。"
+    },
+    {
+      "id": "verdant_longevity",
+      "name": "《青木长生功》",
+      "grade": "灵阶中品",
+      "elements": ["wood", "wind"],
+      "is_hunyuan": false,
+      "cultivation_speed_mult": 1.35,
+      "mismatch_mult": 0.88,
+      "bonus_stats": {"hp_max": 75, "mp_max": 35},
+      "unlock_skills": ["spell_wood_vine"],
+      "required_elements": ["wood", "wind"],
+      "description": "百草谷外传养生吐纳功，气血生机醇厚，丹药转化更佳，可施展【青木缚灵术】迟缓困敌。"
+    },
+    {
+      "id": "profound_water_art",
+      "name": "《玄水凝元功》",
+      "grade": "灵阶中品",
+      "elements": ["water", "ice"],
+      "is_hunyuan": false,
+      "cultivation_speed_mult": 1.35,
+      "mismatch_mult": 0.88,
+      "bonus_stats": {"mp_max": 70, "spirit_sense": 10},
+      "unlock_skills": ["spell_water_arrow"],
+      "required_elements": ["water", "ice"],
+      "description": "如渊似海的水系正统功法，灵力绵长深厚，修成可施展【玄冰水箭术】。"
+    },
+    {
+      "id": "blazing_sun_art",
+      "name": "《离火焚天诀》",
+      "grade": "灵阶中品",
+      "elements": ["fire"],
+      "is_hunyuan": false,
+      "cultivation_speed_mult": 1.40,
+      "mismatch_mult": 0.85,
+      "bonus_stats": {"atk": 16, "mp_max": 30},
+      "unlock_skills": ["spell_fire_orb"],
+      "required_elements": ["fire"],
+      "description": "引地肺离火淬炼经脉，威猛霸道，兼助丹鼎控火，修成可施展【离火爆炎弹】。"
+    },
+    {
+      "id": "earth_mountain_art",
+      "name": "《厚土养气诀》",
+      "grade": "灵阶中品",
+      "elements": ["earth", "dark"],
+      "is_hunyuan": false,
+      "cultivation_speed_mult": 1.32,
+      "mismatch_mult": 0.90,
+      "bonus_stats": {"hp_max": 60, "def": 14},
+      "unlock_skills": ["spell_earth_shield"],
+      "required_elements": ["earth", "dark"],
+      "description": "不动如山、气沉丹田的护道功法，大幅强化肉身防御，可施展【厚土灵甲术】。"
+    },
+    {
+      "id": "taixu_ancient_scripture",
+      "name": "《太虚引灵篇》",
+      "grade": "古修珍传·玄阶上品",
+      "elements": ["all"],
+      "is_hunyuan": true,
+      "cultivation_speed_mult": 1.55,
+      "mismatch_mult": 1.55,
+      "bonus_stats": {"hp_max": 110, "mp_max": 95, "atk": 20, "def": 14, "spirit_sense": 22},
+      "unlock_skills": ["spell_gold_blade", "spell_fire_orb", "spell_water_arrow", "spell_wood_vine", "spell_earth_shield"],
+      "required_elements": [],
+      "description": "古修洞府太虚散人所留混元传承！五行相生循环不息，灵根愈杂反而周天共鸣愈强，乃凡人杂灵根逆天改命之无上筑基秘典。"
+    }
+  ]
+}

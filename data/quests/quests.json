@@ -1,0 +1,219 @@
+{
+  "quests": [
+    {
+      "id": "mq_ch1_village",
+      "chapter": "第一章",
+      "title": "青石凡尘",
+      "category": "main",
+      "auto_start": true,
+      "giver_npc": "elder_chen",
+      "turn_in_npc": "elder_chen",
+      "description": "你生于偏远的青石村，近日后山古祠夜半常现奇异青光。先向村长陈伯请安，并在村中采集两株【止血草】以备进山防身。",
+      "objectives": [
+        {"type": "talk", "target": "elder_chen", "count": 1, "label": "与村长陈伯交谈"},
+        {"type": "collect", "target": "zhixue_herb", "count": 2, "label": "采集止血草 (2株)"}
+      ],
+      "rewards": {
+        "items": [{"item_id": "mortal_wood_stick", "count": 1}],
+        "spirit_stones": 0,
+        "exp": 20
+      },
+      "next_quest": "mq_ch2_encounter"
+    },
+    {
+      "id": "mq_ch2_encounter",
+      "chapter": "第二章",
+      "title": "仙缘初现",
+      "category": "main",
+      "auto_start": false,
+      "giver_npc": "elder_chen",
+      "turn_in_npc": "taoist_xuanchen",
+      "description": "村长提及村东北角的残破古祠似有异人栖身。带上两株【止血草】前往古祠查探，救助负伤的散修玄尘道人，借测灵古碑勘验灵根！",
+      "objectives": [
+        {"type": "talk", "target": "taoist_xuanchen", "count": 1, "label": "前往村东北古祠与玄尘道人对话并赠药测灵"}
+      ],
+      "consume_items": [{"item_id": "zhixue_herb", "count": 2}],
+      "special_action": "awaken_spirit_root",
+      "rewards": {
+        "items": [
+          {"item_id": "item_manual_basic", "count": 1},
+          {"item_id": "stone_low", "count": 2},
+          {"item_id": "stone_chipped", "count": 8}
+        ],
+        "spirit_stones": 0,
+        "exp": 35
+      },
+      "next_quest": "mq_ch3_cultivate"
+    },
+    {
+      "id": "mq_ch3_cultivate",
+      "chapter": "第三章",
+      "title": "踏入仙途",
+      "category": "main",
+      "auto_start": false,
+      "giver_npc": "taoist_xuanchen",
+      "turn_in_npc": "taoist_xuanchen",
+      "description": "在储物袋（按 B）中参悟《引气诀》玉简，随后打开修炼界面（按 C）打坐吐纳或吸收灵石，一举冲破凡胎桎梏，正式迈入【炼气一层】！",
+      "objectives": [
+        {"type": "learn_technique", "target": "basic_qi_art", "count": 1, "label": "参悟功法《引气诀》"},
+        {"type": "reach_realm_order", "target": "qi_1", "min_layer": 1, "count": 1, "label": "突破境界至【炼气一层】"}
+      ],
+      "rewards": {
+        "items": [
+          {"item_id": "pill_huichun", "count": 2},
+          {"item_id": "iron_flying_sword", "count": 1}
+        ],
+        "spirit_stones": 30,
+        "exp": 30
+      },
+      "next_quest": "mq_ch4_market"
+    },
+    {
+      "id": "mq_ch4_market",
+      "chapter": "第四章",
+      "title": "坊市初行",
+      "category": "main",
+      "auto_start": false,
+      "giver_npc": "taoist_xuanchen",
+      "turn_in_npc": "master_wanbao",
+      "description": "玄尘道人赠你一口旧飞剑，指引你经由【临川城】或【落霞森林】前往修仙者聚集的【青云坊市】，拜访万宝阁主钱万钧了解修仙百艺与交易。",
+      "objectives": [
+        {"type": "visit_map", "target": "qingyun_market", "count": 1, "label": "抵达修仙交易地【青云坊市】"},
+        {"type": "talk", "target": "master_wanbao", "count": 1, "label": "与万宝阁主钱万钧交谈"}
+      ],
+      "rewards": {
+        "items": [
+          {"item_id": "talisman_fireball", "count": 2},
+          {"item_id": "talisman_paper", "count": 4},
+          {"item_id": "cinnabar_ink", "count": 2}
+        ],
+        "spirit_stones": 30,
+        "exp": 45
+      },
+      "next_quest": "mq_ch5_forest_clue"
+    },
+    {
+      "id": "mq_ch5_forest_clue",
+      "chapter": "第五章",
+      "title": "山中机缘",
+      "category": "main",
+      "auto_start": false,
+      "giver_npc": "master_wanbao",
+      "turn_in_npc": "master_wanbao",
+      "description": "传闻血煞门劫修潜入【落霞森林】搜寻太虚古修遗迹。前往落霞森林采集灵草历练，并从劫修或遗迹石匣中夺取【古修洞府残图】。",
+      "objectives": [
+        {"type": "collect", "target": "ninglu_herb", "count": 2, "label": "采集凝露灵草 (2株)"},
+        {"type": "collect", "target": "cave_map_fragment", "count": 1, "label": "获取【古修洞府残图】"}
+      ],
+      "rewards": {
+        "items": [
+          {"item_id": "pill_juqi", "count": 2},
+          {"item_id": "talisman_jingang", "count": 1}
+        ],
+        "spirit_stones": 50,
+        "exp": 60
+      },
+      "next_quest": "mq_ch6_cave_trial"
+    },
+    {
+      "id": "mq_ch6_cave_trial",
+      "chapter": "第六章",
+      "title": "洞府试炼",
+      "category": "main",
+      "auto_start": false,
+      "giver_npc": "master_wanbao",
+      "turn_in_npc": "",
+      "description": "按残图指引穿过【隐雾山脉】进入【古修洞府】。按五行相生之序（金->水->木->火->土）激活石碑破除禁制，击败傀儡守卫，在太虚传承祭坛择取机缘，并突破至【炼气二层】或更高境界！",
+      "objectives": [
+        {"type": "visit_map", "target": "ancient_cave", "count": 1, "label": "踏入秘境【古修洞府】"},
+        {"type": "world_flag", "target": "cave_puzzle_solved", "count": 1, "label": "破解洞府五行石碑禁制"},
+        {"type": "world_flag", "target": "cave_legacy_claimed", "count": 1, "label": "在太虚祭坛择取古修核心机缘"},
+        {"type": "reach_realm_order", "target": "qi_2", "min_layer": 2, "count": 1, "label": "修为精进至【炼气二层】及以上"}
+      ],
+      "rewards": {
+        "items": [
+          {"item_id": "stone_mid", "count": 1},
+          {"item_id": "pill_pozhang", "count": 1}
+        ],
+        "spirit_stones": 100,
+        "exp": 120
+      },
+      "next_quest": ""
+    },
+    {
+      "id": "sq_hunter_boars",
+      "chapter": "支线",
+      "title": "村外兽患",
+      "category": "side",
+      "auto_start": false,
+      "giver_npc": "villager_ahu",
+      "turn_in_npc": "villager_ahu",
+      "description": "猎户阿虎拜托你前往落霞森林外围驱逐山林野猪，带回两枚【野猪獠牙】。",
+      "objectives": [
+        {"type": "kill", "target": "wild_boar", "count": 2, "label": "击败山林野猪 (2头)"},
+        {"type": "collect", "target": "boar_tusk", "count": 2, "label": "收集野猪獠牙 (2枚)"}
+      ],
+      "consume_items": [{"item_id": "boar_tusk", "count": 2}],
+      "rewards": {
+        "items": [{"item_id": "zhixue_herb", "count": 3}],
+        "spirit_stones": 18,
+        "exp": 25
+      },
+      "next_quest": ""
+    },
+    {
+      "id": "sq_linchuan_herbs",
+      "chapter": "支线·抉择",
+      "title": "临川寒疾",
+      "category": "side",
+      "auto_start": false,
+      "giver_npc": "physician_lin",
+      "turn_in_npc": "physician_lin",
+      "description": "临川城突发寒疾，济世药堂林掌柜恳请你寻来 2 株【凝露灵草】。交付时可选择【平价仁心济世】获赠秘传凝神丹与好感，或【索要高额灵石】。",
+      "objectives": [
+        {"type": "collect", "target": "ninglu_herb", "count": 2, "label": "收集凝露灵草 (2株)"}
+      ],
+      "consume_items": [{"item_id": "ninglu_herb", "count": 2}],
+      "choices": [
+        {
+          "id": "benevolent",
+          "label": "【仁心济世】分文不加，助药堂救治百姓",
+          "rewards": {"items": [{"item_id": "pill_ningshen", "count": 1}], "spirit_stones": 20, "affinity": 35}
+        },
+        {
+          "id": "mercantile",
+          "label": "【奇货可居】按坊市溢价索取灵石报酬",
+          "rewards": {"items": [], "spirit_stones": 75, "affinity": -5}
+        }
+      ],
+      "rewards": {
+        "items": [],
+        "spirit_stones": 0,
+        "exp": 35
+      },
+      "next_quest": ""
+    },
+    {
+      "id": "hq_qingxuan_gate",
+      "chapter": "隐藏仙缘",
+      "title": "叩问青玄山门",
+      "category": "hidden",
+      "auto_start": false,
+      "giver_npc": "envoy_ling",
+      "turn_in_npc": "envoy_ling",
+      "description": "前往青玄宗外围山门，修炼至【炼气四层】或寻获古修洞府密室中的【青玄升仙令】，即可获青玄宗接引执事认可，荣膺宗门外门客卿！",
+      "objectives": [
+        {"type": "sect_qualify", "target": "qi_4_or_token", "count": 1, "label": "达到炼气四层 或 持有【青玄升仙令】"}
+      ],
+      "rewards": {
+        "items": [
+          {"item_id": "qingfeng_sword", "count": 1},
+          {"item_id": "pill_pozhang", "count": 1}
+        ],
+        "spirit_stones": 150,
+        "exp": 100
+      },
+      "next_quest": ""
+    }
+  ]
+}

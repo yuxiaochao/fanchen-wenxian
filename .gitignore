@@ -1,0 +1,14 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Local test saves & OS artifacts
+.saves/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Exported large binaries (distribute via GitHub Releases)
+build/
+*.exe
+*.pck
