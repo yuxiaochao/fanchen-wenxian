@@ -1,22 +1,31 @@
 extends Node2D
-## 阶段 B 小范围技术美术验证场景（独立运行，不修改正式青石村地图与任何业务逻辑）
-## 验证项：
-##  1. ChatGPT 第一批三栋建筑（普通民居、村长宅院、后山古祠）的透明去底与像素清晰度
-##  2. 2.0x 整数摄像机倍率下的建筑/主角/32x32 瓦片比例
-##  3. 底部中心锚点、StaticBody2D 地基碰撞范围与 Y-Sort 前后遮挡
-## 操作：WASD 移动 | F3 切换碰撞/锚点调试框 | 启动参数 --art-capture 自动输出 1280x720 验证截图
+## 阶段 B 技术美术验证场景（独立运行，不修改正式青石村地图与任何业务逻辑）
+## Batch-1：三栋建筑（普通民居、村长宅院、后山古祠）
+## Batch-2：新版主角林凡（凡人阶段）四方向站立 + 四方向行走 SpriteSheet 验证
+## 操作：WASD 移动 | F3 切换碰撞/锚点调试框 | --art-capture-batch2 自动输出 1280x720 验证截图
 
 const TILE_SIZE: int = 32
 const MAP_TILES_W: int = 32
 const MAP_TILES_H: int = 16
 const META_PATH: String = "res://assets/art_test/qingshi_batch1/batch1_meta.json"
-const SHOT_DIR: String = "res://docs/screenshots/art_test_batch1"
+const CHAR_META_PATH: String = "res://assets/art_test/protagonist_batch2/protagonist_batch2_meta.json"
+const SHOT_DIR_B1: String = "res://docs/screenshots/art_test_batch1"
+const SHOT_DIR_B2: String = "res://docs/screenshots/art_test_batch2"
 
 var y_sort_root: Node2D
 var debug_overlay: Node2D
-var player: PlayerController
+var player: CharacterBody2D
+var player_sprite: Sprite2D
+var camera: Camera2D
+var idle_showcase_group: Node2D
 var show_debug: bool = false
 var building_records: Array = []
+
+var facing_dir: Vector2 = Vector2.DOWN
+var walk_timer: float = 0.0
+var is_moving: bool = false
+var char_tex: Texture2D
+var char_offset: Vector2 = Vector2(-16, -46)
 
 
 func _ready() -> void:
@@ -28,14 +37,8 @@ func _ready() -> void:
 	add_child(y_sort_root)
 
 	_spawn_verified_buildings()
-
-	player = PlayerController.new()
-	player.name = "Player"
-	player.position = Vector2(360, 316)
-	y_sort_root.add_child(player)
-	player.set_camera_limits(Vector2(MAP_TILES_W * TILE_SIZE, MAP_TILES_H * TILE_SIZE))
-	# 确保严格 2.0x 整数缩放
-	player.camera.zoom = Vector2(2.0, 2.0)
+	_spawn_batch2_protagonist()
+	_build_idle_4dir_showcase()
 
 	debug_overlay = Node2D.new()
 	debug_overlay.name = "DebugOverlay"
@@ -47,8 +50,43 @@ func _ready() -> void:
 	_build_minimal_hud_label()
 
 	var cmd_args: PackedStringArray = OS.get_cmdline_user_args()
-	if "--art-capture" in cmd_args:
-		call_deferred("_run_automated_art_verification")
+	if "--art-capture-batch2" in cmd_args:
+		call_deferred("_run_batch2_verification")
+	elif "--art-capture" in cmd_args:
+		call_deferred("_run_batch2_verification")
+
+
+func _physics_process(delta: float) -> void:
+	if player == null:
+		return
+	var input_vec := Vector2(
+		Input.get_axis("ui_left", "ui_right"),
+		Input.get_axis("ui_up", "ui_down")
+	)
+	if Input.is_key_pressed(KEY_A):
+		input_vec.x -= 1.0
+	if Input.is_key_pressed(KEY_D):
+		input_vec.x += 1.0
+	if Input.is_key_pressed(KEY_W):
+		input_vec.y -= 1.0
+	if Input.is_key_pressed(KEY_S):
+		input_vec.y += 1.0
+
+	if input_vec.length() > 0.01:
+		input_vec = input_vec.normalized()
+		facing_dir = input_vec
+		is_moving = true
+		player.velocity = input_vec * 132.0
+		player.move_and_slide()
+		walk_timer += delta * 6.0
+	else:
+		is_moving = false
+		walk_timer = 0.0
+		player.velocity = Vector2.ZERO
+
+	_update_protagonist_frame()
+	if show_debug:
+		debug_overlay.queue_redraw()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -57,6 +95,25 @@ func _unhandled_input(event: InputEvent) -> void:
 			show_debug = not show_debug
 			debug_overlay.visible = show_debug
 			debug_overlay.queue_redraw()
+
+
+func _dir_index(d: Vector2) -> int:
+	# 0=down, 1=left, 2=right, 3=up
+	if abs(d.x) > abs(d.y):
+		return 1 if d.x < 0.0 else 2
+	return 3 if d.y < 0.0 else 0
+
+
+func _update_protagonist_frame() -> void:
+	if player_sprite == null:
+		return
+	var d_idx: int = _dir_index(facing_dir)
+	if is_moving:
+		var col: int = int(walk_timer) % 4
+		var row: int = 1 + d_idx
+		player_sprite.frame = row * 4 + col
+	else:
+		player_sprite.frame = d_idx
 
 
 func _build_ground_layer() -> void:
@@ -79,7 +136,6 @@ func _build_ground_layer() -> void:
 			sp.region_rect = Rect2(variant * 32, 0, 32, 32)
 			ground.add_child(sp)
 
-	# 铺设横向青石板主道 + 通向三栋建筑门前的石板支道
 	for ty in range(MAP_TILES_H):
 		for tx in range(MAP_TILES_W):
 			var is_main_road: bool = (ty == 9 or ty == 10)
@@ -149,6 +205,109 @@ func _spawn_verified_buildings() -> void:
 		})
 
 
+func _spawn_batch2_protagonist() -> void:
+	var f := FileAccess.open(CHAR_META_PATH, FileAccess.READ)
+	if f == null:
+		push_error("Missing Batch-2 metadata: " + CHAR_META_PATH)
+		return
+	var meta: Dictionary = JSON.parse_string(f.get_as_text())
+	f.close()
+
+	char_tex = load(str(meta["spritesheet"]))
+	var off: Array = meta["sprite_offset_uncentered"]
+	char_offset = Vector2(float(off[0]), float(off[1]))
+
+	player = CharacterBody2D.new()
+	player.name = "Batch2Protagonist"
+	player.position = Vector2(368, 308)
+	player.collision_layer = 2
+	player.collision_mask = 1
+
+	var col := CollisionShape2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = float(meta.get("collision_circle_radius", 9.5))
+	col.shape = circle
+	player.add_child(col)
+
+	# 柔和脚底接触阴影（贴合统一美术规范 #16202A Alpha 38%）
+	var shadow := Polygon2D.new()
+	var pts := PackedVector2Array()
+	for i in range(16):
+		var a: float = TAU * float(i) / 16.0
+		pts.append(Vector2(cos(a) * 9.0, sin(a) * 3.8 + 1.0))
+	shadow.polygon = pts
+	shadow.color = Color(0.086, 0.125, 0.165, 0.38)
+	player.add_child(shadow)
+
+	player_sprite = Sprite2D.new()
+	player_sprite.name = "Sprite"
+	player_sprite.texture = char_tex
+	player_sprite.hframes = 4
+	player_sprite.vframes = 5
+	player_sprite.centered = false
+	player_sprite.offset = char_offset
+	player_sprite.frame = 0
+	player.add_child(player_sprite)
+
+	camera = Camera2D.new()
+	camera.zoom = Vector2(2.0, 2.0)
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = MAP_TILES_W * TILE_SIZE
+	camera.limit_bottom = MAP_TILES_H * TILE_SIZE
+	camera.position_smoothing_enabled = true
+	camera.position_smoothing_speed = 7.0
+	player.add_child(camera)
+
+	y_sort_root.add_child(player)
+
+
+func _build_idle_4dir_showcase() -> void:
+	# 隐藏的 4 方向站立同屏展示组（仅在截图 1 开启）
+	idle_showcase_group = Node2D.new()
+	idle_showcase_group.name = "Idle4DirShowcase"
+	idle_showcase_group.visible = false
+	y_sort_root.add_child(idle_showcase_group)
+
+	var labels: Array = ["↓下", "←左*", "→右", "↑上"]
+	var base_x: float = 310.0
+	var base_y: float = 326.0
+	for i in range(4):
+		var holder := Node2D.new()
+		holder.position = Vector2(base_x + float(i) * 44.0, base_y)
+
+		var shadow := Polygon2D.new()
+		var pts := PackedVector2Array()
+		for k in range(16):
+			var a: float = TAU * float(k) / 16.0
+			pts.append(Vector2(cos(a) * 9.0, sin(a) * 3.8 + 1.0))
+		shadow.polygon = pts
+		shadow.color = Color(0.086, 0.125, 0.165, 0.38)
+		holder.add_child(shadow)
+
+		var sp := Sprite2D.new()
+		sp.texture = char_tex
+		sp.hframes = 4
+		sp.vframes = 5
+		sp.centered = false
+		sp.offset = char_offset
+		sp.frame = i
+		holder.add_child(sp)
+
+		var lbl := Label.new()
+		lbl.text = str(labels[i])
+		lbl.position = Vector2(-18, 4)
+		lbl.custom_minimum_size = Vector2(36, 14)
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_size_override("font_size", 10)
+		lbl.add_theme_color_override("font_color", Color(0.96, 0.91, 0.72))
+		lbl.add_theme_color_override("font_outline_color", Color(0.05, 0.08, 0.10, 0.95))
+		lbl.add_theme_constant_override("outline_size", 3)
+		holder.add_child(lbl)
+
+		idle_showcase_group.add_child(holder)
+
+
 func _build_minimal_hud_label() -> void:
 	var canvas := CanvasLayer.new()
 	canvas.name = "InfoOverlay"
@@ -169,7 +328,7 @@ func _build_minimal_hud_label() -> void:
 	canvas.add_child(panel)
 
 	var lbl := Label.new()
-	lbl.text = "青石村 Batch-1 美术样板验证 | 2.0x 整数缩放 | 1280x720 | WASD 移动 | F3 碰撞/锚点"
+	lbl.text = "青石村 Batch-2 主角(林凡) + Batch-1 三建筑实机验证 | 2.0x 整数缩放 | 1280x720 | WASD 移动 | F3 调试"
 	lbl.add_theme_font_size_override("font_size", 13)
 	lbl.add_theme_color_override("font_color", Color(0.95, 0.91, 0.80))
 	panel.add_child(lbl)
@@ -182,68 +341,66 @@ func _on_debug_draw() -> void:
 		var world_r := Rect2(pos + r.position, r.size)
 		debug_overlay.draw_rect(world_r, Color(0.2, 0.95, 0.4, 0.25), true)
 		debug_overlay.draw_rect(world_r, Color(0.2, 0.95, 0.4, 0.95), false, 1.0)
-		# 绘制底部中心锚点十字（黄色）
 		debug_overlay.draw_line(pos + Vector2(-8, 0), pos + Vector2(8, 0), Color(1.0, 0.85, 0.2, 1.0), 1.5)
 		debug_overlay.draw_line(pos + Vector2(0, -8), pos + Vector2(0, 8), Color(1.0, 0.85, 0.2, 1.0), 1.5)
-	if player != null:
+	if player != null and player.visible:
 		debug_overlay.draw_circle(player.position, 9.5, Color(0.25, 0.75, 1.0, 0.45))
 		debug_overlay.draw_arc(player.position, 9.5, 0.0, TAU, 24, Color(0.25, 0.85, 1.0, 1.0), 1.0)
 
 
-func _run_automated_art_verification() -> void:
-	var abs_shot_dir: String = ProjectSettings.globalize_path(SHOT_DIR)
+func _run_batch2_verification() -> void:
+	var abs_shot_dir: String = ProjectSettings.globalize_path(SHOT_DIR_B2)
 	DirAccess.make_dir_recursive_absolute(abs_shot_dir)
 
-	# 禁用摄像机平滑以便精准定格截图
-	player.camera.position_smoothing_enabled = false
+	camera.position_smoothing_enabled = false
 
-	# 1. 验证碰撞物理：从村长宅院正前方尝试向上撞墙，应被 StaticBody2D 阻挡
+	# 物理验证 1：正面碰撞阻挡
 	player.position = Vector2(512, 296)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	var col_test := player.move_and_collide(Vector2(0, -40), true)
 	var collision_blocked: bool = (col_test != null)
-	print("[ART_VERIFY] Collision test (front of house_elder -> UP): blocked=", collision_blocked)
+	print("[ART_VERIFY_B2] Collision test (front of house_elder -> UP): blocked=", collision_blocked)
 
-	# 2. 验证屋后自由通行：位于屋脊后方 (y=192 < 280) 不被碰撞体阻挡，且触发 Y-Sort 遮挡
-	player.position = Vector2(512, 192)
+	# 物理验证 2：屋后通行与 Y-Sort 遮挡
+	player.position = Vector2(210, 174)
 	await get_tree().physics_frame
 	var behind_test := player.move_and_collide(Vector2(16, 0), true)
 	var behind_free: bool = (behind_test == null)
-	print("[ART_VERIFY] Behind-roof walkability & Y-Sort (y=192 < anchor_y=280): free=", behind_free)
+	print("[ART_VERIFY_B2] Behind-roof walkability & Y-Sort (y=174 < anchor_y=272): free=", behind_free)
 
-	# 截图 1：主视角——主角站于青石板主道，同屏完整展示普通民居与村长宅院（2.0x）
+	# 截图 1：四方向人物站立实机对比（同屏配普通民居与村长宅院，2.0x）
+	player.visible = false
+	idle_showcase_group.visible = true
 	player.position = Vector2(368, 292)
-	player.facing_dir = Vector2.DOWN
-	player.camera.reset_smoothing()
+	camera.reset_smoothing()
 	await _wait_frames(4)
-	_save_shot(abs_shot_dir.path_join("01_village_and_elder_2x.png"))
+	_save_shot(abs_shot_dir.path_join("01_idle_4dir_stand_2x.png"))
 
-	# 截图 2：东侧视角——主角站于村长宅院与后山古祠之间（2.0x）
-	player.position = Vector2(656, 292)
-	player.facing_dir = Vector2.DOWN
-	player.camera.reset_smoothing()
+	# 截图 2：1280x720 新版主角与第一批建筑同屏实机截图（门前自然站立）
+	idle_showcase_group.visible = false
+	player.visible = true
+	player.position = Vector2(368, 302)
+	facing_dir = Vector2.DOWN
+	is_moving = false
+	_update_protagonist_frame()
+	camera.reset_smoothing()
 	await _wait_frames(4)
-	_save_shot(abs_shot_dir.path_join("02_elder_and_shrine_2x.png"))
+	_save_shot(abs_shot_dir.path_join("02_protagonist_and_buildings_2x.png"))
 
-	# 截图 3：Y-Sort 遮挡验证——主角走到普通民居屋檐后方边缘（下半身被屋瓦遮挡、头部露出，清晰直观）
+	# 截图 3：Y-Sort 屋脊遮挡与碰撞调试验证
 	player.position = Vector2(210, 174)
-	player.facing_dir = Vector2.DOWN
-	player.camera.reset_smoothing()
-	await _wait_frames(4)
-	_save_shot(abs_shot_dir.path_join("03_ysort_behind_roof_2x.png"))
-
-	# 截图 4：碰撞箱与底部锚点调试视图（F3 开启）
-	player.position = Vector2(512, 310)
-	player.facing_dir = Vector2.UP
+	facing_dir = Vector2.DOWN
+	is_moving = false
+	_update_protagonist_frame()
 	show_debug = true
 	debug_overlay.visible = true
 	debug_overlay.queue_redraw()
-	player.camera.reset_smoothing()
+	camera.reset_smoothing()
 	await _wait_frames(4)
-	_save_shot(abs_shot_dir.path_join("04_collision_and_anchor_debug_2x.png"))
+	_save_shot(abs_shot_dir.path_join("03_ysort_and_collision_2x.png"))
 
-	print("[ART_VERIFY] ALL_PASSED collision_blocked=", collision_blocked, " behind_free=", behind_free)
+	print("[ART_VERIFY_B2] ALL_PASSED collision_blocked=", collision_blocked, " behind_free=", behind_free)
 	get_tree().quit(0 if (collision_blocked and behind_free) else 1)
 
 
@@ -255,4 +412,4 @@ func _wait_frames(n: int) -> void:
 func _save_shot(abs_path: String) -> void:
 	var img: Image = get_viewport().get_texture().get_image()
 	img.save_png(abs_path)
-	print("[ART_VERIFY] Saved screenshot (", img.get_width(), "x", img.get_height(), "): ", abs_path)
+	print("[ART_VERIFY_B2] Saved screenshot (", img.get_width(), "x", img.get_height(), "): ", abs_path)

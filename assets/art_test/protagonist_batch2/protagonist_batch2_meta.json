@@ -1,0 +1,209 @@
+{
+  "raw_source": "res://assets/raw/chatgpt_protagonist_batch2_raw.png",
+  "raw_dimensions": [
+    1024,
+    682
+  ],
+  "spritesheet": "res://assets/art_test/protagonist_batch2/player_mortal_idle_walk_v3.png",
+  "sheet_size": [
+    128,
+    240
+  ],
+  "frame_size": [
+    32,
+    48
+  ],
+  "grid": {
+    "cols": 4,
+    "rows": 5
+  },
+  "anchor_px": [
+    16,
+    46
+  ],
+  "sprite_offset_uncentered": [
+    -16,
+    -46
+  ],
+  "collision_circle_radius": 9.5,
+  "animations": {
+    "idle_down": {
+      "row": 0,
+      "cols": [
+        0
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "idle_left": {
+      "row": 0,
+      "cols": [
+        1
+      ],
+      "fps": 1,
+      "loop": true,
+      "note": "Temp mirrored from idle_right because raw sheet '←左' faces right"
+    },
+    "idle_right": {
+      "row": 0,
+      "cols": [
+        2
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "idle_up": {
+      "row": 0,
+      "cols": [
+        3
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "walk_down": {
+      "row": 1,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 6,
+      "loop": true
+    },
+    "walk_left": {
+      "row": 2,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 6,
+      "loop": true
+    },
+    "walk_right": {
+      "row": 3,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 6,
+      "loop": true
+    },
+    "walk_up": {
+      "row": 4,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  },
+  "extracted_raw_frame_sizes": {
+    "idle": {
+      "down": [
+        23,
+        51
+      ],
+      "right": [
+        22,
+        51
+      ],
+      "up": [
+        22,
+        51
+      ],
+      "left_raw_bug_facing_right": [
+        24,
+        51
+      ]
+    },
+    "walk": {
+      "down": [
+        [
+          22,
+          42
+        ],
+        [
+          22,
+          43
+        ],
+        [
+          22,
+          42
+        ],
+        [
+          21,
+          42
+        ]
+      ],
+      "left": [
+        [
+          24,
+          40
+        ],
+        [
+          25,
+          42
+        ],
+        [
+          26,
+          41
+        ],
+        [
+          28,
+          41
+        ]
+      ],
+      "right": [
+        [
+          29,
+          38
+        ],
+        [
+          30,
+          38
+        ],
+        [
+          27,
+          38
+        ],
+        [
+          29,
+          38
+        ]
+      ],
+      "up": [
+        [
+          20,
+          42
+        ],
+        [
+          19,
+          42
+        ],
+        [
+          24,
+          42
+        ],
+        [
+          24,
+          42
+        ]
+      ]
+    }
+  },
+  "audit_findings": [
+    "DIRECTION_ERROR: Raw sheet Idle 4th sprite (labeled '←左') actually faces RIGHT (identical direction to '→右'). Temporarily mirrored idle_right for live test; ChatGPT should provide an independent left-facing idle sprite.",
+    "HEIGHT_POSTURE_MISMATCH: Raw Idle sprites are 47-50px tall, Walk Down/Up/Left are 39-41px tall, while Walk Right is only 33-37px tall (forward-leaning run pose rather than upright walk matching Walk Left).",
+    "SUBTLE_STRIDE_DELTA: Walk Down and Walk Up 4-frame cycles have minimal foot/arm alternation (near-static pose with 1-2px micro-shifts); distinct left-step / contact / right-step / pass key poses are recommended.",
+    "DARK_BG_COLOR_COLLISION: Design sheet background (#1E2327) is very close to dark hair/outline (#181A1E); dedicated high-contrast chroma background (#FF00FF) or native transparent PNG is strongly recommended for production sheets.",
+    "BAKED_VFX_ON_OTHER_ACTIONS: Attack frames have blue sword-slash arcs baked in; Meditate frames have golden floor auras baked under feet; Gather frames have green herb plants baked next to hands. Recommend delivering clean character-only sheets plus separate VFX sprites."
+  ]
+}
