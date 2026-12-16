@@ -1,0 +1,3201 @@
+{
+  "batch": "Batch-5.5A~E Scene Fusion Supplement",
+  "raw_files": {
+    "batch5_5a_cliffs": "res://assets/raw/chatgpt_batch5_5a_cliffs_black.png",
+    "batch5_5be_fusion": "res://assets/raw/chatgpt_batch5_5be_fusion.png"
+  },
+  "counts": {
+    "cliffs": 68,
+    "flora": 16,
+    "farmland": 6,
+    "water": 13,
+    "courtyard": 24
+  },
+  "categories": {
+    "cliffs": {
+      "cliff_01": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_01.png",
+        "raw_box": [
+          8,
+          12,
+          195,
+          134
+        ],
+        "raw_size": [
+          187,
+          122
+        ],
+        "target_size": [
+          150,
+          100
+        ],
+        "anchor_px": [
+          75,
+          94
+        ],
+        "sprite_offset_uncentered": [
+          -75,
+          -94
+        ]
+      },
+      "cliff_02": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_02.png",
+        "raw_box": [
+          204,
+          10,
+          345,
+          133
+        ],
+        "raw_size": [
+          141,
+          123
+        ],
+        "target_size": [
+          114,
+          100
+        ],
+        "anchor_px": [
+          57,
+          94
+        ],
+        "sprite_offset_uncentered": [
+          -57,
+          -94
+        ]
+      },
+      "cliff_03": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_03.png",
+        "raw_box": [
+          354,
+          8,
+          447,
+          136
+        ],
+        "raw_size": [
+          93,
+          128
+        ],
+        "target_size": [
+          78,
+          104
+        ],
+        "anchor_px": [
+          39,
+          98
+        ],
+        "sprite_offset_uncentered": [
+          -39,
+          -98
+        ]
+      },
+      "cliff_04": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_04.png",
+        "raw_box": [
+          457,
+          8,
+          591,
+          133
+        ],
+        "raw_size": [
+          134,
+          125
+        ],
+        "target_size": [
+          110,
+          102
+        ],
+        "anchor_px": [
+          55,
+          96
+        ],
+        "sprite_offset_uncentered": [
+          -55,
+          -96
+        ]
+      },
+      "cliff_05": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_05.png",
+        "raw_box": [
+          601,
+          9,
+          739,
+          141
+        ],
+        "raw_size": [
+          138,
+          132
+        ],
+        "target_size": [
+          112,
+          108
+        ],
+        "anchor_px": [
+          56,
+          102
+        ],
+        "sprite_offset_uncentered": [
+          -56,
+          -102
+        ]
+      },
+      "cliff_06": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_06.png",
+        "raw_box": [
+          749,
+          10,
+          871,
+          133
+        ],
+        "raw_size": [
+          122,
+          123
+        ],
+        "target_size": [
+          100,
+          100
+        ],
+        "anchor_px": [
+          50,
+          94
+        ],
+        "sprite_offset_uncentered": [
+          -50,
+          -94
+        ]
+      },
+      "cliff_07": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_07.png",
+        "raw_box": [
+          881,
+          8,
+          1016,
+          141
+        ],
+        "raw_size": [
+          135,
+          133
+        ],
+        "target_size": [
+          110,
+          108
+        ],
+        "anchor_px": [
+          55,
+          102
+        ],
+        "sprite_offset_uncentered": [
+          -55,
+          -102
+        ]
+      },
+      "cliff_08": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_08.png",
+        "raw_box": [
+          8,
+          151,
+          80,
+          253
+        ],
+        "raw_size": [
+          72,
+          102
+        ],
+        "target_size": [
+          60,
+          84
+        ],
+        "anchor_px": [
+          30,
+          78
+        ],
+        "sprite_offset_uncentered": [
+          -30,
+          -78
+        ]
+      },
+      "cliff_09": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_09.png",
+        "raw_box": [
+          90,
+          150,
+          159,
+          249
+        ],
+        "raw_size": [
+          69,
+          99
+        ],
+        "target_size": [
+          58,
+          82
+        ],
+        "anchor_px": [
+          29,
+          76
+        ],
+        "sprite_offset_uncentered": [
+          -29,
+          -76
+        ]
+      },
+      "cliff_10": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_10.png",
+        "raw_box": [
+          168,
+          149,
+          320,
+          256
+        ],
+        "raw_size": [
+          152,
+          107
+        ],
+        "target_size": [
+          124,
+          88
+        ],
+        "anchor_px": [
+          62,
+          82
+        ],
+        "sprite_offset_uncentered": [
+          -62,
+          -82
+        ]
+      },
+      "cliff_11": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_11.png",
+        "raw_box": [
+          330,
+          150,
+          415,
+          255
+        ],
+        "raw_size": [
+          85,
+          105
+        ],
+        "target_size": [
+          70,
+          86
+        ],
+        "anchor_px": [
+          35,
+          80
+        ],
+        "sprite_offset_uncentered": [
+          -35,
+          -80
+        ]
+      },
+      "cliff_12": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_12.png",
+        "raw_box": [
+          425,
+          149,
+          492,
+          256
+        ],
+        "raw_size": [
+          67,
+          107
+        ],
+        "target_size": [
+          56,
+          88
+        ],
+        "anchor_px": [
+          28,
+          82
+        ],
+        "sprite_offset_uncentered": [
+          -28,
+          -82
+        ]
+      },
+      "cliff_13": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_13.png",
+        "raw_box": [
+          502,
+          147,
+          615,
+          255
+        ],
+        "raw_size": [
+          113,
+          108
+        ],
+        "target_size": [
+          92,
+          88
+        ],
+        "anchor_px": [
+          46,
+          82
+        ],
+        "sprite_offset_uncentered": [
+          -46,
+          -82
+        ]
+      },
+      "cliff_14": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_14.png",
+        "raw_box": [
+          625,
+          154,
+          696,
+          254
+        ],
+        "raw_size": [
+          71,
+          100
+        ],
+        "target_size": [
+          60,
+          82
+        ],
+        "anchor_px": [
+          30,
+          76
+        ],
+        "sprite_offset_uncentered": [
+          -30,
+          -76
+        ]
+      },
+      "cliff_15": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_15.png",
+        "raw_box": [
+          706,
+          151,
+          803,
+          256
+        ],
+        "raw_size": [
+          97,
+          105
+        ],
+        "target_size": [
+          80,
+          86
+        ],
+        "anchor_px": [
+          40,
+          80
+        ],
+        "sprite_offset_uncentered": [
+          -40,
+          -80
+        ]
+      },
+      "cliff_16": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_16.png",
+        "raw_box": [
+          814,
+          152,
+          906,
+          256
+        ],
+        "raw_size": [
+          92,
+          104
+        ],
+        "target_size": [
+          76,
+          86
+        ],
+        "anchor_px": [
+          38,
+          80
+        ],
+        "sprite_offset_uncentered": [
+          -38,
+          -80
+        ]
+      },
+      "cliff_17": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_17.png",
+        "raw_box": [
+          916,
+          153,
+          1016,
+          255
+        ],
+        "raw_size": [
+          100,
+          102
+        ],
+        "target_size": [
+          82,
+          84
+        ],
+        "anchor_px": [
+          41,
+          78
+        ],
+        "sprite_offset_uncentered": [
+          -41,
+          -78
+        ]
+      },
+      "cliff_18": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_18.png",
+        "raw_box": [
+          10,
+          268,
+          123,
+          371
+        ],
+        "raw_size": [
+          113,
+          103
+        ],
+        "target_size": [
+          92,
+          84
+        ],
+        "anchor_px": [
+          46,
+          78
+        ],
+        "sprite_offset_uncentered": [
+          -46,
+          -78
+        ]
+      },
+      "cliff_19": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_19.png",
+        "raw_box": [
+          133,
+          271,
+          237,
+          372
+        ],
+        "raw_size": [
+          104,
+          101
+        ],
+        "target_size": [
+          86,
+          84
+        ],
+        "anchor_px": [
+          43,
+          78
+        ],
+        "sprite_offset_uncentered": [
+          -43,
+          -78
+        ]
+      },
+      "cliff_20": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_20.png",
+        "raw_box": [
+          377,
+          267,
+          481,
+          375
+        ],
+        "raw_size": [
+          104,
+          108
+        ],
+        "target_size": [
+          86,
+          88
+        ],
+        "anchor_px": [
+          43,
+          82
+        ],
+        "sprite_offset_uncentered": [
+          -43,
+          -82
+        ]
+      },
+      "cliff_21": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_21.png",
+        "raw_box": [
+          490,
+          268,
+          591,
+          373
+        ],
+        "raw_size": [
+          101,
+          105
+        ],
+        "target_size": [
+          84,
+          86
+        ],
+        "anchor_px": [
+          42,
+          80
+        ],
+        "sprite_offset_uncentered": [
+          -42,
+          -80
+        ]
+      },
+      "cliff_22": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_22.png",
+        "raw_box": [
+          601,
+          268,
+          695,
+          374
+        ],
+        "raw_size": [
+          94,
+          106
+        ],
+        "target_size": [
+          78,
+          88
+        ],
+        "anchor_px": [
+          39,
+          82
+        ],
+        "sprite_offset_uncentered": [
+          -39,
+          -82
+        ]
+      },
+      "cliff_23": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_23.png",
+        "raw_box": [
+          704,
+          267,
+          822,
+          372
+        ],
+        "raw_size": [
+          118,
+          105
+        ],
+        "target_size": [
+          96,
+          86
+        ],
+        "anchor_px": [
+          48,
+          80
+        ],
+        "sprite_offset_uncentered": [
+          -48,
+          -80
+        ]
+      },
+      "cliff_24": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_24.png",
+        "raw_box": [
+          832,
+          268,
+          920,
+          375
+        ],
+        "raw_size": [
+          88,
+          107
+        ],
+        "target_size": [
+          74,
+          88
+        ],
+        "anchor_px": [
+          37,
+          82
+        ],
+        "sprite_offset_uncentered": [
+          -37,
+          -82
+        ]
+      },
+      "cliff_25": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_25.png",
+        "raw_box": [
+          930,
+          268,
+          1016,
+          369
+        ],
+        "raw_size": [
+          86,
+          101
+        ],
+        "target_size": [
+          72,
+          84
+        ],
+        "anchor_px": [
+          36,
+          78
+        ],
+        "sprite_offset_uncentered": [
+          -36,
+          -78
+        ]
+      },
+      "cliff_26": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_26.png",
+        "raw_box": [
+          246,
+          272,
+          368,
+          372
+        ],
+        "raw_size": [
+          122,
+          100
+        ],
+        "target_size": [
+          100,
+          82
+        ],
+        "anchor_px": [
+          50,
+          76
+        ],
+        "sprite_offset_uncentered": [
+          -50,
+          -76
+        ]
+      },
+      "cliff_27": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_27.png",
+        "raw_box": [
+          10,
+          386,
+          84,
+          475
+        ],
+        "raw_size": [
+          74,
+          89
+        ],
+        "target_size": [
+          62,
+          74
+        ],
+        "anchor_px": [
+          31,
+          68
+        ],
+        "sprite_offset_uncentered": [
+          -31,
+          -68
+        ]
+      },
+      "cliff_28": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_28.png",
+        "raw_box": [
+          92,
+          388,
+          164,
+          475
+        ],
+        "raw_size": [
+          72,
+          87
+        ],
+        "target_size": [
+          60,
+          72
+        ],
+        "anchor_px": [
+          30,
+          66
+        ],
+        "sprite_offset_uncentered": [
+          -30,
+          -66
+        ]
+      },
+      "cliff_29": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_29.png",
+        "raw_box": [
+          172,
+          388,
+          233,
+          475
+        ],
+        "raw_size": [
+          61,
+          87
+        ],
+        "target_size": [
+          52,
+          72
+        ],
+        "anchor_px": [
+          26,
+          66
+        ],
+        "sprite_offset_uncentered": [
+          -26,
+          -66
+        ]
+      },
+      "cliff_30": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_30.png",
+        "raw_box": [
+          241,
+          388,
+          324,
+          475
+        ],
+        "raw_size": [
+          83,
+          87
+        ],
+        "target_size": [
+          70,
+          72
+        ],
+        "anchor_px": [
+          35,
+          66
+        ],
+        "sprite_offset_uncentered": [
+          -35,
+          -66
+        ]
+      },
+      "cliff_31": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_31.png",
+        "raw_box": [
+          333,
+          388,
+          391,
+          476
+        ],
+        "raw_size": [
+          58,
+          88
+        ],
+        "target_size": [
+          50,
+          74
+        ],
+        "anchor_px": [
+          25,
+          68
+        ],
+        "sprite_offset_uncentered": [
+          -25,
+          -68
+        ]
+      },
+      "cliff_32": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_32.png",
+        "raw_box": [
+          400,
+          389,
+          477,
+          475
+        ],
+        "raw_size": [
+          77,
+          86
+        ],
+        "target_size": [
+          64,
+          72
+        ],
+        "anchor_px": [
+          32,
+          66
+        ],
+        "sprite_offset_uncentered": [
+          -32,
+          -66
+        ]
+      },
+      "cliff_33": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_33.png",
+        "raw_box": [
+          487,
+          388,
+          547,
+          476
+        ],
+        "raw_size": [
+          60,
+          88
+        ],
+        "target_size": [
+          52,
+          74
+        ],
+        "anchor_px": [
+          26,
+          68
+        ],
+        "sprite_offset_uncentered": [
+          -26,
+          -68
+        ]
+      },
+      "cliff_34": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_34.png",
+        "raw_box": [
+          557,
+          388,
+          627,
+          475
+        ],
+        "raw_size": [
+          70,
+          87
+        ],
+        "target_size": [
+          60,
+          72
+        ],
+        "anchor_px": [
+          30,
+          66
+        ],
+        "sprite_offset_uncentered": [
+          -30,
+          -66
+        ]
+      },
+      "cliff_35": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_35.png",
+        "raw_box": [
+          636,
+          389,
+          728,
+          475
+        ],
+        "raw_size": [
+          92,
+          86
+        ],
+        "target_size": [
+          76,
+          72
+        ],
+        "anchor_px": [
+          38,
+          66
+        ],
+        "sprite_offset_uncentered": [
+          -38,
+          -66
+        ]
+      },
+      "cliff_36": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_36.png",
+        "raw_box": [
+          738,
+          387,
+          827,
+          477
+        ],
+        "raw_size": [
+          89,
+          90
+        ],
+        "target_size": [
+          74,
+          74
+        ],
+        "anchor_px": [
+          37,
+          68
+        ],
+        "sprite_offset_uncentered": [
+          -37,
+          -68
+        ]
+      },
+      "cliff_37": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_37.png",
+        "raw_box": [
+          837,
+          387,
+          926,
+          477
+        ],
+        "raw_size": [
+          89,
+          90
+        ],
+        "target_size": [
+          74,
+          74
+        ],
+        "anchor_px": [
+          37,
+          68
+        ],
+        "sprite_offset_uncentered": [
+          -37,
+          -68
+        ]
+      },
+      "cliff_38": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_38.png",
+        "raw_box": [
+          935,
+          388,
+          1016,
+          477
+        ],
+        "raw_size": [
+          81,
+          89
+        ],
+        "target_size": [
+          68,
+          74
+        ],
+        "anchor_px": [
+          34,
+          68
+        ],
+        "sprite_offset_uncentered": [
+          -34,
+          -68
+        ]
+      },
+      "cliff_39": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_39.png",
+        "raw_box": [
+          10,
+          490,
+          100,
+          554
+        ],
+        "raw_size": [
+          90,
+          64
+        ],
+        "target_size": [
+          74,
+          54
+        ],
+        "anchor_px": [
+          37,
+          48
+        ],
+        "sprite_offset_uncentered": [
+          -37,
+          -48
+        ]
+      },
+      "cliff_40": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_40.png",
+        "raw_box": [
+          111,
+          491,
+          192,
+          552
+        ],
+        "raw_size": [
+          81,
+          61
+        ],
+        "target_size": [
+          68,
+          52
+        ],
+        "anchor_px": [
+          34,
+          46
+        ],
+        "sprite_offset_uncentered": [
+          -34,
+          -46
+        ]
+      },
+      "cliff_41": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_41.png",
+        "raw_box": [
+          203,
+          491,
+          270,
+          553
+        ],
+        "raw_size": [
+          67,
+          62
+        ],
+        "target_size": [
+          56,
+          52
+        ],
+        "anchor_px": [
+          28,
+          46
+        ],
+        "sprite_offset_uncentered": [
+          -28,
+          -46
+        ]
+      },
+      "cliff_42": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_42.png",
+        "raw_box": [
+          281,
+          491,
+          357,
+          552
+        ],
+        "raw_size": [
+          76,
+          61
+        ],
+        "target_size": [
+          64,
+          52
+        ],
+        "anchor_px": [
+          32,
+          46
+        ],
+        "sprite_offset_uncentered": [
+          -32,
+          -46
+        ]
+      },
+      "cliff_43": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_43.png",
+        "raw_box": [
+          367,
+          493,
+          445,
+          553
+        ],
+        "raw_size": [
+          78,
+          60
+        ],
+        "target_size": [
+          66,
+          52
+        ],
+        "anchor_px": [
+          33,
+          46
+        ],
+        "sprite_offset_uncentered": [
+          -33,
+          -46
+        ]
+      },
+      "cliff_44": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_44.png",
+        "raw_box": [
+          455,
+          490,
+          537,
+          554
+        ],
+        "raw_size": [
+          82,
+          64
+        ],
+        "target_size": [
+          68,
+          54
+        ],
+        "anchor_px": [
+          34,
+          48
+        ],
+        "sprite_offset_uncentered": [
+          -34,
+          -48
+        ]
+      },
+      "cliff_45": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_45.png",
+        "raw_box": [
+          547,
+          503,
+          609,
+          545
+        ],
+        "raw_size": [
+          62,
+          42
+        ],
+        "target_size": [
+          52,
+          38
+        ],
+        "anchor_px": [
+          26,
+          32
+        ],
+        "sprite_offset_uncentered": [
+          -26,
+          -32
+        ]
+      },
+      "cliff_46": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_46.png",
+        "raw_box": [
+          620,
+          493,
+          674,
+          551
+        ],
+        "raw_size": [
+          54,
+          58
+        ],
+        "target_size": [
+          46,
+          50
+        ],
+        "anchor_px": [
+          23,
+          44
+        ],
+        "sprite_offset_uncentered": [
+          -23,
+          -44
+        ]
+      },
+      "cliff_47": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_47.png",
+        "raw_box": [
+          686,
+          502,
+          739,
+          551
+        ],
+        "raw_size": [
+          53,
+          49
+        ],
+        "target_size": [
+          46,
+          42
+        ],
+        "anchor_px": [
+          23,
+          36
+        ],
+        "sprite_offset_uncentered": [
+          -23,
+          -36
+        ]
+      },
+      "cliff_48": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_48.png",
+        "raw_box": [
+          749,
+          497,
+          808,
+          546
+        ],
+        "raw_size": [
+          59,
+          49
+        ],
+        "target_size": [
+          50,
+          42
+        ],
+        "anchor_px": [
+          25,
+          36
+        ],
+        "sprite_offset_uncentered": [
+          -25,
+          -36
+        ]
+      },
+      "cliff_49": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_49.png",
+        "raw_box": [
+          818,
+          493,
+          880,
+          549
+        ],
+        "raw_size": [
+          62,
+          56
+        ],
+        "target_size": [
+          52,
+          48
+        ],
+        "anchor_px": [
+          26,
+          42
+        ],
+        "sprite_offset_uncentered": [
+          -26,
+          -42
+        ]
+      },
+      "cliff_50": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_50.png",
+        "raw_box": [
+          891,
+          494,
+          956,
+          552
+        ],
+        "raw_size": [
+          65,
+          58
+        ],
+        "target_size": [
+          56,
+          50
+        ],
+        "anchor_px": [
+          28,
+          44
+        ],
+        "sprite_offset_uncentered": [
+          -28,
+          -44
+        ]
+      },
+      "cliff_51": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_51.png",
+        "raw_box": [
+          967,
+          495,
+          1016,
+          551
+        ],
+        "raw_size": [
+          49,
+          56
+        ],
+        "target_size": [
+          42,
+          48
+        ],
+        "anchor_px": [
+          21,
+          42
+        ],
+        "sprite_offset_uncentered": [
+          -21,
+          -42
+        ]
+      },
+      "cliff_52": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_52.png",
+        "raw_box": [
+          9,
+          570,
+          80,
+          665
+        ],
+        "raw_size": [
+          71,
+          95
+        ],
+        "target_size": [
+          60,
+          78
+        ],
+        "anchor_px": [
+          30,
+          72
+        ],
+        "sprite_offset_uncentered": [
+          -30,
+          -72
+        ]
+      },
+      "cliff_53": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_53.png",
+        "raw_box": [
+          90,
+          569,
+          156,
+          662
+        ],
+        "raw_size": [
+          66,
+          93
+        ],
+        "target_size": [
+          56,
+          78
+        ],
+        "anchor_px": [
+          28,
+          72
+        ],
+        "sprite_offset_uncentered": [
+          -28,
+          -72
+        ]
+      },
+      "cliff_54": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_54.png",
+        "raw_box": [
+          165,
+          571,
+          245,
+          666
+        ],
+        "raw_size": [
+          80,
+          95
+        ],
+        "target_size": [
+          66,
+          78
+        ],
+        "anchor_px": [
+          33,
+          72
+        ],
+        "sprite_offset_uncentered": [
+          -33,
+          -72
+        ]
+      },
+      "cliff_55": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_55.png",
+        "raw_box": [
+          255,
+          569,
+          370,
+          665
+        ],
+        "raw_size": [
+          115,
+          96
+        ],
+        "target_size": [
+          94,
+          80
+        ],
+        "anchor_px": [
+          47,
+          74
+        ],
+        "sprite_offset_uncentered": [
+          -47,
+          -74
+        ]
+      },
+      "cliff_56": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_56.png",
+        "raw_box": [
+          380,
+          568,
+          501,
+          665
+        ],
+        "raw_size": [
+          121,
+          97
+        ],
+        "target_size": [
+          98,
+          80
+        ],
+        "anchor_px": [
+          49,
+          74
+        ],
+        "sprite_offset_uncentered": [
+          -49,
+          -74
+        ]
+      },
+      "cliff_57": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_57.png",
+        "raw_box": [
+          511,
+          565,
+          583,
+          665
+        ],
+        "raw_size": [
+          72,
+          100
+        ],
+        "target_size": [
+          60,
+          82
+        ],
+        "anchor_px": [
+          30,
+          76
+        ],
+        "sprite_offset_uncentered": [
+          -30,
+          -76
+        ]
+      },
+      "cliff_58": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_58.png",
+        "raw_box": [
+          593,
+          571,
+          714,
+          665
+        ],
+        "raw_size": [
+          121,
+          94
+        ],
+        "target_size": [
+          98,
+          78
+        ],
+        "anchor_px": [
+          49,
+          72
+        ],
+        "sprite_offset_uncentered": [
+          -49,
+          -72
+        ]
+      },
+      "cliff_59": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_59.png",
+        "raw_box": [
+          725,
+          566,
+          793,
+          607
+        ],
+        "raw_size": [
+          68,
+          41
+        ],
+        "target_size": [
+          58,
+          36
+        ],
+        "anchor_px": [
+          29,
+          30
+        ],
+        "sprite_offset_uncentered": [
+          -29,
+          -30
+        ]
+      },
+      "cliff_60": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_60.png",
+        "raw_box": [
+          804,
+          568,
+          881,
+          617
+        ],
+        "raw_size": [
+          77,
+          49
+        ],
+        "target_size": [
+          64,
+          42
+        ],
+        "anchor_px": [
+          32,
+          36
+        ],
+        "sprite_offset_uncentered": [
+          -32,
+          -36
+        ]
+      },
+      "cliff_61": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_61.png",
+        "raw_box": [
+          893,
+          585,
+          937,
+          611
+        ],
+        "raw_size": [
+          44,
+          26
+        ],
+        "target_size": [
+          38,
+          24
+        ],
+        "anchor_px": [
+          19,
+          18
+        ],
+        "sprite_offset_uncentered": [
+          -19,
+          -18
+        ]
+      },
+      "cliff_62": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_62.png",
+        "raw_box": [
+          947,
+          583,
+          1015,
+          617
+        ],
+        "raw_size": [
+          68,
+          34
+        ],
+        "target_size": [
+          58,
+          32
+        ],
+        "anchor_px": [
+          29,
+          26
+        ],
+        "sprite_offset_uncentered": [
+          -29,
+          -26
+        ]
+      },
+      "cliff_63": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_63.png",
+        "raw_box": [
+          725,
+          625,
+          761,
+          658
+        ],
+        "raw_size": [
+          36,
+          33
+        ],
+        "target_size": [
+          32,
+          30
+        ],
+        "anchor_px": [
+          16,
+          24
+        ],
+        "sprite_offset_uncentered": [
+          -16,
+          -24
+        ]
+      },
+      "cliff_64": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_64.png",
+        "raw_box": [
+          771,
+          630,
+          812,
+          657
+        ],
+        "raw_size": [
+          41,
+          27
+        ],
+        "target_size": [
+          36,
+          26
+        ],
+        "anchor_px": [
+          18,
+          20
+        ],
+        "sprite_offset_uncentered": [
+          -18,
+          -20
+        ]
+      },
+      "cliff_65": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_65.png",
+        "raw_box": [
+          823,
+          632,
+          863,
+          658
+        ],
+        "raw_size": [
+          40,
+          26
+        ],
+        "target_size": [
+          36,
+          24
+        ],
+        "anchor_px": [
+          18,
+          18
+        ],
+        "sprite_offset_uncentered": [
+          -18,
+          -18
+        ]
+      },
+      "cliff_66": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_66.png",
+        "raw_box": [
+          873,
+          630,
+          913,
+          657
+        ],
+        "raw_size": [
+          40,
+          27
+        ],
+        "target_size": [
+          36,
+          26
+        ],
+        "anchor_px": [
+          18,
+          20
+        ],
+        "sprite_offset_uncentered": [
+          -18,
+          -20
+        ]
+      },
+      "cliff_67": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_67.png",
+        "raw_box": [
+          924,
+          628,
+          966,
+          658
+        ],
+        "raw_size": [
+          42,
+          30
+        ],
+        "target_size": [
+          38,
+          28
+        ],
+        "anchor_px": [
+          19,
+          22
+        ],
+        "sprite_offset_uncentered": [
+          -19,
+          -22
+        ]
+      },
+      "cliff_68": {
+        "res_path": "res://assets/art_test/batch5_5/cliffs/cliff_68.png",
+        "raw_box": [
+          976,
+          630,
+          1015,
+          657
+        ],
+        "raw_size": [
+          39,
+          27
+        ],
+        "target_size": [
+          34,
+          26
+        ],
+        "anchor_px": [
+          17,
+          20
+        ],
+        "sprite_offset_uncentered": [
+          -17,
+          -20
+        ]
+      }
+    },
+    "flora": {
+      "flora_01": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_01.png",
+        "raw_box": [
+          6,
+          2,
+          124,
+          98
+        ],
+        "raw_size": [
+          118,
+          96
+        ],
+        "target_size": [
+          90,
+          74
+        ],
+        "anchor_px": [
+          45,
+          68
+        ],
+        "sprite_offset_uncentered": [
+          -45,
+          -68
+        ]
+      },
+      "flora_02": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_02.png",
+        "raw_box": [
+          124,
+          7,
+          220,
+          94
+        ],
+        "raw_size": [
+          96,
+          87
+        ],
+        "target_size": [
+          74,
+          68
+        ],
+        "anchor_px": [
+          37,
+          62
+        ],
+        "sprite_offset_uncentered": [
+          -37,
+          -62
+        ]
+      },
+      "flora_03": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_03.png",
+        "raw_box": [
+          225,
+          6,
+          304,
+          80
+        ],
+        "raw_size": [
+          79,
+          74
+        ],
+        "target_size": [
+          62,
+          58
+        ],
+        "anchor_px": [
+          31,
+          52
+        ],
+        "sprite_offset_uncentered": [
+          -31,
+          -52
+        ]
+      },
+      "flora_04": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_04.png",
+        "raw_box": [
+          311,
+          0,
+          730,
+          149
+        ],
+        "raw_size": [
+          419,
+          149
+        ],
+        "target_size": [
+          306,
+          112
+        ],
+        "anchor_px": [
+          153,
+          106
+        ],
+        "sprite_offset_uncentered": [
+          -153,
+          -106
+        ]
+      },
+      "flora_05": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_05.png",
+        "raw_box": [
+          737,
+          7,
+          901,
+          154
+        ],
+        "raw_size": [
+          164,
+          147
+        ],
+        "target_size": [
+          122,
+          110
+        ],
+        "anchor_px": [
+          61,
+          104
+        ],
+        "sprite_offset_uncentered": [
+          -61,
+          -104
+        ]
+      },
+      "flora_06": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_06.png",
+        "raw_box": [
+          908,
+          11,
+          1015,
+          69
+        ],
+        "raw_size": [
+          107,
+          58
+        ],
+        "target_size": [
+          82,
+          46
+        ],
+        "anchor_px": [
+          41,
+          40
+        ],
+        "sprite_offset_uncentered": [
+          -41,
+          -40
+        ]
+      },
+      "flora_07": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_07.png",
+        "raw_box": [
+          9,
+          109,
+          66,
+          149
+        ],
+        "raw_size": [
+          57,
+          40
+        ],
+        "target_size": [
+          46,
+          34
+        ],
+        "anchor_px": [
+          23,
+          28
+        ],
+        "sprite_offset_uncentered": [
+          -23,
+          -28
+        ]
+      },
+      "flora_08": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_08.png",
+        "raw_box": [
+          73,
+          107,
+          126,
+          149
+        ],
+        "raw_size": [
+          53,
+          42
+        ],
+        "target_size": [
+          42,
+          34
+        ],
+        "anchor_px": [
+          21,
+          28
+        ],
+        "sprite_offset_uncentered": [
+          -21,
+          -28
+        ]
+      },
+      "flora_09": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_09.png",
+        "raw_box": [
+          131,
+          99,
+          193,
+          148
+        ],
+        "raw_size": [
+          62,
+          49
+        ],
+        "target_size": [
+          50,
+          40
+        ],
+        "anchor_px": [
+          25,
+          34
+        ],
+        "sprite_offset_uncentered": [
+          -25,
+          -34
+        ]
+      },
+      "flora_10": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_10.png",
+        "raw_box": [
+          192,
+          84,
+          333,
+          149
+        ],
+        "raw_size": [
+          141,
+          65
+        ],
+        "target_size": [
+          106,
+          52
+        ],
+        "anchor_px": [
+          53,
+          46
+        ],
+        "sprite_offset_uncentered": [
+          -53,
+          -46
+        ]
+      },
+      "flora_11": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_11.png",
+        "raw_box": [
+          340,
+          79,
+          438,
+          152
+        ],
+        "raw_size": [
+          98,
+          73
+        ],
+        "target_size": [
+          76,
+          58
+        ],
+        "anchor_px": [
+          38,
+          52
+        ],
+        "sprite_offset_uncentered": [
+          -38,
+          -52
+        ]
+      },
+      "flora_12": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_12.png",
+        "raw_box": [
+          542,
+          75,
+          649,
+          146
+        ],
+        "raw_size": [
+          107,
+          71
+        ],
+        "target_size": [
+          82,
+          56
+        ],
+        "anchor_px": [
+          41,
+          50
+        ],
+        "sprite_offset_uncentered": [
+          -41,
+          -50
+        ]
+      },
+      "flora_13": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_13.png",
+        "raw_box": [
+          656,
+          70,
+          751,
+          151
+        ],
+        "raw_size": [
+          95,
+          81
+        ],
+        "target_size": [
+          72,
+          62
+        ],
+        "anchor_px": [
+          36,
+          56
+        ],
+        "sprite_offset_uncentered": [
+          -36,
+          -56
+        ]
+      },
+      "flora_14": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_14.png",
+        "raw_box": [
+          877,
+          135,
+          928,
+          162
+        ],
+        "raw_size": [
+          51,
+          27
+        ],
+        "target_size": [
+          42,
+          24
+        ],
+        "anchor_px": [
+          21,
+          18
+        ],
+        "sprite_offset_uncentered": [
+          -21,
+          -18
+        ]
+      },
+      "flora_15": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_15.png",
+        "raw_box": [
+          888,
+          75,
+          963,
+          133
+        ],
+        "raw_size": [
+          75,
+          58
+        ],
+        "target_size": [
+          58,
+          46
+        ],
+        "anchor_px": [
+          29,
+          40
+        ],
+        "sprite_offset_uncentered": [
+          -29,
+          -40
+        ]
+      },
+      "flora_16": {
+        "res_path": "res://assets/art_test/batch5_5/flora/flora_16.png",
+        "raw_box": [
+          946,
+          98,
+          1020,
+          160
+        ],
+        "raw_size": [
+          74,
+          62
+        ],
+        "target_size": [
+          58,
+          50
+        ],
+        "anchor_px": [
+          29,
+          44
+        ],
+        "sprite_offset_uncentered": [
+          -29,
+          -44
+        ]
+      }
+    },
+    "farmland": {
+      "farm_01": {
+        "res_path": "res://assets/art_test/batch5_5/farmland/farm_01.png",
+        "raw_box": [
+          0,
+          162,
+          1020,
+          320
+        ],
+        "raw_size": [
+          1020,
+          158
+        ],
+        "target_size": [
+          596,
+          96
+        ],
+        "anchor_px": [
+          298,
+          90
+        ],
+        "sprite_offset_uncentered": [
+          -298,
+          -90
+        ]
+      },
+      "farm_02": {
+        "res_path": "res://assets/art_test/batch5_5/farmland/farm_02.png",
+        "raw_box": [
+          979,
+          172,
+          1024,
+          224
+        ],
+        "raw_size": [
+          45,
+          52
+        ],
+        "target_size": [
+          30,
+          34
+        ],
+        "anchor_px": [
+          15,
+          28
+        ],
+        "sprite_offset_uncentered": [
+          -15,
+          -28
+        ]
+      },
+      "farm_03": {
+        "res_path": "res://assets/art_test/batch5_5/farmland/farm_03.png",
+        "raw_box": [
+          776,
+          266,
+          850,
+          318
+        ],
+        "raw_size": [
+          74,
+          52
+        ],
+        "target_size": [
+          48,
+          34
+        ],
+        "anchor_px": [
+          24,
+          28
+        ],
+        "sprite_offset_uncentered": [
+          -24,
+          -28
+        ]
+      },
+      "farm_04": {
+        "res_path": "res://assets/art_test/batch5_5/farmland/farm_04.png",
+        "raw_box": [
+          801,
+          217,
+          858,
+          260
+        ],
+        "raw_size": [
+          57,
+          43
+        ],
+        "target_size": [
+          32,
+          32
+        ],
+        "anchor_px": [
+          16,
+          16
+        ],
+        "sprite_offset_uncentered": [
+          -16,
+          -16
+        ]
+      },
+      "farm_05": {
+        "res_path": "res://assets/art_test/batch5_5/farmland/farm_05.png",
+        "raw_box": [
+          860,
+          266,
+          920,
+          318
+        ],
+        "raw_size": [
+          60,
+          52
+        ],
+        "target_size": [
+          32,
+          32
+        ],
+        "anchor_px": [
+          16,
+          16
+        ],
+        "sprite_offset_uncentered": [
+          -16,
+          -16
+        ]
+      },
+      "farm_06": {
+        "res_path": "res://assets/art_test/batch5_5/farmland/farm_06.png",
+        "raw_box": [
+          862,
+          214,
+          920,
+          262
+        ],
+        "raw_size": [
+          58,
+          48
+        ],
+        "target_size": [
+          32,
+          32
+        ],
+        "anchor_px": [
+          16,
+          16
+        ],
+        "sprite_offset_uncentered": [
+          -16,
+          -16
+        ]
+      }
+    },
+    "water": {
+      "water_01": {
+        "res_path": "res://assets/art_test/batch5_5/water/water_01.png",
+        "raw_box": [
+          0,
+          326,
+          324,
+          406
+        ],
+        "raw_size": [
+          324,
+          80
+        ],
+        "target_size": [
+          206,
+          54
+        ],
+        "anchor_px": [
+          103,
+          48
+        ],
+        "sprite_offset_uncentered": [
+          -103,
+          -48
+        ]
+      },
+      "water_02": {
+        "res_path": "res://assets/art_test/batch5_5/water/water_02.png",
+        "raw_box": [
+          328,
+          328,
+          555,
+          407
+        ],
+        "raw_size": [
+          227,
+          79
+        ],
+        "target_size": [
+          146,
+          54
+        ],
+        "anchor_px": [
+          73,
+          48
+        ],
+        "sprite_offset_uncentered": [
+          -73,
+          -48
+        ]
+      },
+      "water_03": {
+        "res_path": "res://assets/art_test/batch5_5/water/water_03.png",
+        "raw_box": [
+          563,
+          334,
+          634,
+          451
+        ],
+        "raw_size": [
+          71,
+          117
+        ],
+        "target_size": [
+          48,
+          78
+        ],
+        "anchor_px": [
+          24,
+          72
+        ],
+        "sprite_offset_uncentered": [
+          -24,
+          -72
+        ]
+      },
+      "water_04": {
+        "res_path": "res://assets/art_test/batch5_5/water/water_04.png",
+        "raw_box": [
+          640,
+          335,
+          758,
+          468
+        ],
+        "raw_size": [
+          118,
+          133
+        ],
+        "target_size": [
+          78,
+          86
+        ],
+        "anchor_px": [
+          39,
+          80
+        ],
+        "sprite_offset_uncentered": [
+          -39,
+          -80
+        ]
+      },
+      "water_05": {
+        "res_path": "res://assets/art_test/batch5_5/water/water_05.png",
+        "raw_box": [
+          768,
+          335,
+          936,
+          467
+        ],
+        "raw_size": [
+          168,
+          132
+        ],
+        "target_size": [
+          108,
+          86
+        ],
+        "anchor_px": [
+          54,
+          80
+        ],
+        "sprite_offset_uncentered": [
+          -54,
+          -80
+        ]
+      },
+      "water_06": {
+        "res_path": "res://assets/art_test/batch5_5/water/water_06.png",
+        "raw_box": [
+          852,
+          330,
+          940,
+          395
+        ],
+        "raw_size": [
+          88,
+          65
+        ],
+        "target_size": [
+          60,
+          44
+        ],
+        "anchor_px": [
+          30,
+          38
+        ],
+        "sprite_offset_uncentered": [
+          -30,
+          -38
+        ]
+      },
+      "water_07": {
+        "res_path": "res://assets/art_test/batch5_5/water/water_07.png",
+        "raw_box": [
+          949,
+          327,
+          1018,
+          378
+        ],
+        "raw_size": [
+          69,
+          51
+        ],
+        "target_size": [
+          48,
+          36
+        ],
+        "anchor_px": [
+          24,
+          30
+        ],
+        "sprite_offset_uncentered": [
+          -24,
+          -30
+        ]
+      },
+      "water_08": {
+        "res_path": "res://assets/art_test/batch5_5/water/water_08.png",
+        "raw_box": [
+          937,
+          384,
+          1024,
+          466
+        ],
+        "raw_size": [
+          87,
+          82
+        ],
+        "target_size": [
+          58,
+          56
+        ],
+        "anchor_px": [
+          29,
+          50
+        ],
+        "sprite_offset_uncentered": [
+          -29,
+          -50
+        ]
+      },
+      "water_09": {
+        "res_path": "res://assets/art_test/batch5_5/water/water_09.png",
+        "raw_box": [
+          0,
+          408,
+          179,
+          467
+        ],
+        "raw_size": [
+          179,
+          59
+        ],
+        "target_size": [
+          116,
+          42
+        ],
+        "anchor_px": [
+          58,
+          36
+        ],
+        "sprite_offset_uncentered": [
+          -58,
+          -36
+        ]
+      },
+      "water_10": {
+        "res_path": "res://assets/art_test/batch5_5/water/water_10.png",
+        "raw_box": [
+          179,
+          411,
+          302,
+          467
+        ],
+        "raw_size": [
+          123,
+          56
+        ],
+        "target_size": [
+          80,
+          40
+        ],
+        "anchor_px": [
+          40,
+          34
+        ],
+        "sprite_offset_uncentered": [
+          -40,
+          -34
+        ]
+      },
+      "water_11": {
+        "res_path": "res://assets/art_test/batch5_5/water/water_11.png",
+        "raw_box": [
+          319,
+          419,
+          367,
+          463
+        ],
+        "raw_size": [
+          48,
+          44
+        ],
+        "target_size": [
+          34,
+          32
+        ],
+        "anchor_px": [
+          17,
+          26
+        ],
+        "sprite_offset_uncentered": [
+          -17,
+          -26
+        ]
+      },
+      "water_12": {
+        "res_path": "res://assets/art_test/batch5_5/water/water_12.png",
+        "raw_box": [
+          372,
+          411,
+          482,
+          466
+        ],
+        "raw_size": [
+          110,
+          55
+        ],
+        "target_size": [
+          72,
+          38
+        ],
+        "anchor_px": [
+          36,
+          32
+        ],
+        "sprite_offset_uncentered": [
+          -36,
+          -32
+        ]
+      },
+      "water_13": {
+        "res_path": "res://assets/art_test/batch5_5/water/water_13.png",
+        "raw_box": [
+          487,
+          419,
+          555,
+          463
+        ],
+        "raw_size": [
+          68,
+          44
+        ],
+        "target_size": [
+          46,
+          32
+        ],
+        "anchor_px": [
+          23,
+          26
+        ],
+        "sprite_offset_uncentered": [
+          -23,
+          -26
+        ]
+      }
+    },
+    "courtyard": {
+      "court_01": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_01.png",
+        "raw_box": [
+          9,
+          493,
+          72,
+          555
+        ],
+        "raw_size": [
+          63,
+          62
+        ],
+        "target_size": [
+          32,
+          32
+        ],
+        "anchor_px": [
+          16,
+          16
+        ],
+        "sprite_offset_uncentered": [
+          -16,
+          -16
+        ]
+      },
+      "court_02": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_02.png",
+        "raw_box": [
+          75,
+          493,
+          136,
+          555
+        ],
+        "raw_size": [
+          61,
+          62
+        ],
+        "target_size": [
+          32,
+          32
+        ],
+        "anchor_px": [
+          16,
+          16
+        ],
+        "sprite_offset_uncentered": [
+          -16,
+          -16
+        ]
+      },
+      "court_03": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_03.png",
+        "raw_box": [
+          138,
+          484,
+          608,
+          678
+        ],
+        "raw_size": [
+          470,
+          194
+        ],
+        "target_size": [
+          268,
+          114
+        ],
+        "anchor_px": [
+          134,
+          108
+        ],
+        "sprite_offset_uncentered": [
+          -134,
+          -108
+        ]
+      },
+      "court_04": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_04.png",
+        "raw_box": [
+          618,
+          495,
+          670,
+          555
+        ],
+        "raw_size": [
+          52,
+          60
+        ],
+        "target_size": [
+          32,
+          32
+        ],
+        "anchor_px": [
+          16,
+          16
+        ],
+        "sprite_offset_uncentered": [
+          -16,
+          -16
+        ]
+      },
+      "court_05": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_05.png",
+        "raw_box": [
+          680,
+          496,
+          727,
+          555
+        ],
+        "raw_size": [
+          47,
+          59
+        ],
+        "target_size": [
+          32,
+          32
+        ],
+        "anchor_px": [
+          16,
+          16
+        ],
+        "sprite_offset_uncentered": [
+          -16,
+          -16
+        ]
+      },
+      "court_06": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_06.png",
+        "raw_box": [
+          739,
+          496,
+          831,
+          549
+        ],
+        "raw_size": [
+          92,
+          53
+        ],
+        "target_size": [
+          56,
+          34
+        ],
+        "anchor_px": [
+          28,
+          28
+        ],
+        "sprite_offset_uncentered": [
+          -28,
+          -28
+        ]
+      },
+      "court_07": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_07.png",
+        "raw_box": [
+          841,
+          496,
+          937,
+          540
+        ],
+        "raw_size": [
+          96,
+          44
+        ],
+        "target_size": [
+          58,
+          30
+        ],
+        "anchor_px": [
+          29,
+          24
+        ],
+        "sprite_offset_uncentered": [
+          -29,
+          -24
+        ]
+      },
+      "court_08": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_08.png",
+        "raw_box": [
+          945,
+          497,
+          1012,
+          545
+        ],
+        "raw_size": [
+          67,
+          48
+        ],
+        "target_size": [
+          42,
+          32
+        ],
+        "anchor_px": [
+          21,
+          26
+        ],
+        "sprite_offset_uncentered": [
+          -21,
+          -26
+        ]
+      },
+      "court_09": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_09.png",
+        "raw_box": [
+          0,
+          559,
+          210,
+          682
+        ],
+        "raw_size": [
+          210,
+          123
+        ],
+        "target_size": [
+          122,
+          74
+        ],
+        "anchor_px": [
+          61,
+          68
+        ],
+        "sprite_offset_uncentered": [
+          -61,
+          -68
+        ]
+      },
+      "court_10": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_10.png",
+        "raw_box": [
+          473,
+          570,
+          501,
+          612
+        ],
+        "raw_size": [
+          28,
+          42
+        ],
+        "target_size": [
+          20,
+          28
+        ],
+        "anchor_px": [
+          10,
+          22
+        ],
+        "sprite_offset_uncentered": [
+          -10,
+          -22
+        ]
+      },
+      "court_11": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_11.png",
+        "raw_box": [
+          512,
+          569,
+          552,
+          612
+        ],
+        "raw_size": [
+          40,
+          43
+        ],
+        "target_size": [
+          26,
+          28
+        ],
+        "anchor_px": [
+          13,
+          22
+        ],
+        "sprite_offset_uncentered": [
+          -13,
+          -22
+        ]
+      },
+      "court_12": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_12.png",
+        "raw_box": [
+          563,
+          570,
+          611,
+          613
+        ],
+        "raw_size": [
+          48,
+          43
+        ],
+        "target_size": [
+          32,
+          32
+        ],
+        "anchor_px": [
+          16,
+          16
+        ],
+        "sprite_offset_uncentered": [
+          -16,
+          -16
+        ]
+      },
+      "court_13": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_13.png",
+        "raw_box": [
+          624,
+          570,
+          703,
+          613
+        ],
+        "raw_size": [
+          79,
+          43
+        ],
+        "target_size": [
+          48,
+          28
+        ],
+        "anchor_px": [
+          24,
+          22
+        ],
+        "sprite_offset_uncentered": [
+          -24,
+          -22
+        ]
+      },
+      "court_14": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_14.png",
+        "raw_box": [
+          697,
+          561,
+          769,
+          676
+        ],
+        "raw_size": [
+          72,
+          115
+        ],
+        "target_size": [
+          44,
+          68
+        ],
+        "anchor_px": [
+          22,
+          62
+        ],
+        "sprite_offset_uncentered": [
+          -22,
+          -62
+        ]
+      },
+      "court_15": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_15.png",
+        "raw_box": [
+          773,
+          569,
+          826,
+          613
+        ],
+        "raw_size": [
+          53,
+          44
+        ],
+        "target_size": [
+          32,
+          32
+        ],
+        "anchor_px": [
+          16,
+          16
+        ],
+        "sprite_offset_uncentered": [
+          -16,
+          -16
+        ]
+      },
+      "court_16": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_16.png",
+        "raw_box": [
+          834,
+          552,
+          933,
+          610
+        ],
+        "raw_size": [
+          99,
+          58
+        ],
+        "target_size": [
+          60,
+          36
+        ],
+        "anchor_px": [
+          30,
+          30
+        ],
+        "sprite_offset_uncentered": [
+          -30,
+          -30
+        ]
+      },
+      "court_17": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_17.png",
+        "raw_box": [
+          939,
+          553,
+          1010,
+          611
+        ],
+        "raw_size": [
+          71,
+          58
+        ],
+        "target_size": [
+          32,
+          32
+        ],
+        "anchor_px": [
+          16,
+          16
+        ],
+        "sprite_offset_uncentered": [
+          -16,
+          -16
+        ]
+      },
+      "court_18": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_18.png",
+        "raw_box": [
+          473,
+          625,
+          527,
+          667
+        ],
+        "raw_size": [
+          54,
+          42
+        ],
+        "target_size": [
+          32,
+          32
+        ],
+        "anchor_px": [
+          16,
+          16
+        ],
+        "sprite_offset_uncentered": [
+          -16,
+          -16
+        ]
+      },
+      "court_19": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_19.png",
+        "raw_box": [
+          535,
+          623,
+          609,
+          667
+        ],
+        "raw_size": [
+          74,
+          44
+        ],
+        "target_size": [
+          46,
+          30
+        ],
+        "anchor_px": [
+          23,
+          24
+        ],
+        "sprite_offset_uncentered": [
+          -23,
+          -24
+        ]
+      },
+      "court_20": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_20.png",
+        "raw_box": [
+          619,
+          626,
+          689,
+          667
+        ],
+        "raw_size": [
+          70,
+          41
+        ],
+        "target_size": [
+          44,
+          28
+        ],
+        "anchor_px": [
+          22,
+          22
+        ],
+        "sprite_offset_uncentered": [
+          -22,
+          -22
+        ]
+      },
+      "court_21": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_21.png",
+        "raw_box": [
+          781,
+          627,
+          819,
+          667
+        ],
+        "raw_size": [
+          38,
+          40
+        ],
+        "target_size": [
+          26,
+          26
+        ],
+        "anchor_px": [
+          13,
+          20
+        ],
+        "sprite_offset_uncentered": [
+          -13,
+          -20
+        ]
+      },
+      "court_22": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_22.png",
+        "raw_box": [
+          819,
+          615,
+          856,
+          655
+        ],
+        "raw_size": [
+          37,
+          40
+        ],
+        "target_size": [
+          26,
+          26
+        ],
+        "anchor_px": [
+          13,
+          20
+        ],
+        "sprite_offset_uncentered": [
+          -13,
+          -20
+        ]
+      },
+      "court_23": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_23.png",
+        "raw_box": [
+          861,
+          616,
+          931,
+          665
+        ],
+        "raw_size": [
+          70,
+          49
+        ],
+        "target_size": [
+          44,
+          32
+        ],
+        "anchor_px": [
+          22,
+          26
+        ],
+        "sprite_offset_uncentered": [
+          -22,
+          -26
+        ]
+      },
+      "court_24": {
+        "res_path": "res://assets/art_test/batch5_5/courtyard/court_24.png",
+        "raw_box": [
+          939,
+          623,
+          1015,
+          667
+        ],
+        "raw_size": [
+          76,
+          44
+        ],
+        "target_size": [
+          48,
+          30
+        ],
+        "anchor_px": [
+          24,
+          24
+        ],
+        "sprite_offset_uncentered": [
+          -24,
+          -24
+        ]
+      }
+    }
+  }
+}

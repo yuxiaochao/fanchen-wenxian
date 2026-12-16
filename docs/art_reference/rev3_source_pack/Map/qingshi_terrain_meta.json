@@ -1,0 +1,1316 @@
+{
+  "batch_version": "Batch-3 Rev2 (5 Independent Terrain Sets + 3x 47-State Blob Autotiles)",
+  "reference_grass_hsv_rev2e": [
+    0.2214,
+    0.575,
+    0.4745
+  ],
+  "atlases": {
+    "rev2_e_grass_base": "res://assets/tilesets/qingshi_stage_c/qingshi_grass_base.png",
+    "rev2_e_decor_props": "res://assets/tilesets/qingshi_stage_c/qingshi_decor_land.png",
+    "rev2_d_water_anim_4f": "res://assets/tilesets/qingshi_stage_c/qingshi_water_anim_4f.png",
+    "rev2_c_water_decor": "res://assets/tilesets/qingshi_stage_c/qingshi_decor_water.png",
+    "rev2_a_stone_blob47": {
+      "atlas": "res://assets/tilesets/qingshi_stage_c/qingshi_stone_blob47.png",
+      "total_valid_states": 47,
+      "direct_raw_states": 14,
+      "quadrant_composed_states": 33,
+      "coverage_percent": 100.0,
+      "cells": [
+        {
+          "index": 0,
+          "coord": [
+            0,
+            0
+          ],
+          "mask": 0,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 1,
+          "coord": [
+            1,
+            0
+          ],
+          "mask": 1,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 2,
+          "coord": [
+            2,
+            0
+          ],
+          "mask": 4,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 3,
+          "coord": [
+            3,
+            0
+          ],
+          "mask": 5,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 4,
+          "coord": [
+            4,
+            0
+          ],
+          "mask": 7,
+          "provenance": "raw_rev2_a(0,3) SW-outer"
+        },
+        {
+          "index": 5,
+          "coord": [
+            5,
+            0
+          ],
+          "mask": 16,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 6,
+          "coord": [
+            6,
+            0
+          ],
+          "mask": 17,
+          "provenance": "raw_rev2_a(2,2) V-straight"
+        },
+        {
+          "index": 7,
+          "coord": [
+            7,
+            0
+          ],
+          "mask": 20,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 8,
+          "coord": [
+            0,
+            1
+          ],
+          "mask": 21,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 9,
+          "coord": [
+            1,
+            1
+          ],
+          "mask": 23,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 10,
+          "coord": [
+            2,
+            1
+          ],
+          "mask": 28,
+          "provenance": "raw_rev2_a(2,0) NW-outer"
+        },
+        {
+          "index": 11,
+          "coord": [
+            3,
+            1
+          ],
+          "mask": 29,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 12,
+          "coord": [
+            4,
+            1
+          ],
+          "mask": 31,
+          "provenance": "raw_rev2_a(0,1) W-edge"
+        },
+        {
+          "index": 13,
+          "coord": [
+            5,
+            1
+          ],
+          "mask": 64,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 14,
+          "coord": [
+            6,
+            1
+          ],
+          "mask": 65,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 15,
+          "coord": [
+            7,
+            1
+          ],
+          "mask": 68,
+          "provenance": "rot90_rev2_a(2,2) H-straight"
+        },
+        {
+          "index": 16,
+          "coord": [
+            0,
+            2
+          ],
+          "mask": 69,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 17,
+          "coord": [
+            1,
+            2
+          ],
+          "mask": 71,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 18,
+          "coord": [
+            2,
+            2
+          ],
+          "mask": 80,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 19,
+          "coord": [
+            3,
+            2
+          ],
+          "mask": 81,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 20,
+          "coord": [
+            4,
+            2
+          ],
+          "mask": 84,
+          "provenance": "raw_rev2_a(5,2) T-south"
+        },
+        {
+          "index": 21,
+          "coord": [
+            5,
+            2
+          ],
+          "mask": 85,
+          "provenance": "raw_rev2_a(1,2) 4-way-cross"
+        },
+        {
+          "index": 22,
+          "coord": [
+            6,
+            2
+          ],
+          "mask": 87,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 23,
+          "coord": [
+            7,
+            2
+          ],
+          "mask": 92,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 24,
+          "coord": [
+            0,
+            3
+          ],
+          "mask": 93,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 25,
+          "coord": [
+            1,
+            3
+          ],
+          "mask": 95,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 26,
+          "coord": [
+            2,
+            3
+          ],
+          "mask": 112,
+          "provenance": "raw_rev2_a(4,0) NE-outer"
+        },
+        {
+          "index": 27,
+          "coord": [
+            3,
+            3
+          ],
+          "mask": 113,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 28,
+          "coord": [
+            4,
+            3
+          ],
+          "mask": 116,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 29,
+          "coord": [
+            5,
+            3
+          ],
+          "mask": 117,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 30,
+          "coord": [
+            6,
+            3
+          ],
+          "mask": 119,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 31,
+          "coord": [
+            7,
+            3
+          ],
+          "mask": 124,
+          "provenance": "raw_rev2_a(1,0) N-edge"
+        },
+        {
+          "index": 32,
+          "coord": [
+            0,
+            4
+          ],
+          "mask": 125,
+          "provenance": "raw_rev2_a(3,0) T-north"
+        },
+        {
+          "index": 33,
+          "coord": [
+            1,
+            4
+          ],
+          "mask": 127,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 34,
+          "coord": [
+            2,
+            4
+          ],
+          "mask": 193,
+          "provenance": "raw_rev2_a(2,3) SE-outer"
+        },
+        {
+          "index": 35,
+          "coord": [
+            3,
+            4
+          ],
+          "mask": 197,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 36,
+          "coord": [
+            4,
+            4
+          ],
+          "mask": 199,
+          "provenance": "raw_rev2_a(1,3) S-edge"
+        },
+        {
+          "index": 37,
+          "coord": [
+            5,
+            4
+          ],
+          "mask": 209,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 38,
+          "coord": [
+            6,
+            4
+          ],
+          "mask": 213,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 39,
+          "coord": [
+            7,
+            4
+          ],
+          "mask": 215,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 40,
+          "coord": [
+            0,
+            5
+          ],
+          "mask": 221,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 41,
+          "coord": [
+            1,
+            5
+          ],
+          "mask": 223,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 42,
+          "coord": [
+            2,
+            5
+          ],
+          "mask": 241,
+          "provenance": "raw_rev2_a(3,1) E-edge"
+        },
+        {
+          "index": 43,
+          "coord": [
+            3,
+            5
+          ],
+          "mask": 245,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 44,
+          "coord": [
+            4,
+            5
+          ],
+          "mask": 247,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 45,
+          "coord": [
+            5,
+            5
+          ],
+          "mask": 253,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 46,
+          "coord": [
+            6,
+            5
+          ],
+          "mask": 255,
+          "provenance": "raw_rev2_a(1,1)"
+        }
+      ]
+    },
+    "rev2_b_dirt_blob47": {
+      "atlas": "res://assets/tilesets/qingshi_stage_c/qingshi_dirt_blob47.png",
+      "total_valid_states": 47,
+      "direct_raw_states": 10,
+      "quadrant_composed_states": 37,
+      "coverage_percent": 100.0,
+      "cells": [
+        {
+          "index": 0,
+          "coord": [
+            0,
+            0
+          ],
+          "mask": 0,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 1,
+          "coord": [
+            1,
+            0
+          ],
+          "mask": 1,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 2,
+          "coord": [
+            2,
+            0
+          ],
+          "mask": 4,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 3,
+          "coord": [
+            3,
+            0
+          ],
+          "mask": 5,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 4,
+          "coord": [
+            4,
+            0
+          ],
+          "mask": 7,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 5,
+          "coord": [
+            5,
+            0
+          ],
+          "mask": 16,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 6,
+          "coord": [
+            6,
+            0
+          ],
+          "mask": 17,
+          "provenance": "raw_rev2_b(1,3) V-straight"
+        },
+        {
+          "index": 7,
+          "coord": [
+            7,
+            0
+          ],
+          "mask": 20,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 8,
+          "coord": [
+            0,
+            1
+          ],
+          "mask": 21,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 9,
+          "coord": [
+            1,
+            1
+          ],
+          "mask": 23,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 10,
+          "coord": [
+            2,
+            1
+          ],
+          "mask": 28,
+          "provenance": "raw_rev2_b(4,1) NW-outer"
+        },
+        {
+          "index": 11,
+          "coord": [
+            3,
+            1
+          ],
+          "mask": 29,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 12,
+          "coord": [
+            4,
+            1
+          ],
+          "mask": 31,
+          "provenance": "raw_rev2_b(0,1) W-edge"
+        },
+        {
+          "index": 13,
+          "coord": [
+            5,
+            1
+          ],
+          "mask": 64,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 14,
+          "coord": [
+            6,
+            1
+          ],
+          "mask": 65,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 15,
+          "coord": [
+            7,
+            1
+          ],
+          "mask": 68,
+          "provenance": "raw_rev2_b(0,3) H-straight"
+        },
+        {
+          "index": 16,
+          "coord": [
+            0,
+            2
+          ],
+          "mask": 69,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 17,
+          "coord": [
+            1,
+            2
+          ],
+          "mask": 71,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 18,
+          "coord": [
+            2,
+            2
+          ],
+          "mask": 80,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 19,
+          "coord": [
+            3,
+            2
+          ],
+          "mask": 81,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 20,
+          "coord": [
+            4,
+            2
+          ],
+          "mask": 84,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 21,
+          "coord": [
+            5,
+            2
+          ],
+          "mask": 85,
+          "provenance": "raw_rev2_b(0,4) 4-way-cross"
+        },
+        {
+          "index": 22,
+          "coord": [
+            6,
+            2
+          ],
+          "mask": 87,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 23,
+          "coord": [
+            7,
+            2
+          ],
+          "mask": 92,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 24,
+          "coord": [
+            0,
+            3
+          ],
+          "mask": 93,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 25,
+          "coord": [
+            1,
+            3
+          ],
+          "mask": 95,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 26,
+          "coord": [
+            2,
+            3
+          ],
+          "mask": 112,
+          "provenance": "raw_rev2_b(5,1) NE-outer"
+        },
+        {
+          "index": 27,
+          "coord": [
+            3,
+            3
+          ],
+          "mask": 113,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 28,
+          "coord": [
+            4,
+            3
+          ],
+          "mask": 116,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 29,
+          "coord": [
+            5,
+            3
+          ],
+          "mask": 117,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 30,
+          "coord": [
+            6,
+            3
+          ],
+          "mask": 119,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 31,
+          "coord": [
+            7,
+            3
+          ],
+          "mask": 124,
+          "provenance": "raw_rev2_b(2,1) N-edge"
+        },
+        {
+          "index": 32,
+          "coord": [
+            0,
+            4
+          ],
+          "mask": 125,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 33,
+          "coord": [
+            1,
+            4
+          ],
+          "mask": 127,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 34,
+          "coord": [
+            2,
+            4
+          ],
+          "mask": 193,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 35,
+          "coord": [
+            3,
+            4
+          ],
+          "mask": 197,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 36,
+          "coord": [
+            4,
+            4
+          ],
+          "mask": 199,
+          "provenance": "flipud_rev2_b(3,1) S-edge"
+        },
+        {
+          "index": 37,
+          "coord": [
+            5,
+            4
+          ],
+          "mask": 209,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 38,
+          "coord": [
+            6,
+            4
+          ],
+          "mask": 213,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 39,
+          "coord": [
+            7,
+            4
+          ],
+          "mask": 215,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 40,
+          "coord": [
+            0,
+            5
+          ],
+          "mask": 221,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 41,
+          "coord": [
+            1,
+            5
+          ],
+          "mask": 223,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 42,
+          "coord": [
+            2,
+            5
+          ],
+          "mask": 241,
+          "provenance": "raw_rev2_b(1,1) E-edge"
+        },
+        {
+          "index": 43,
+          "coord": [
+            3,
+            5
+          ],
+          "mask": 245,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 44,
+          "coord": [
+            4,
+            5
+          ],
+          "mask": 247,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 45,
+          "coord": [
+            5,
+            5
+          ],
+          "mask": 253,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 46,
+          "coord": [
+            6,
+            5
+          ],
+          "mask": 255,
+          "provenance": "stitched_pure_dirt_from_rev2_b(0,1)+(1,1)"
+        }
+      ]
+    },
+    "rev2_c_river_blob47": {
+      "atlas": "res://assets/tilesets/qingshi_stage_c/qingshi_river_blob47.png",
+      "total_valid_states": 47,
+      "direct_raw_states": 6,
+      "quadrant_composed_states": 41,
+      "coverage_percent": 100.0,
+      "cells": [
+        {
+          "index": 0,
+          "coord": [
+            0,
+            0
+          ],
+          "mask": 0,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 1,
+          "coord": [
+            1,
+            0
+          ],
+          "mask": 1,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 2,
+          "coord": [
+            2,
+            0
+          ],
+          "mask": 4,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 3,
+          "coord": [
+            3,
+            0
+          ],
+          "mask": 5,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 4,
+          "coord": [
+            4,
+            0
+          ],
+          "mask": 7,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 5,
+          "coord": [
+            5,
+            0
+          ],
+          "mask": 16,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 6,
+          "coord": [
+            6,
+            0
+          ],
+          "mask": 17,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 7,
+          "coord": [
+            7,
+            0
+          ],
+          "mask": 20,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 8,
+          "coord": [
+            0,
+            1
+          ],
+          "mask": 21,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 9,
+          "coord": [
+            1,
+            1
+          ],
+          "mask": 23,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 10,
+          "coord": [
+            2,
+            1
+          ],
+          "mask": 28,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 11,
+          "coord": [
+            3,
+            1
+          ],
+          "mask": 29,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 12,
+          "coord": [
+            4,
+            1
+          ],
+          "mask": 31,
+          "provenance": "raw_rev2_c(0,2) W-bank"
+        },
+        {
+          "index": 13,
+          "coord": [
+            5,
+            1
+          ],
+          "mask": 64,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 14,
+          "coord": [
+            6,
+            1
+          ],
+          "mask": 65,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 15,
+          "coord": [
+            7,
+            1
+          ],
+          "mask": 68,
+          "provenance": "raw_rev2_c(7,3) H-creek"
+        },
+        {
+          "index": 16,
+          "coord": [
+            0,
+            2
+          ],
+          "mask": 69,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 17,
+          "coord": [
+            1,
+            2
+          ],
+          "mask": 71,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 18,
+          "coord": [
+            2,
+            2
+          ],
+          "mask": 80,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 19,
+          "coord": [
+            3,
+            2
+          ],
+          "mask": 81,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 20,
+          "coord": [
+            4,
+            2
+          ],
+          "mask": 84,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 21,
+          "coord": [
+            5,
+            2
+          ],
+          "mask": 85,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 22,
+          "coord": [
+            6,
+            2
+          ],
+          "mask": 87,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 23,
+          "coord": [
+            7,
+            2
+          ],
+          "mask": 92,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 24,
+          "coord": [
+            0,
+            3
+          ],
+          "mask": 93,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 25,
+          "coord": [
+            1,
+            3
+          ],
+          "mask": 95,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 26,
+          "coord": [
+            2,
+            3
+          ],
+          "mask": 112,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 27,
+          "coord": [
+            3,
+            3
+          ],
+          "mask": 113,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 28,
+          "coord": [
+            4,
+            3
+          ],
+          "mask": 116,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 29,
+          "coord": [
+            5,
+            3
+          ],
+          "mask": 117,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 30,
+          "coord": [
+            6,
+            3
+          ],
+          "mask": 119,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 31,
+          "coord": [
+            7,
+            3
+          ],
+          "mask": 124,
+          "provenance": "raw_rev2_c(1,1) N-bank"
+        },
+        {
+          "index": 32,
+          "coord": [
+            0,
+            4
+          ],
+          "mask": 125,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 33,
+          "coord": [
+            1,
+            4
+          ],
+          "mask": 127,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 34,
+          "coord": [
+            2,
+            4
+          ],
+          "mask": 193,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 35,
+          "coord": [
+            3,
+            4
+          ],
+          "mask": 197,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 36,
+          "coord": [
+            4,
+            4
+          ],
+          "mask": 199,
+          "provenance": "flipud_rev2_c(0,1) S-bank"
+        },
+        {
+          "index": 37,
+          "coord": [
+            5,
+            4
+          ],
+          "mask": 209,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 38,
+          "coord": [
+            6,
+            4
+          ],
+          "mask": 213,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 39,
+          "coord": [
+            7,
+            4
+          ],
+          "mask": 215,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 40,
+          "coord": [
+            0,
+            5
+          ],
+          "mask": 221,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 41,
+          "coord": [
+            1,
+            5
+          ],
+          "mask": 223,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 42,
+          "coord": [
+            2,
+            5
+          ],
+          "mask": 241,
+          "provenance": "fliplr_rev2_c(0,2) E-bank"
+        },
+        {
+          "index": 43,
+          "coord": [
+            3,
+            5
+          ],
+          "mask": 245,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 44,
+          "coord": [
+            4,
+            5
+          ],
+          "mask": 247,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 45,
+          "coord": [
+            5,
+            5
+          ],
+          "mask": 253,
+          "provenance": "quadrant_composed_from_real_source"
+        },
+        {
+          "index": 46,
+          "coord": [
+            6,
+            5
+          ],
+          "mask": 255,
+          "provenance": "rev2_d_frame0_calm_water"
+        }
+      ]
+    }
+  },
+  "water_anim_config": {
+    "frames": 4,
+    "fps": 4.0,
+    "gif_preview": "res://docs/screenshots/art_test_rev2/04_rev2_water_animation.gif"
+  },
+  "stage": "Stage C1 Production Polished Terrain"
+}

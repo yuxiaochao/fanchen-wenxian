@@ -1,0 +1,652 @@
+{
+  "batch": "Batch-5.5B~E Curated Scene Fusion Assets",
+  "raw": "res://assets/raw/chatgpt_batch5_5be_fusion.png",
+  "items": {
+    "flora_young_tree": {
+      "category": "flora",
+      "res_path": "res://assets/art_test/batch5_5/flora/flora_young_tree.png",
+      "target_size": [
+        88,
+        72
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        44,
+        66
+      ],
+      "sprite_offset_uncentered": [
+        -44,
+        -66
+      ]
+    },
+    "flora_shrub_pink": {
+      "category": "flora",
+      "res_path": "res://assets/art_test/batch5_5/flora/flora_shrub_pink.png",
+      "target_size": [
+        56,
+        42
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        28,
+        36
+      ],
+      "sprite_offset_uncentered": [
+        -28,
+        -36
+      ]
+    },
+    "flora_shrub_white": {
+      "category": "flora",
+      "res_path": "res://assets/art_test/batch5_5/flora/flora_shrub_white.png",
+      "target_size": [
+        62,
+        46
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        31,
+        40
+      ],
+      "sprite_offset_uncentered": [
+        -31,
+        -40
+      ]
+    },
+    "flora_fern_large": {
+      "category": "flora",
+      "res_path": "res://assets/art_test/batch5_5/flora/flora_fern_large.png",
+      "target_size": [
+        66,
+        52
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        33,
+        46
+      ],
+      "sprite_offset_uncentered": [
+        -33,
+        -46
+      ]
+    },
+    "flora_stump": {
+      "category": "flora",
+      "res_path": "res://assets/art_test/batch5_5/flora/flora_stump.png",
+      "target_size": [
+        68,
+        58
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        34,
+        52
+      ],
+      "sprite_offset_uncentered": [
+        -34,
+        -52
+      ]
+    },
+    "flora_fallen_log": {
+      "category": "flora",
+      "res_path": "res://assets/art_test/batch5_5/flora/flora_fallen_log.png",
+      "target_size": [
+        76,
+        56
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        38,
+        50
+      ],
+      "sprite_offset_uncentered": [
+        -38,
+        -50
+      ]
+    },
+    "flora_moss_rocks": {
+      "category": "flora",
+      "res_path": "res://assets/art_test/batch5_5/flora/flora_moss_rocks.png",
+      "target_size": [
+        54,
+        42
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        27,
+        36
+      ],
+      "sprite_offset_uncentered": [
+        -27,
+        -36
+      ]
+    },
+    "farm_soil_h": {
+      "category": "farmland",
+      "res_path": "res://assets/art_test/batch5_5/farmland/farm_soil_h.png",
+      "target_size": [
+        32,
+        32
+      ],
+      "is_tile32": true,
+      "anchor_px": [
+        16,
+        16
+      ],
+      "sprite_offset_uncentered": [
+        -16,
+        -16
+      ]
+    },
+    "farm_soil_v": {
+      "category": "farmland",
+      "res_path": "res://assets/art_test/batch5_5/farmland/farm_soil_v.png",
+      "target_size": [
+        32,
+        32
+      ],
+      "is_tile32": true,
+      "anchor_px": [
+        16,
+        16
+      ],
+      "sprite_offset_uncentered": [
+        -16,
+        -16
+      ]
+    },
+    "farm_cabbage_tile": {
+      "category": "farmland",
+      "res_path": "res://assets/art_test/batch5_5/farmland/farm_cabbage_tile.png",
+      "target_size": [
+        32,
+        32
+      ],
+      "is_tile32": true,
+      "anchor_px": [
+        16,
+        16
+      ],
+      "sprite_offset_uncentered": [
+        -16,
+        -16
+      ]
+    },
+    "farm_herb_tile": {
+      "category": "farmland",
+      "res_path": "res://assets/art_test/batch5_5/farmland/farm_herb_tile.png",
+      "target_size": [
+        32,
+        32
+      ],
+      "is_tile32": true,
+      "anchor_px": [
+        16,
+        16
+      ],
+      "sprite_offset_uncentered": [
+        -16,
+        -16
+      ]
+    },
+    "farm_wheat_tile": {
+      "category": "farmland",
+      "res_path": "res://assets/art_test/batch5_5/farmland/farm_wheat_tile.png",
+      "target_size": [
+        32,
+        32
+      ],
+      "is_tile32": true,
+      "anchor_px": [
+        16,
+        16
+      ],
+      "sprite_offset_uncentered": [
+        -16,
+        -16
+      ]
+    },
+    "farm_flower_bed": {
+      "category": "farmland",
+      "res_path": "res://assets/art_test/batch5_5/farmland/farm_flower_bed.png",
+      "target_size": [
+        32,
+        32
+      ],
+      "is_tile32": true,
+      "anchor_px": [
+        16,
+        16
+      ],
+      "sprite_offset_uncentered": [
+        -16,
+        -16
+      ]
+    },
+    "farm_fence_h_long": {
+      "category": "farmland",
+      "res_path": "res://assets/art_test/batch5_5/farmland/farm_fence_h_long.png",
+      "target_size": [
+        102,
+        30
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        51,
+        24
+      ],
+      "sprite_offset_uncentered": [
+        -51,
+        -24
+      ]
+    },
+    "farm_fence_h_mid": {
+      "category": "farmland",
+      "res_path": "res://assets/art_test/batch5_5/farmland/farm_fence_h_mid.png",
+      "target_size": [
+        70,
+        32
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        35,
+        26
+      ],
+      "sprite_offset_uncentered": [
+        -35,
+        -26
+      ]
+    },
+    "farm_fence_v_seg": {
+      "category": "farmland",
+      "res_path": "res://assets/art_test/batch5_5/farmland/farm_fence_v_seg.png",
+      "target_size": [
+        38,
+        36
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        19,
+        30
+      ],
+      "sprite_offset_uncentered": [
+        -19,
+        -30
+      ]
+    },
+    "farm_fence_gate": {
+      "category": "farmland",
+      "res_path": "res://assets/art_test/batch5_5/farmland/farm_fence_gate.png",
+      "target_size": [
+        42,
+        38
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        21,
+        32
+      ],
+      "sprite_offset_uncentered": [
+        -21,
+        -32
+      ]
+    },
+    "farm_thatched_gate": {
+      "category": "farmland",
+      "res_path": "res://assets/art_test/batch5_5/farmland/farm_thatched_gate.png",
+      "target_size": [
+        68,
+        68
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        34,
+        62
+      ],
+      "sprite_offset_uncentered": [
+        -34,
+        -62
+      ]
+    },
+    "water_bank_curve_l": {
+      "category": "water",
+      "res_path": "res://assets/art_test/batch5_5/water/water_bank_curve_l.png",
+      "target_size": [
+        44,
+        50
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        22,
+        44
+      ],
+      "sprite_offset_uncentered": [
+        -22,
+        -44
+      ]
+    },
+    "water_bank_curve_r": {
+      "category": "water",
+      "res_path": "res://assets/art_test/batch5_5/water/water_bank_curve_r.png",
+      "target_size": [
+        42,
+        50
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        21,
+        44
+      ],
+      "sprite_offset_uncentered": [
+        -21,
+        -44
+      ]
+    },
+    "water_bank_convex": {
+      "category": "water",
+      "res_path": "res://assets/art_test/batch5_5/water/water_bank_convex.png",
+      "target_size": [
+        52,
+        50
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        26,
+        44
+      ],
+      "sprite_offset_uncentered": [
+        -26,
+        -44
+      ]
+    },
+    "water_waterfall_tall": {
+      "category": "water",
+      "res_path": "res://assets/art_test/batch5_5/water/water_waterfall_tall.png",
+      "target_size": [
+        52,
+        82
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        26,
+        76
+      ],
+      "sprite_offset_uncentered": [
+        -26,
+        -76
+      ]
+    },
+    "water_waterfall_2tier": {
+      "category": "water",
+      "res_path": "res://assets/art_test/batch5_5/water/water_waterfall_2tier.png",
+      "target_size": [
+        88,
+        96
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        44,
+        90
+      ],
+      "sprite_offset_uncentered": [
+        -44,
+        -90
+      ]
+    },
+    "water_waterfall_river": {
+      "category": "water",
+      "res_path": "res://assets/art_test/batch5_5/water/water_waterfall_river.png",
+      "target_size": [
+        54,
+        58
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        27,
+        52
+      ],
+      "sprite_offset_uncentered": [
+        -27,
+        -52
+      ]
+    },
+    "water_lotus_bloom": {
+      "category": "water",
+      "res_path": "res://assets/art_test/batch5_5/water/water_lotus_bloom.png",
+      "target_size": [
+        72,
+        38
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        36,
+        32
+      ],
+      "sprite_offset_uncentered": [
+        -36,
+        -32
+      ]
+    },
+    "water_reeds_tall": {
+      "category": "water",
+      "res_path": "res://assets/art_test/batch5_5/water/water_reeds_tall.png",
+      "target_size": [
+        60,
+        44
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        30,
+        38
+      ],
+      "sprite_offset_uncentered": [
+        -30,
+        -38
+      ]
+    },
+    "water_rocks_cluster": {
+      "category": "water",
+      "res_path": "res://assets/art_test/batch5_5/water/water_rocks_cluster.png",
+      "target_size": [
+        46,
+        32
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        23,
+        26
+      ],
+      "sprite_offset_uncentered": [
+        -23,
+        -26
+      ]
+    },
+    "court_cobble_1": {
+      "category": "courtyard",
+      "res_path": "res://assets/art_test/batch5_5/courtyard/court_cobble_1.png",
+      "target_size": [
+        32,
+        32
+      ],
+      "is_tile32": true,
+      "anchor_px": [
+        16,
+        16
+      ],
+      "sprite_offset_uncentered": [
+        -16,
+        -16
+      ]
+    },
+    "court_cobble_2": {
+      "category": "courtyard",
+      "res_path": "res://assets/art_test/batch5_5/courtyard/court_cobble_2.png",
+      "target_size": [
+        32,
+        32
+      ],
+      "is_tile32": true,
+      "anchor_px": [
+        16,
+        16
+      ],
+      "sprite_offset_uncentered": [
+        -16,
+        -16
+      ]
+    },
+    "court_cobble_3": {
+      "category": "courtyard",
+      "res_path": "res://assets/art_test/batch5_5/courtyard/court_cobble_3.png",
+      "target_size": [
+        32,
+        32
+      ],
+      "is_tile32": true,
+      "anchor_px": [
+        16,
+        16
+      ],
+      "sprite_offset_uncentered": [
+        -16,
+        -16
+      ]
+    },
+    "court_grass_dirt_1": {
+      "category": "courtyard",
+      "res_path": "res://assets/art_test/batch5_5/courtyard/court_grass_dirt_1.png",
+      "target_size": [
+        32,
+        32
+      ],
+      "is_tile32": true,
+      "anchor_px": [
+        16,
+        16
+      ],
+      "sprite_offset_uncentered": [
+        -16,
+        -16
+      ]
+    },
+    "court_curve_corner": {
+      "category": "courtyard",
+      "res_path": "res://assets/art_test/batch5_5/courtyard/court_curve_corner.png",
+      "target_size": [
+        64,
+        38
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        32,
+        32
+      ],
+      "sprite_offset_uncentered": [
+        -32,
+        -32
+      ]
+    },
+    "court_stone_wall": {
+      "category": "courtyard",
+      "res_path": "res://assets/art_test/batch5_5/courtyard/court_stone_wall.png",
+      "target_size": [
+        68,
+        32
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        34,
+        26
+      ],
+      "sprite_offset_uncentered": [
+        -34,
+        -26
+      ]
+    },
+    "court_stone_steps": {
+      "category": "courtyard",
+      "res_path": "res://assets/art_test/batch5_5/courtyard/court_stone_steps.png",
+      "target_size": [
+        54,
+        30
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        27,
+        24
+      ],
+      "sprite_offset_uncentered": [
+        -27,
+        -24
+      ]
+    },
+    "court_planter_pink": {
+      "category": "courtyard",
+      "res_path": "res://assets/art_test/batch5_5/courtyard/court_planter_pink.png",
+      "target_size": [
+        64,
+        38
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        32,
+        32
+      ],
+      "sprite_offset_uncentered": [
+        -32,
+        -32
+      ]
+    },
+    "court_planter_yellow": {
+      "category": "courtyard",
+      "res_path": "res://assets/art_test/batch5_5/courtyard/court_planter_yellow.png",
+      "target_size": [
+        48,
+        38
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        24,
+        32
+      ],
+      "sprite_offset_uncentered": [
+        -24,
+        -32
+      ]
+    },
+    "court_wood_bench": {
+      "category": "courtyard",
+      "res_path": "res://assets/art_test/batch5_5/courtyard/court_wood_bench.png",
+      "target_size": [
+        48,
+        32
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        24,
+        26
+      ],
+      "sprite_offset_uncentered": [
+        -24,
+        -26
+      ]
+    },
+    "court_water_basin": {
+      "category": "courtyard",
+      "res_path": "res://assets/art_test/batch5_5/courtyard/court_water_basin.png",
+      "target_size": [
+        38,
+        30
+      ],
+      "is_tile32": false,
+      "anchor_px": [
+        19,
+        24
+      ],
+      "sprite_offset_uncentered": [
+        -19,
+        -24
+      ]
+    }
+  }
+}
