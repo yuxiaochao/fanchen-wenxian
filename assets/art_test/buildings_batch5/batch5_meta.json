@@ -1,0 +1,291 @@
+{
+  "batch_version": "Batch-5 (5 Core Qingshi Village Buildings)",
+  "raw_source": "res://assets/raw/chatgpt_buildings_batch5_raw.png",
+  "uniform_scale": 0.56,
+  "buildings": {
+    "general_store": {
+      "name": "杂货铺",
+      "res_path": "res://assets/art_test/buildings_batch5/general_store_v3.png",
+      "raw_crop_size": [
+        327,
+        291
+      ],
+      "target_size": [
+        188,
+        168
+      ],
+      "display_size_2x": [
+        376,
+        336
+      ],
+      "anchor_px": [
+        94,
+        160
+      ],
+      "sprite_offset_uncentered": [
+        -94,
+        -160
+      ],
+      "collision_rect": [
+        -82,
+        -74,
+        164,
+        68
+      ],
+      "entrance_offset": [
+        10,
+        6
+      ],
+      "light_points": [
+        {
+          "type": "lantern",
+          "offset": [
+            -50,
+            -64
+          ],
+          "color": "#FFB44C",
+          "radius": 44
+        },
+        {
+          "type": "lantern",
+          "offset": [
+            80,
+            -68
+          ],
+          "color": "#FFB44C",
+          "radius": 44
+        }
+      ]
+    },
+    "medical_hall": {
+      "name": "医馆",
+      "res_path": "res://assets/art_test/buildings_batch5/medical_hall_v3.png",
+      "raw_crop_size": [
+        326,
+        275
+      ],
+      "target_size": [
+        188,
+        158
+      ],
+      "display_size_2x": [
+        376,
+        316
+      ],
+      "anchor_px": [
+        94,
+        150
+      ],
+      "sprite_offset_uncentered": [
+        -94,
+        -150
+      ],
+      "collision_rect": [
+        -84,
+        -72,
+        168,
+        66
+      ],
+      "entrance_offset": [
+        0,
+        6
+      ],
+      "light_points": [
+        {
+          "type": "lantern",
+          "offset": [
+            -42,
+            -68
+          ],
+          "color": "#FFB44C",
+          "radius": 44
+        },
+        {
+          "type": "lantern",
+          "offset": [
+            40,
+            -68
+          ],
+          "color": "#FFB44C",
+          "radius": 44
+        }
+      ]
+    },
+    "player_house": {
+      "name": "林凡住所",
+      "res_path": "res://assets/art_test/buildings_batch5/player_house_v3.png",
+      "raw_crop_size": [
+        332,
+        247
+      ],
+      "target_size": [
+        190,
+        142
+      ],
+      "display_size_2x": [
+        380,
+        284
+      ],
+      "anchor_px": [
+        95,
+        134
+      ],
+      "sprite_offset_uncentered": [
+        -95,
+        -134
+      ],
+      "collision_rect": [
+        -84,
+        -64,
+        168,
+        58
+      ],
+      "entrance_offset": [
+        14,
+        6
+      ],
+      "light_points": [
+        {
+          "type": "lantern",
+          "offset": [
+            -6,
+            -54
+          ],
+          "color": "#FFB44C",
+          "radius": 42
+        },
+        {
+          "type": "window",
+          "offset": [
+            -48,
+            -38
+          ],
+          "color": "#FFCC66",
+          "radius": 34
+        }
+      ]
+    },
+    "blacksmith": {
+      "name": "铁匠铺",
+      "res_path": "res://assets/art_test/buildings_batch5/blacksmith_v3.png",
+      "raw_crop_size": [
+        449,
+        273
+      ],
+      "target_size": [
+        256,
+        158
+      ],
+      "display_size_2x": [
+        512,
+        316
+      ],
+      "anchor_px": [
+        128,
+        150
+      ],
+      "sprite_offset_uncentered": [
+        -128,
+        -150
+      ],
+      "collision_rect": [
+        -114,
+        -68,
+        228,
+        62
+      ],
+      "entrance_offset": [
+        -22,
+        6
+      ],
+      "light_points": [
+        {
+          "type": "lantern",
+          "offset": [
+            -54,
+            -68
+          ],
+          "color": "#FFB44C",
+          "radius": 44
+        },
+        {
+          "type": "forge",
+          "offset": [
+            62,
+            -46
+          ],
+          "color": "#FF7A28",
+          "radius": 62
+        }
+      ]
+    },
+    "watermill": {
+      "name": "水磨坊",
+      "res_path": "res://assets/art_test/buildings_batch5/watermill_v3.png",
+      "raw_crop_size": [
+        422,
+        312
+      ],
+      "target_size": [
+        240,
+        180
+      ],
+      "display_size_2x": [
+        480,
+        360
+      ],
+      "anchor_px": [
+        120,
+        168
+      ],
+      "sprite_offset_uncentered": [
+        -120,
+        -168
+      ],
+      "collision_rect": [
+        -106,
+        -72,
+        212,
+        66
+      ],
+      "entrance_offset": [
+        -26,
+        8
+      ],
+      "light_points": [
+        {
+          "type": "lantern",
+          "offset": [
+            -22,
+            -74
+          ],
+          "color": "#FFB44C",
+          "radius": 44
+        },
+        {
+          "type": "window",
+          "offset": [
+            -72,
+            -52
+          ],
+          "color": "#FFCC66",
+          "radius": 32
+        },
+        {
+          "type": "window",
+          "offset": [
+            16,
+            -96
+          ],
+          "color": "#FFCC66",
+          "radius": 36
+        }
+      ],
+      "wheel_mount_offset": [
+        108,
+        -28
+      ],
+      "water_chute_layer": "res://assets/art_test/buildings_batch5/watermill_water_chute_v3.png"
+    }
+  }
+}
