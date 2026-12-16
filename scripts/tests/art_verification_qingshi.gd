@@ -14,7 +14,9 @@ const MAP_TILES_H: int = 34
 const B1_META_PATH: String = "res://assets/art_test/qingshi_batch1/batch1_meta.json"
 const B2_META_PATH: String = "res://assets/art_test/protagonist_batch2/protagonist_batch2_meta.json"
 const REV2_META_PATH: String = "res://assets/art_test/terrain_rev2/terrain_rev2_meta.json"
+const B4_META_PATH: String = "res://assets/art_test/environment_batch4/batch4_meta.json"
 const SHOT_DIR: String = "res://docs/screenshots/art_test_rev2"
+const SHOT_DIR_B4: String = "res://docs/screenshots/art_test_batch4"
 
 const SRC_GRASS: int = 0
 const SRC_STONE: int = 1
@@ -59,6 +61,7 @@ func _ready() -> void:
 	add_child(y_sort_root)
 
 	_spawn_verified_buildings()
+	_spawn_batch4_environment()
 	_spawn_batch2_protagonist()
 
 	debug_overlay = Node2D.new()
@@ -71,7 +74,9 @@ func _ready() -> void:
 	_build_minimal_hud_label()
 
 	var cmd_args: PackedStringArray = OS.get_cmdline_user_args()
-	if "--art-capture-rev2" in cmd_args or "--art-capture" in cmd_args:
+	if "--art-capture-batch4" in cmd_args:
+		call_deferred("_run_batch4_verification")
+	elif "--art-capture-rev2" in cmd_args or "--art-capture" in cmd_args:
 		call_deferred("_run_rev2_verification")
 
 
@@ -477,6 +482,110 @@ func _spawn_verified_buildings() -> void:
 		})
 
 
+func _spawn_batch4_environment() -> void:
+	var f := FileAccess.open(B4_META_PATH, FileAccess.READ)
+	if f == null:
+		return
+	var meta: Dictionary = JSON.parse_string(f.get_as_text())
+	f.close()
+	var assets_meta: Dictionary = meta.get("assets", {})
+
+	# 底层地面农田与石阶（z_index = -4，位于人物脚下）
+	var ground_props: Array = [
+		{"id": "farmland_cabbage", "pos": Vector2(150, 446)},
+		{"id": "farmland_wheat",   "pos": Vector2(262, 446)},
+		{"id": "farmland_cabbage", "pos": Vector2(156, 514)},
+		{"id": "mountain_stairs",  "pos": Vector2(448, 224)},
+		{"id": "stone_bridge",     "pos": Vector2(616, 466)},
+	]
+	for gp in ground_props:
+		var aid: String = str(gp["id"])
+		if not assets_meta.has(aid):
+			continue
+		var info: Dictionary = assets_meta[aid]
+		var sp := Sprite2D.new()
+		sp.name = "GroundProp_" + aid
+		sp.texture = load(str(info["res_path"]))
+		sp.centered = false
+		var off: Array = info["sprite_offset_uncentered"]
+		sp.offset = Vector2(float(off[0]), float(off[1]))
+		sp.position = gp["pos"]
+		sp.z_index = -4
+		add_child(sp)
+
+	# Y-Sort 纵深环境物件（古树、桃树、古松、垂柳、翠竹、水车、古井、灯笼、石碑、围栏、稻草人等）
+	var ysort_props: Array = [
+		# 中央广场：千年祈福古树 + 青石村石碑 + 村口古石井 + 石桌石凳 + 药材摊
+		{"id": "ancient_tree",  "pos": Vector2(544, 294)},
+		{"id": "village_stele", "pos": Vector2(586, 304)},
+		{"id": "village_well",  "pos": Vector2(412, 316)},
+		{"id": "stone_table",   "pos": Vector2(648, 344)},
+		{"id": "herb_stall",    "pos": Vector2(364, 286)},
+		# 民居周边生活道具与西南农田围栏/稻草人
+		{"id": "ceramic_jars",  "pos": Vector2(160, 292)},
+		{"id": "firewood",      "pos": Vector2(342, 290)},
+		{"id": "fence_wood",    "pos": Vector2(142, 404)},
+		{"id": "fence_wood",    "pos": Vector2(212, 404)},
+		{"id": "scarecrow",     "pos": Vector2(226, 462)},
+		{"id": "peach_tree",    "pos": Vector2(96, 278)},
+		# 村长宅院周边桃树、石灯笼、院门
+		{"id": "peach_tree",    "pos": Vector2(862, 270)},
+		{"id": "stone_lantern", "pos": Vector2(534, 386)},
+		{"id": "stone_lantern", "pos": Vector2(692, 386)},
+		# 后山古祠竹林、苍松、灯笼
+		{"id": "bamboo_clump",  "pos": Vector2(334, 174)},
+		{"id": "bamboo_clump",  "pos": Vector2(558, 170)},
+		{"id": "pine_tree",     "pos": Vector2(358, 118)},
+		{"id": "pine_tree",     "pos": Vector2(560, 114)},
+		{"id": "stone_lantern", "pos": Vector2(394, 212)},
+		{"id": "stone_lantern", "pos": Vector2(502, 212)},
+		# 溪畔水车、垂柳与灌木
+		{"id": "waterwheel",    "pos": Vector2(786, 434)},
+		{"id": "willow_tree",   "pos": Vector2(886, 396)},
+		{"id": "willow_tree",   "pos": Vector2(478, 432)},
+		{"id": "shrub_pink",    "pos": Vector2(314, 376)},
+	]
+
+	for p in ysort_props:
+		var aid: String = str(p["id"])
+		if not assets_meta.has(aid):
+			continue
+		var info: Dictionary = assets_meta[aid]
+		var col_arr: Array = info.get("collision_rect", [])
+		var node: Node2D
+		if col_arr.size() == 4:
+			var sb := StaticBody2D.new()
+			sb.collision_layer = 1
+			sb.collision_mask = 0
+			var col := CollisionShape2D.new()
+			var rshape := RectangleShape2D.new()
+			rshape.size = Vector2(float(col_arr[2]), float(col_arr[3]))
+			col.shape = rshape
+			col.position = Vector2(float(col_arr[0]) + float(col_arr[2]) * 0.5, float(col_arr[1]) + float(col_arr[3]) * 0.5)
+			sb.add_child(col)
+			node = sb
+			building_records.append({
+				"id": aid,
+				"name": str(info["name"]),
+				"pos": p["pos"],
+				"crect": Rect2(float(col_arr[0]), float(col_arr[1]), float(col_arr[2]), float(col_arr[3])),
+			})
+		else:
+			node = Node2D.new()
+
+		node.name = "Env_" + aid
+		node.position = p["pos"]
+
+		var sp := Sprite2D.new()
+		sp.texture = load(str(info["res_path"]))
+		sp.centered = false
+		var off: Array = info["sprite_offset_uncentered"]
+		sp.offset = Vector2(float(off[0]), float(off[1]))
+		node.add_child(sp)
+
+		y_sort_root.add_child(node)
+
+
 func _spawn_batch2_protagonist() -> void:
 	var f := FileAccess.open(B2_META_PATH, FileAccess.READ)
 	if f == null:
@@ -661,6 +770,76 @@ func _run_rev2_verification() -> void:
 
 	print("[ART_VERIFY_REV2] ALL_PASSED=", (b_blocked and w_blocked and behind_free))
 	get_tree().quit(0 if (b_blocked and w_blocked and behind_free) else 1)
+
+
+func _run_batch4_verification() -> void:
+	var abs_shot_dir: String = ProjectSettings.globalize_path(SHOT_DIR_B4)
+	DirAccess.make_dir_recursive_absolute(abs_shot_dir)
+	camera.position_smoothing_enabled = false
+
+	# 物理验证 1：古树树干碰撞阻挡
+	player.position = Vector2(544, 310)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var tree_blocked: bool = player.move_and_collide(Vector2(0, -32), true) != null
+
+	# 物理验证 2：古树树冠后方可自由通行并触发 Y-Sort 遮挡
+	player.position = Vector2(544, 244)
+	await get_tree().physics_frame
+	var tree_behind_free: bool = player.move_and_collide(Vector2(16, 0), true) == null
+
+	# 物理验证 3：河流碰撞与建筑碰撞保持有效
+	player.position = Vector2(720, 296)
+	await get_tree().physics_frame
+	var b_blocked: bool = player.move_and_collide(Vector2(0, -40), true) != null
+
+	print("[ART_VERIFY_B4] tree_blocked=", tree_blocked, " tree_behind_free=", tree_behind_free, " building_blocked=", b_blocked)
+
+	# 截图 1：中央祈福古树 + 青石碑 + 古石井 + 石桌 + 民居 + 宅院 + 林凡
+	info_label.text = "Batch-4 实机 1：千年祈福古树、青石碑、古石井、药材摊与村落广场 | 2.0x | 1280x720"
+	player.position = Vector2(506, 338)
+	facing_dir = Vector2.DOWN
+	is_moving = false
+	_update_protagonist_frame()
+	camera.reset_smoothing()
+	await _wait_frames(4)
+	_save_shot(abs_shot_dir.path_join("01_batch4_plaza_ancient_tree_2x.png"))
+
+	# 截图 2：青石拱桥 + 河岸木水车 + 垂柳 + 弯曲动态溪流 + 荷花
+	info_label.text = "Batch-4 实机 2：青石拱桥、河岸木水车、垂柳、荷花与弯曲动态溪流 | 2.0x | 1280x720"
+	player.position = Vector2(674, 376)
+	facing_dir = Vector2.RIGHT
+	is_moving = false
+	_update_protagonist_frame()
+	camera.reset_smoothing()
+	await _wait_frames(4)
+	_save_shot(abs_shot_dir.path_join("02_batch4_bridge_waterwheel_willow_2x.png"))
+
+	# 截图 3：后山古祠 + 青石山道石阶 + 翠竹林 + 苍劲古松 + 石灯笼
+	info_label.text = "Batch-4 实机 3：后山古祠、青石石阶、翠竹林、苍松与石灯笼 | 2.0x | 1280x720"
+	player.position = Vector2(452, 232)
+	facing_dir = Vector2.UP
+	is_moving = false
+	_update_protagonist_frame()
+	camera.reset_smoothing()
+	await _wait_frames(4)
+	_save_shot(abs_shot_dir.path_join("03_batch4_shrine_stairs_bamboo_2x.png"))
+
+	# 截图 4：西南农田药圃（围栏/麦田/青菜/稻草人/柴堆/陶罐）+ 碰撞与锚点调试
+	info_label.text = "Batch-4 实机 4：西南农田药圃、稻草人、木围栏 & 碰撞/锚点调试 | 2.0x | 1280x720"
+	player.position = Vector2(288, 392)
+	facing_dir = Vector2.LEFT
+	is_moving = false
+	_update_protagonist_frame()
+	show_debug = true
+	debug_overlay.visible = true
+	debug_overlay.queue_redraw()
+	camera.reset_smoothing()
+	await _wait_frames(4)
+	_save_shot(abs_shot_dir.path_join("04_batch4_farmland_and_debug_2x.png"))
+
+	print("[ART_VERIFY_B4] ALL_PASSED=", (tree_blocked and tree_behind_free and b_blocked))
+	get_tree().quit(0 if (tree_blocked and tree_behind_free and b_blocked) else 1)
 
 
 func _wait_frames(n: int) -> void:
