@@ -1,15 +1,15 @@
 [gd_resource type="TileSet" load_steps=15 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_grass_base.png" id="1_fq6n7"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_stone_blob47.png" id="2_tjily"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_dirt_blob47.png" id="3_tymuw"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_river_blob47.png" id="4_srblh"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_water_anim_4f.png" id="5_0i5xx"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_decor_land.png" id="6_k46tk"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_decor_water.png" id="7_evoop"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_grass_base.png" id="1_pih5h"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_stone_blob47.png" id="2_mua43"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_dirt_blob47.png" id="3_01ngn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_river_blob47.png" id="4_pqrbc"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_water_anim_4f.png" id="5_38yea"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_decor_land.png" id="6_ymfok"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/qingshi_stage_c/qingshi_decor_water.png" id="7_7p1dq"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q15pl"]
-texture = ExtResource("1_fq6n7")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hip3s"]
+texture = ExtResource("1_pih5h")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -36,8 +36,8 @@ texture_region_size = Vector2i(32, 32)
 6:2/0 = 0
 7:2/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a5tml"]
-texture = ExtResource("2_tjily")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1qn7w"]
+texture = ExtResource("2_mua43")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/terrain_set = 0
@@ -369,8 +369,8 @@ texture_region_size = Vector2i(32, 32)
 6:5/0/terrains_peering_bit/top_side = 0
 6:5/0/terrains_peering_bit/top_right_corner = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uewt0"]
-texture = ExtResource("3_tymuw")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_15uie"]
+texture = ExtResource("3_01ngn")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/terrain_set = 1
@@ -702,8 +702,8 @@ texture_region_size = Vector2i(32, 32)
 6:5/0/terrains_peering_bit/top_side = 0
 6:5/0/terrains_peering_bit/top_right_corner = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_76bmj"]
-texture = ExtResource("4_srblh")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hcfbg"]
+texture = ExtResource("4_pqrbc")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/terrain_set = 2
@@ -1082,8 +1082,8 @@ texture_region_size = Vector2i(32, 32)
 6:5/0/terrains_peering_bit/top_side = 0
 6:5/0/terrains_peering_bit/top_right_corner = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7r6li"]
-texture = ExtResource("5_0i5xx")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ub4wc"]
+texture = ExtResource("5_38yea")
 texture_region_size = Vector2i(32, 32)
 0:0/animation_columns = 4
 0:0/animation_frame_0/duration = 0.25
@@ -1092,8 +1092,8 @@ texture_region_size = Vector2i(32, 32)
 0:0/animation_frame_3/duration = 0.25
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wjr88"]
-texture = ExtResource("6_k46tk")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yl8ge"]
+texture = ExtResource("6_ymfok")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -1120,8 +1120,8 @@ texture_region_size = Vector2i(32, 32)
 6:2/0 = 0
 7:2/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xhfa4"]
-texture = ExtResource("7_evoop")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8alst"]
+texture = ExtResource("7_7p1dq")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -1149,10 +1149,10 @@ terrain_set_1/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 terrain_set_2/mode = 0
 terrain_set_2/terrain_0/name = "Terrain 0"
 terrain_set_2/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
-sources/0 = SubResource("TileSetAtlasSource_q15pl")
-sources/1 = SubResource("TileSetAtlasSource_a5tml")
-sources/2 = SubResource("TileSetAtlasSource_uewt0")
-sources/3 = SubResource("TileSetAtlasSource_76bmj")
-sources/4 = SubResource("TileSetAtlasSource_7r6li")
-sources/5 = SubResource("TileSetAtlasSource_wjr88")
-sources/6 = SubResource("TileSetAtlasSource_xhfa4")
+sources/0 = SubResource("TileSetAtlasSource_hip3s")
+sources/1 = SubResource("TileSetAtlasSource_1qn7w")
+sources/2 = SubResource("TileSetAtlasSource_15uie")
+sources/3 = SubResource("TileSetAtlasSource_hcfbg")
+sources/4 = SubResource("TileSetAtlasSource_ub4wc")
+sources/5 = SubResource("TileSetAtlasSource_yl8ge")
+sources/6 = SubResource("TileSetAtlasSource_8alst")

@@ -5,6 +5,7 @@ extends Node2D
 const MAP_SCENE_PATH: String = "res://scenes/world/maps/qingshi_village.tscn"
 const B2_META_PATH: String = "res://assets/art_test/protagonist_batch2/protagonist_batch2_meta.json"
 const SHOT_DIR: String = "res://docs/screenshots/stage_c_checkpoint1"
+const SHOT_DIR_REV2: String = "res://docs/screenshots/stage_c_checkpoint1_rev2"
 
 var map_inst: QingshiVillageMap
 var player: CharacterBody2D
@@ -14,6 +15,7 @@ var info_label: Label
 var facing_dir: Vector2 = Vector2.DOWN
 var walk_timer: float = 0.0
 var is_moving: bool = false
+var scripted_mode: bool = false
 
 
 func _ready() -> void:
@@ -26,11 +28,18 @@ func _ready() -> void:
 
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	if "--capture-c1" in args:
+		scripted_mode = true
 		call_deferred("_run_checkpoint1_capture")
+	elif "--capture-c1-rev2" in args:
+		scripted_mode = true
+		call_deferred("_run_checkpoint1_rev2_capture")
+	elif "--record-walkthrough" in args:
+		scripted_mode = true
+		call_deferred("_run_walkthrough_recording")
 
 
 func _physics_process(delta: float) -> void:
-	if player == null:
+	if player == null or scripted_mode:
 		return
 	var iv := Vector2(
 		Input.get_axis("ui_left", "ui_right"),
@@ -176,6 +185,134 @@ func _run_checkpoint1_capture() -> void:
 		print("[STAGE_C1] Saved (", img.get_width(), "x", img.get_height(), "): ", out_p)
 
 	print("[STAGE_C1] CHECKPOINT_1_CAPTURE_COMPLETE")
+	get_tree().quit(0)
+
+
+func _run_checkpoint1_rev2_capture() -> void:
+	var abs_dir: String = ProjectSettings.globalize_path(SHOT_DIR_REV2)
+	DirAccess.make_dir_recursive_absolute(abs_dir)
+
+	# 1. 全地图俯视总览图（1600x1024 完整 1:1）
+	var svp := SubViewport.new()
+	svp.size = Vector2i(1600, 1024)
+	svp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	svp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+	var overview_map: Node = load(MAP_SCENE_PATH).instantiate()
+	svp.add_child(overview_map)
+	add_child(svp)
+	await _wait_frames(4)
+	var ov_img: Image = svp.get_texture().get_image()
+	ov_img.save_png(abs_dir.path_join("01_full_map_overview_1600x1024.png"))
+	print("[STAGE_C1_REV2] Saved full map overview (", ov_img.get_width(), "x", ov_img.get_height(), ")")
+	svp.queue_free()
+
+	# 2. 八张 1280x720 实机 2.0x 视角截图（与 Checkpoint 1 同视角便于直接对比）
+	var shots: Array = [
+		["02_central_plaza_ancient_tree.png", Vector2(748, 536), Vector2.DOWN,   "CP1 Rev2 正式青石村：中央古树广场（非规则石板/古井/石碑/药材摊/石桌）| 2.0x"],
+		["03_commercial_lane_store_clinic.png", Vector2(364, 520), Vector2.DOWN, "CP1 Rev2 正式青石村：商业街巷（杂货铺/医馆/石墙花坛/西村口）| 2.0x"],
+		["04_player_house_courtyard.png", Vector2(256, 344), Vector2.DOWN,       "CP1 Rev2 正式青石村：林凡住所庭院与连续北部山脉 | 2.0x"],
+		["05_creek_bridge_watermill.png", Vector2(1060, 560), Vector2.RIGHT,     "CP1 Rev2 正式青石村：自然灵溪/青石拱桥/水磨坊水车/北山瀑布 | 2.0x"],
+		["06_hillside_shrine_cliffs_stairs.png", Vector2(1344, 286), Vector2.UP, "CP1 Rev2 正式青石村：后山古祠/连续山体岩壁高台与青石石阶 | 2.0x"],
+		["07_southwest_farmland_garden.png", Vector2(348, 772), Vector2.LEFT,    "CP1 Rev2 正式青石村：西南连续农田/麦田菜畦/稻草人与茅草门 | 2.0x"],
+		["08_blacksmith_yard.png", Vector2(620, 756), Vector2.UP,                "CP1 Rev2 正式青石村：铁匠铺庭院与石板工坊 | 2.0x"],
+		["08b_east_bank_village.png", Vector2(1340, 620), Vector2.LEFT,          "CP1 Rev2 正式青石村：东岸民居生活区与东村口道路 | 2.0x"],
+	]
+
+	for s in shots:
+		player.position = s[1]
+		facing_dir = s[2]
+		is_moving = false
+		_update_frame()
+		info_label.text = str(s[3])
+		await _wait_frames(5)
+		var img: Image = get_viewport().get_texture().get_image()
+		var out_p: String = abs_dir.path_join(str(s[0]))
+		img.save_png(out_p)
+		print("[STAGE_C1_REV2] Saved (", img.get_width(), "x", img.get_height(), "): ", out_p)
+
+	print("[STAGE_C1_REV2] CHECKPOINT_1_REV2_CAPTURE_COMPLETE")
+	get_tree().quit(0)
+
+
+func _run_walkthrough_recording() -> void:
+	var frame_dir: String = "C:/Users/10703/.gemini/antigravity/brain/594e63e9-154b-4e18-b648-8219f6712486/scratch/walkthrough_frames"
+	DirAccess.make_dir_recursive_absolute(frame_dir)
+
+	# 65 秒连续探索路线（15 FPS，共 975 帧）
+	# 路线：西村口 -> 商业街巷 -> 林凡住所庭院 -> 医馆 -> 中央古树广场 -> 西南农田 -> 铁匠铺 -> 灵溪拱桥与水磨坊 -> 东岸民居 -> 后山石阶与古祠 -> 瀑布远眺
+	var waypoints: Array = [
+		[Vector2(88, 528),   "西村口踏入青石村"],
+		[Vector2(240, 528),  "途经杂货铺与商业街巷"],
+		[Vector2(240, 356),  "探访林凡住所小院"],
+		[Vector2(256, 344),  "林凡小院驻足"],
+		[Vector2(256, 528),  "回到主干道经过医馆"],
+		[Vector2(476, 528),  "医馆门前石板路"],
+		[Vector2(692, 536),  "步入中央千年古树广场"],
+		[Vector2(760, 536),  "古石井与药材摊"],
+		[Vector2(760, 624),  "经南路前往西南农田"],
+		[Vector2(488, 624),  "转入农田小径"],
+		[Vector2(488, 768),  "抵达西南农田茅草门"],
+		[Vector2(356, 768),  "穿梭麦田与药圃菜畦"],
+		[Vector2(488, 768),  "离开农田前往铁匠铺"],
+		[Vector2(620, 768),  "铁匠铺石板庭院"],
+		[Vector2(760, 768),  "折返主干道走向灵溪"],
+		[Vector2(760, 560),  "向东前往青石拱桥"],
+		[Vector2(1010, 560), "踏上青石拱桥跨越灵溪"],
+		[Vector2(1152, 560), "跨过拱桥途经水磨坊"],
+		[Vector2(1292, 560), "步入东岸民居生活区"],
+		[Vector2(1380, 636), "东岸民居前院"],
+		[Vector2(1248, 560), "沿东岸土路北上后山"],
+		[Vector2(1248, 376), "柳岸山道"],
+		[Vector2(1376, 376), "抵达后山石阶山脚"],
+		[Vector2(1376, 300), "拾级而上登后山高台"],
+		[Vector2(1376, 250), "抵达后山古祠参拜"],
+		[Vector2(1210, 268), "远眺北部山脉与瀑布溪源"],
+	]
+
+	var total_frames: int = 975  # 975 / 15fps = 65.0 seconds
+	var seg_lens: Array[float] = []
+	var total_dist: float = 0.0
+	for i in range(waypoints.size() - 1):
+		var d: float = (waypoints[i + 1][0] as Vector2).distance_to(waypoints[i][0] as Vector2)
+		seg_lens.append(maxf(d, 40.0))
+		total_dist += maxf(d, 40.0)
+
+	player.position = waypoints[0][0]
+	facing_dir = Vector2.RIGHT
+	is_moving = true
+	await _wait_frames(3)
+
+	var dt: float = 1.0 / 15.0
+	for f_idx in range(total_frames):
+		var t: float = float(f_idx) / float(total_frames - 1)
+		var target_dist: float = t * total_dist
+		var acc: float = 0.0
+		var seg_i: int = 0
+		while seg_i < seg_lens.size() - 1 and acc + seg_lens[seg_i] < target_dist:
+			acc += seg_lens[seg_i]
+			seg_i += 1
+		var local_t: float = clampf((target_dist - acc) / seg_lens[seg_i], 0.0, 1.0)
+		var p0: Vector2 = waypoints[seg_i][0]
+		var p1: Vector2 = waypoints[seg_i + 1][0]
+		var next_pos: Vector2 = p0.lerp(p1, local_t)
+		var delta_v: Vector2 = next_pos - player.position
+		if delta_v.length() > 0.2:
+			facing_dir = delta_v.normalized()
+			is_moving = true
+			walk_timer += dt * 7.0
+		else:
+			is_moving = false
+		player.position = next_pos
+		_update_frame()
+		var sec_cur: int = int(float(f_idx) / 15.0)
+		info_label.text = "青石村实机探索录像 (%02d:%02d / 01:05) | %s" % [sec_cur / 60, sec_cur % 60, str(waypoints[seg_i + 1][1])]
+		await _wait_frames(1)
+		var img: Image = get_viewport().get_texture().get_image()
+		img.save_jpg(frame_dir.path_join("frame_%04d.jpg" % f_idx), 0.94)
+		if f_idx % 150 == 0:
+			print("[WALKTHROUGH] Captured frame ", f_idx, " / ", total_frames)
+
+	print("[WALKTHROUGH] WALKTHROUGH_RECORD_COMPLETE frames=", total_frames)
 	get_tree().quit(0)
 
 
