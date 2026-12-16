@@ -269,7 +269,7 @@ func _build_idle_4dir_showcase() -> void:
 	idle_showcase_group.visible = false
 	y_sort_root.add_child(idle_showcase_group)
 
-	var labels: Array = ["↓下", "←左*", "→右", "↑上"]
+	var labels: Array = ["↓下", "←左", "→右", "↑上"]
 	var base_x: float = 310.0
 	var base_y: float = 326.0
 	for i in range(4):
