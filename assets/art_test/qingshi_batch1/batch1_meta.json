@@ -1,0 +1,100 @@
+{
+  "raw_source": "res://assets/raw/chatgpt_qingshi_batch1_raw.jpg",
+  "raw_dimensions": [
+    1024,
+    682
+  ],
+  "uniform_scale": 0.68,
+  "buildings": {
+    "house_village": {
+      "name": "普通民居",
+      "res_path": "res://assets/art_test/qingshi_batch1/house_village_v3.png",
+      "raw_crop_size": [
+        294,
+        188
+      ],
+      "target_size": [
+        204,
+        134
+      ],
+      "display_size_2x": [
+        408,
+        268
+      ],
+      "anchor_px": [
+        102,
+        126
+      ],
+      "sprite_offset_uncentered": [
+        -102,
+        -126
+      ],
+      "collision_rect": [
+        -74,
+        -58,
+        148,
+        52
+      ]
+    },
+    "house_elder": {
+      "name": "村长宅院",
+      "res_path": "res://assets/art_test/qingshi_batch1/house_elder_v3.png",
+      "raw_crop_size": [
+        402,
+        228
+      ],
+      "target_size": [
+        278,
+        162
+      ],
+      "display_size_2x": [
+        556,
+        324
+      ],
+      "anchor_px": [
+        139,
+        154
+      ],
+      "sprite_offset_uncentered": [
+        -139,
+        -154
+      ],
+      "collision_rect": [
+        -116,
+        -68,
+        232,
+        62
+      ]
+    },
+    "ancient_shrine": {
+      "name": "后山古祠",
+      "res_path": "res://assets/art_test/qingshi_batch1/ancient_shrine_v3.png",
+      "raw_crop_size": [
+        340,
+        203
+      ],
+      "target_size": [
+        236,
+        144
+      ],
+      "display_size_2x": [
+        472,
+        288
+      ],
+      "anchor_px": [
+        118,
+        136
+      ],
+      "sprite_offset_uncentered": [
+        -118,
+        -136
+      ],
+      "collision_rect": [
+        -90,
+        -64,
+        180,
+        58
+      ]
+    }
+  }
+}
