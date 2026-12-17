@@ -22,7 +22,7 @@ func _ready() -> void:
 	is_playtest_isolated = OS.has_feature("rev3_playtest") or ("--playtest-saves" in OS.get_cmdline_user_args())
 	if is_playtest_isolated:
 		# 试玩版严格使用独立存档目录（优先与 exe 同级 playtest_saves，其次 user://saves_rev3_playtest），绝不读取/迁移/覆盖正式存档
-		if OS.has_feature("standalone"):
+		if OS.has_feature("template"):
 			var exe_save_dir: String = OS.get_executable_path().get_base_dir().path_join("playtest_saves")
 			if DirAccess.make_dir_recursive_absolute(exe_save_dir) == OK:
 				var probe_exe := FileAccess.open(exe_save_dir.path_join(".probe"), FileAccess.WRITE)

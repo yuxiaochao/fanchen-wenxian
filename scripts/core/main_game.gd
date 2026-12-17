@@ -29,6 +29,49 @@ func _ready() -> void:
 
 	AudioManager.play_bgm("title")
 
+	var all_args: Array[String] = []
+	for a in OS.get_cmdline_args(): all_args.append(a)
+	for a in OS.get_cmdline_user_args(): all_args.append(a)
+	for arg in all_args:
+		if arg.begins_with("--playtest-smoketest="):
+			call_deferred("_run_playtest_smoketest", arg.substr("--playtest-smoketest=".length()).trim_prefix("\"").trim_suffix("\""))
+			break
+
+
+func _run_playtest_smoketest(out_dir: String) -> void:
+	AudioManager.set_mute(true)
+	await get_tree().process_frame
+	GameState.start_new_game("试玩冒烟测试", "standard")
+	await get_tree().process_frame
+	await get_tree().physics_frame
+	if ui_manager != null and ui_manager.has_method("_show_hud_only"):
+		ui_manager.call("_show_hud_only")
+	player.ui_blocking_input = false
+	var start_pos: Vector2 = player.global_position
+	Input.action_press("move_right")
+	for _i in range(45):
+		await get_tree().physics_frame
+	Input.action_release("move_right")
+	var end_pos: Vector2 = player.global_position
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	var log_path: String = out_dir.path_join("smoketest_result.txt")
+	var f := FileAccess.open(log_path, FileAccess.WRITE)
+	if f != null:
+		f.store_line("IS_TEMPLATE=%s" % str(OS.has_feature("template")))
+		f.store_line("HAS_REV3_PLAYTEST_FEATURE=%s" % str(OS.has_feature("rev3_playtest")))
+		f.store_line("SAVE_ISOLATED=%s" % str(SaveManager.is_playtest_isolated))
+		f.store_line("ACTIVE_SAVE_DIR=%s" % SaveManager.active_save_dir)
+		f.store_line("MAP_ID=%s" % GameState.current_map_id)
+		f.store_line("QINGSHI_VER=%s" % world_builder.qingshi_map_version)
+		f.store_line("MAP_SIZE=%s" % str(world_builder.map_size))
+		f.store_line("WALK_START=%s" % str(start_pos.round()))
+		f.store_line("WALK_END=%s" % str(end_pos.round()))
+		f.store_line("WALK_MOVED_PX=%.1f" % start_pos.distance_to(end_pos))
+		f.close()
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("clean_dir_playtest_screenshot.png"))
+	get_tree().quit(0)
+
 
 func _exit_tree() -> void:
 	if is_instance_valid(player) and player.get_parent() == null:
