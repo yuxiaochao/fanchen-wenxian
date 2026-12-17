@@ -227,10 +227,21 @@ func get_tracked_quest_summary() -> String:
 	var lines: Array[String] = ["【%s·%s】" % [q.get("chapter", "任务"), q.get("title", "")]]
 	var objs: Array = q.get("objectives", [])
 	var prog: Array = active_quests[target_qid]["progress"]
+	var all_done: bool = true
 	for i in range(objs.size()):
 		var done := int(prog[i]) >= int(objs[i]["count"])
+		if not done:
+			all_done = false
+		# 第一章分步引导：未见村长陈伯前先聚焦寻找陈伯，交谈后再指向西南农田东口采药
+		if target_qid == "mq_ch1_village" and i > 0 and int(prog[0]) < int(objs[0]["count"]):
+			continue
 		var mark := "✓" if done else "○"
 		lines.append(" %s %s (%d/%d)" % [mark, objs[i]["label"], int(prog[i]), int(objs[i]["count"])])
+	if all_done:
+		var tid: String = str(q.get("turn_in_npc", ""))
+		if tid != "":
+			var tname: String = str(DataManager.get_npc(tid).get("name", tid))
+			lines.append(" → 前往【%s】处交付任务" % tname)
 	return "\n".join(lines)
 
 

@@ -141,14 +141,14 @@ static func get_rev3_entity_layout() -> Dictionary:
 			{"id": "chest_qs_shrine", "pos": [1414, 224], "items": [{"item_id": "stone_chipped", "count": 6}, {"item_id": "qingxin_grass", "count": 2}]},
 		],
 		"npcs": {
-			"elder_chen": {"spawn_pos": [848, 356], "work_pos": [732, 504], "patrol_pos": [812, 514]},
+			"elder_chen": {"spawn_pos": [848, 356], "work_pos": [742, 510], "patrol_pos": [720, 516]},
 			"villager_ahu": {"spawn_pos": [1344, 550], "work_pos": [1280, 668], "patrol_pos": [1380, 862]},
 			"taoist_xuanchen": {"spawn_pos": [1334, 226], "work_pos": [1336, 228], "patrol_pos": [1396, 224]},
 		},
 		"interactive_props": [
 			{"type": "village_well", "pos": Vector2(820, 496), "prompt": "按 E 掬饮青石古井山泉（气血 +20）"},
 			{"type": "village_stele", "pos": Vector2(772, 472), "prompt": "按 E 查阅青石村碑铭文"},
-			{"type": "meditation_mat", "pos": Vector2(1372, 224), "label": "古祠聚灵蒲团", "qi_bonus": 0.45},
+			{"type": "meditation_mat", "pos": Vector2(1388, 228), "label": "古祠聚灵蒲团", "qi_bonus": 0.45},
 		],
 		"return_portal_remap": [
 			{"old_pos": Vector2(110, 340), "rev3_pos": Vector2(68, 546)},   # 临川城返回青石村西口

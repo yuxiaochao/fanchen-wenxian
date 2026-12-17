@@ -155,10 +155,13 @@ func _scan_nearby_context() -> void:
 	var best_dist := 54.0
 	for node in get_tree().get_nodes_in_group("interactables"):
 		if node is Node2D and node.visible:
-			var d := global_position.distance_to(node.global_position)
-			if d < best_dist:
-				best_dist = d
-				_nearest_interactable = node
+			var raw_d := global_position.distance_to(node.global_position)
+			if raw_d <= 54.0:
+				# NPC 交互优先于同处附近的碑文/环境景物，避免交任务时误触石碑
+				var score_d := raw_d - (14.0 if node is NPCActor else 0.0)
+				if score_d < best_dist:
+					best_dist = score_d
+					_nearest_interactable = node
 
 	if _nearest_interactable != null and _nearest_interactable.has_method("get_interact_prompt"):
 		prompt_label.text = _nearest_interactable.get_interact_prompt()

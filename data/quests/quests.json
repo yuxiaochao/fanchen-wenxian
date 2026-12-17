@@ -8,10 +8,10 @@
       "auto_start": true,
       "giver_npc": "elder_chen",
       "turn_in_npc": "elder_chen",
-      "description": "你生于偏远的青石村，近日后山古祠夜半常现奇异青光。先向村长陈伯请安，并在村中采集两株【止血草】以备进山防身。",
+      "description": "你生于偏远的青石村，近日后山古祠夜半常现奇异青光。先向村长陈伯请安，再去西南农田（经农田东口进入）采集两株【止血草】回村长处复命。",
       "objectives": [
-        {"type": "talk", "target": "elder_chen", "count": 1, "label": "与村长陈伯交谈"},
-        {"type": "collect", "target": "zhixue_herb", "count": 2, "label": "采集止血草 (2株)"}
+        {"type": "talk", "target": "elder_chen", "count": 1, "label": "在古树广场北侧与村长陈伯交谈"},
+        {"type": "collect", "target": "zhixue_herb", "count": 2, "label": "从西南农田东口进入采集止血草"}
       ],
       "rewards": {
         "items": [{"item_id": "mortal_wood_stick", "count": 1}],
@@ -28,9 +28,9 @@
       "auto_start": false,
       "giver_npc": "elder_chen",
       "turn_in_npc": "taoist_xuanchen",
-      "description": "村长提及村东北角的残破古祠似有异人栖身。带上两株【止血草】前往古祠查探，救助负伤的散修玄尘道人，借测灵古碑勘验灵根！",
+      "description": "村长提及后山残破古祠似有异人栖身。带上两株【止血草】过东边石桥、沿东岸山道登上古祠，救助负伤的玄尘道人并测灵根！（若草药不足，西南农田两日再生或西行临川城药堂可购）",
       "objectives": [
-        {"type": "talk", "target": "taoist_xuanchen", "count": 1, "label": "前往村东北古祠与玄尘道人对话并赠药测灵"}
+        {"type": "talk", "target": "taoist_xuanchen", "count": 1, "label": "过石桥沿东岸山道上古祠，赠止血草救玄尘道人并测灵根"}
       ],
       "consume_items": [{"item_id": "zhixue_herb", "count": 2}],
       "special_action": "awaken_spirit_root",
@@ -55,8 +55,8 @@
       "turn_in_npc": "taoist_xuanchen",
       "description": "在储物袋（按 B）中参悟《引气诀》玉简，随后打开修炼界面（按 C）打坐吐纳或吸收灵石，一举冲破凡胎桎梏，正式迈入【炼气一层】！",
       "objectives": [
-        {"type": "learn_technique", "target": "basic_qi_art", "count": 1, "label": "参悟功法《引气诀》"},
-        {"type": "reach_realm_order", "target": "qi_1", "min_layer": 1, "count": 1, "label": "突破境界至【炼气一层】"}
+        {"type": "learn_technique", "target": "basic_qi_art", "count": 1, "label": "按 B 打开储物袋参悟《引气诀》"},
+        {"type": "reach_realm_order", "target": "qi_1", "min_layer": 1, "count": 1, "label": "按 C 打坐修炼并突破至【炼气一层】"}
       ],
       "rewards": {
         "items": [

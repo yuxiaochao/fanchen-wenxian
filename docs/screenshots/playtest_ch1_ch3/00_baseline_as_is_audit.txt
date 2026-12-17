@@ -1,0 +1,12 @@
+[t=0.30s] [PASS] MAIN_MENU_NEW_GAME | map=qingshi_village ver=rev3 pos=(704, 520)
+[t=0.30s] BASELINE_TRACKER_START:
+【第一章·青石凡尘】
+ ○ 与村长陈伯交谈 (0/1)
+ ○ 采集止血草 (2株) (0/2)
+[t=0.30s] SNAP: 00_baseline_start_tracker.png
+[t=1.92s] SNAP: 00_baseline_elder_dialogue.png
+[t=1.92s] BASELINE_ELDER_GREETING: 孩子，山外世道不太平。村东药圃长了些止血草，你若进山可得多备着些；对了，昨夜后山古祠又有青光闪动，切莫贸然莽撞啊。
+[t=1.92s] BASELINE_TRACKER_AFTER_ELDER:
+【第一章·青石凡尘】
+ ✓ 与村长陈伯交谈 (1/1)
+ ○ 采集止血草 (2株) (0/2)
