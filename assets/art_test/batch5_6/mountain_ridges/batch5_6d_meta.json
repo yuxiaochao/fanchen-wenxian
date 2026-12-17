@@ -1,0 +1,323 @@
+{
+  "batch": "Batch-5.6D Continuous Mountain Ridges",
+  "raw": "res://assets/raw/chatgpt_batch5_6d_mountain_ridges.png",
+  "raw_alpha": "native RGBA PNG (1024x512), 58.31% transparent, 5.77% semi-transparent halo cleaned",
+  "scale": 1.0,
+  "resample": "NATIVE_1TO1_NEAREST",
+  "tone_calibration": "grass & rock aligned to Batch-5.5A cliff_01",
+  "items": {
+    "ridge_tall_straight": {
+      "kind": "straight_tall",
+      "res_path": "res://assets/art_test/batch5_6/mountain_ridges/ridge_tall_straight.png",
+      "raw_rect": [
+        13,
+        51,
+        314,
+        92
+      ],
+      "size": [
+        314,
+        92
+      ],
+      "anchor_px": [
+        157,
+        88
+      ],
+      "sprite_offset_uncentered": [
+        -157,
+        -88
+      ],
+      "connect_dirs": [
+        "W",
+        "E"
+      ],
+      "overlap_step_x_px": 286,
+      "blocks_movement": true,
+      "collision_rect": [
+        -149,
+        -70,
+        298,
+        68
+      ],
+      "fringe_removed_px": 2
+    },
+    "ridge_peak_undulating": {
+      "kind": "peak_undulating",
+      "res_path": "res://assets/art_test/batch5_6/mountain_ridges/ridge_peak_undulating.png",
+      "raw_rect": [
+        355,
+        45,
+        314,
+        98
+      ],
+      "size": [
+        314,
+        98
+      ],
+      "anchor_px": [
+        157,
+        94
+      ],
+      "sprite_offset_uncentered": [
+        -157,
+        -94
+      ],
+      "connect_dirs": [
+        "W",
+        "E"
+      ],
+      "overlap_step_x_px": 286,
+      "blocks_movement": true,
+      "collision_rect": [
+        -149,
+        -76,
+        298,
+        74
+      ],
+      "fringe_removed_px": 0
+    },
+    "ridge_low_straight": {
+      "kind": "straight_low",
+      "res_path": "res://assets/art_test/batch5_6/mountain_ridges/ridge_low_straight.png",
+      "raw_rect": [
+        698,
+        86,
+        314,
+        56
+      ],
+      "size": [
+        315,
+        57
+      ],
+      "anchor_px": [
+        157,
+        53
+      ],
+      "sprite_offset_uncentered": [
+        -157,
+        -53
+      ],
+      "connect_dirs": [
+        "W",
+        "E"
+      ],
+      "overlap_step_x_px": 286,
+      "blocks_movement": true,
+      "collision_rect": [
+        -149,
+        -35,
+        299,
+        33
+      ],
+      "fringe_removed_px": 0
+    },
+    "ridge_cap_left": {
+      "kind": "cap_left",
+      "res_path": "res://assets/art_test/batch5_6/mountain_ridges/ridge_cap_left.png",
+      "raw_rect": [
+        14,
+        201,
+        310,
+        104
+      ],
+      "size": [
+        310,
+        104
+      ],
+      "anchor_px": [
+        155,
+        100
+      ],
+      "sprite_offset_uncentered": [
+        -155,
+        -100
+      ],
+      "connect_dirs": [
+        "E"
+      ],
+      "overlap_step_x_px": null,
+      "blocks_movement": true,
+      "collision_rect": [
+        -147,
+        -82,
+        294,
+        80
+      ],
+      "fringe_removed_px": 0
+    },
+    "ridge_valley_concave": {
+      "kind": "valley_concave",
+      "res_path": "res://assets/art_test/batch5_6/mountain_ridges/ridge_valley_concave.png",
+      "raw_rect": [
+        356,
+        214,
+        311,
+        94
+      ],
+      "size": [
+        311,
+        95
+      ],
+      "anchor_px": [
+        155,
+        91
+      ],
+      "sprite_offset_uncentered": [
+        -155,
+        -91
+      ],
+      "connect_dirs": [
+        "W",
+        "E"
+      ],
+      "overlap_step_x_px": 286,
+      "blocks_movement": true,
+      "collision_rect": [
+        -147,
+        -73,
+        295,
+        71
+      ],
+      "fringe_removed_px": 0
+    },
+    "ridge_cap_right": {
+      "kind": "cap_right",
+      "res_path": "res://assets/art_test/batch5_6/mountain_ridges/ridge_cap_right.png",
+      "raw_rect": [
+        700,
+        210,
+        310,
+        100
+      ],
+      "size": [
+        310,
+        100
+      ],
+      "anchor_px": [
+        155,
+        96
+      ],
+      "sprite_offset_uncentered": [
+        -155,
+        -96
+      ],
+      "connect_dirs": [
+        "W"
+      ],
+      "overlap_step_x_px": null,
+      "blocks_movement": true,
+      "collision_rect": [
+        -147,
+        -78,
+        294,
+        76
+      ],
+      "fringe_removed_px": 2
+    },
+    "ridge_slope_down_right": {
+      "kind": "slope_down_r",
+      "res_path": "res://assets/art_test/batch5_6/mountain_ridges/ridge_slope_down_right.png",
+      "raw_rect": [
+        14,
+        363,
+        313,
+        121
+      ],
+      "size": [
+        313,
+        121
+      ],
+      "anchor_px": [
+        156,
+        117
+      ],
+      "sprite_offset_uncentered": [
+        -156,
+        -117
+      ],
+      "connect_dirs": [
+        "W",
+        "E"
+      ],
+      "overlap_step_x_px": null,
+      "blocks_movement": true,
+      "collision_rect": [
+        -148,
+        -99,
+        297,
+        97
+      ],
+      "fringe_removed_px": 0
+    },
+    "ridge_slope_up_right": {
+      "kind": "slope_up_r",
+      "res_path": "res://assets/art_test/batch5_6/mountain_ridges/ridge_slope_up_right.png",
+      "raw_rect": [
+        356,
+        363,
+        311,
+        121
+      ],
+      "size": [
+        311,
+        121
+      ],
+      "anchor_px": [
+        155,
+        117
+      ],
+      "sprite_offset_uncentered": [
+        -155,
+        -117
+      ],
+      "connect_dirs": [
+        "W",
+        "E"
+      ],
+      "overlap_step_x_px": null,
+      "blocks_movement": true,
+      "collision_rect": [
+        -147,
+        -99,
+        295,
+        97
+      ],
+      "fringe_removed_px": 1
+    },
+    "ridge_foot_rubble_skirt": {
+      "kind": "foot_rubble",
+      "res_path": "res://assets/art_test/batch5_6/mountain_ridges/ridge_foot_rubble_skirt.png",
+      "raw_rect": [
+        697,
+        429,
+        317,
+        58
+      ],
+      "size": [
+        317,
+        59
+      ],
+      "anchor_px": [
+        158,
+        55
+      ],
+      "sprite_offset_uncentered": [
+        -158,
+        -55
+      ],
+      "connect_dirs": [
+        "W",
+        "E"
+      ],
+      "overlap_step_x_px": 286,
+      "blocks_movement": false,
+      "collision_rect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fringe_removed_px": 1
+    }
+  }
+}
