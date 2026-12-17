@@ -1,0 +1,3090 @@
+{
+  "batch": "Batch-5.6C Ground Transitions",
+  "raw": "res://assets/raw/chatgpt_batch5_6c_ground_transitions.png",
+  "raw_note": "Uploaded as 1024x682 JPEG RGB on dark backdrop (#000000..#201c19), archived losslessly as PNG",
+  "alpha_mode": "hard binary (0 or 255), zero blur, zero bilinear, outer 2px dark shadow rim removed for flat ground look",
+  "tile_base_px": 32,
+  "scale_overlay": 0.5,
+  "resample": "NEAREST",
+  "color_calibration": "aligned grass/stone/dirt RGB to Batch-3 Rev2 targets",
+  "items": {
+    "c1_stone_grass_01": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "full_tile32",
+      "row": 1,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_01.png",
+      "raw_rect": [
+        148,
+        51,
+        56,
+        65
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_02": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "full_tile32",
+      "row": 1,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_02.png",
+      "raw_rect": [
+        212,
+        51,
+        56,
+        65
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_03": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "full_tile32",
+      "row": 1,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_03.png",
+      "raw_rect": [
+        276,
+        51,
+        56,
+        65
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_04": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "full_tile32",
+      "row": 1,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_04.png",
+      "raw_rect": [
+        339,
+        51,
+        57,
+        65
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_05": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "full_tile32",
+      "row": 1,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_05.png",
+      "raw_rect": [
+        403,
+        51,
+        50,
+        65
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_06": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "transparent_overlay",
+      "row": 1,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_06.png",
+      "raw_rect": [
+        461,
+        49,
+        47,
+        28
+      ],
+      "size": [
+        23,
+        14
+      ],
+      "anchor_px": [
+        11,
+        7
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "stitch_rule": "N edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_07": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "transparent_overlay",
+      "row": 1,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_07.png",
+      "raw_rect": [
+        462,
+        88,
+        47,
+        28
+      ],
+      "size": [
+        23,
+        14
+      ],
+      "anchor_px": [
+        11,
+        7
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "stitch_rule": "S edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_08": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "transparent_overlay",
+      "row": 1,
+      "col": 8,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_08.png",
+      "raw_rect": [
+        518,
+        49,
+        36,
+        67
+      ],
+      "size": [
+        17,
+        34
+      ],
+      "anchor_px": [
+        8,
+        17
+      ],
+      "connect_dirs": [
+        "N",
+        "S"
+      ],
+      "stitch_rule": "W edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_09": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "transparent_overlay",
+      "row": 1,
+      "col": 9,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_09.png",
+      "raw_rect": [
+        569,
+        49,
+        36,
+        67
+      ],
+      "size": [
+        17,
+        34
+      ],
+      "anchor_px": [
+        8,
+        17
+      ],
+      "connect_dirs": [
+        "N",
+        "S"
+      ],
+      "stitch_rule": "E edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_10": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "transparent_overlay",
+      "row": 1,
+      "col": 10,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_10.png",
+      "raw_rect": [
+        616,
+        49,
+        53,
+        66
+      ],
+      "size": [
+        26,
+        33
+      ],
+      "anchor_px": [
+        13,
+        16
+      ],
+      "connect_dirs": [
+        "S",
+        "E"
+      ],
+      "stitch_rule": "NW outer corner",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_11": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "transparent_overlay",
+      "row": 1,
+      "col": 11,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_11.png",
+      "raw_rect": [
+        678,
+        49,
+        58,
+        67
+      ],
+      "size": [
+        29,
+        34
+      ],
+      "anchor_px": [
+        14,
+        17
+      ],
+      "connect_dirs": [
+        "S",
+        "E"
+      ],
+      "stitch_rule": "NW outer corner",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_12": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "transparent_overlay",
+      "row": 1,
+      "col": 12,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_12.png",
+      "raw_rect": [
+        746,
+        49,
+        53,
+        67
+      ],
+      "size": [
+        26,
+        33
+      ],
+      "anchor_px": [
+        13,
+        16
+      ],
+      "connect_dirs": [
+        "S",
+        "W"
+      ],
+      "stitch_rule": "NE outer corner",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_13": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "transparent_overlay",
+      "row": 1,
+      "col": 13,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_13.png",
+      "raw_rect": [
+        808,
+        49,
+        52,
+        66
+      ],
+      "size": [
+        26,
+        33
+      ],
+      "anchor_px": [
+        13,
+        16
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "stitch_rule": "45-deg diagonal",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_14": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "transparent_overlay",
+      "row": 1,
+      "col": 14,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_14.png",
+      "raw_rect": [
+        869,
+        49,
+        51,
+        67
+      ],
+      "size": [
+        26,
+        34
+      ],
+      "anchor_px": [
+        13,
+        17
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "stitch_rule": "45-deg diagonal",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_15": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "transparent_overlay",
+      "row": 1,
+      "col": 15,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_15.png",
+      "raw_rect": [
+        930,
+        50,
+        41,
+        41
+      ],
+      "size": [
+        20,
+        20
+      ],
+      "anchor_px": [
+        10,
+        10
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_16": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "transparent_overlay",
+      "row": 1,
+      "col": 16,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_16.png",
+      "raw_rect": [
+        930,
+        94,
+        41,
+        22
+      ],
+      "size": [
+        20,
+        11
+      ],
+      "anchor_px": [
+        10,
+        5
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_17": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "transparent_overlay",
+      "row": 1,
+      "col": 17,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_17.png",
+      "raw_rect": [
+        980,
+        50,
+        35,
+        41
+      ],
+      "size": [
+        18,
+        20
+      ],
+      "anchor_px": [
+        9,
+        10
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c1_stone_grass_18": {
+      "category": "C1",
+      "ground_type": "stone_grass",
+      "role": "transparent_overlay",
+      "row": 1,
+      "col": 18,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c1_stone_grass_18.png",
+      "raw_rect": [
+        980,
+        94,
+        35,
+        22
+      ],
+      "size": [
+        18,
+        11
+      ],
+      "anchor_px": [
+        9,
+        5
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_01": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "full_tile32",
+      "row": 2,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_01.png",
+      "raw_rect": [
+        148,
+        134,
+        56,
+        66
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_02": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "full_tile32",
+      "row": 2,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_02.png",
+      "raw_rect": [
+        212,
+        133,
+        56,
+        68
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_03": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "full_tile32",
+      "row": 2,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_03.png",
+      "raw_rect": [
+        276,
+        133,
+        56,
+        68
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_04": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "full_tile32",
+      "row": 2,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_04.png",
+      "raw_rect": [
+        340,
+        133,
+        56,
+        67
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_05": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "full_tile32",
+      "row": 2,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_05.png",
+      "raw_rect": [
+        404,
+        133,
+        50,
+        67
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_06": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "transparent_overlay",
+      "row": 2,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_06.png",
+      "raw_rect": [
+        464,
+        133,
+        47,
+        28
+      ],
+      "size": [
+        24,
+        14
+      ],
+      "anchor_px": [
+        12,
+        7
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "stitch_rule": "N edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_07": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "transparent_overlay",
+      "row": 2,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_07.png",
+      "raw_rect": [
+        463,
+        173,
+        48,
+        28
+      ],
+      "size": [
+        24,
+        13
+      ],
+      "anchor_px": [
+        12,
+        6
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "stitch_rule": "S edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_08": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "transparent_overlay",
+      "row": 2,
+      "col": 8,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_08.png",
+      "raw_rect": [
+        523,
+        133,
+        33,
+        67
+      ],
+      "size": [
+        16,
+        34
+      ],
+      "anchor_px": [
+        8,
+        17
+      ],
+      "connect_dirs": [
+        "N",
+        "S"
+      ],
+      "stitch_rule": "W edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_09": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "transparent_overlay",
+      "row": 2,
+      "col": 9,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_09.png",
+      "raw_rect": [
+        569,
+        133,
+        36,
+        68
+      ],
+      "size": [
+        18,
+        33
+      ],
+      "anchor_px": [
+        9,
+        16
+      ],
+      "connect_dirs": [
+        "N",
+        "S"
+      ],
+      "stitch_rule": "E edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_10": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "transparent_overlay",
+      "row": 2,
+      "col": 10,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_10.png",
+      "raw_rect": [
+        617,
+        133,
+        54,
+        68
+      ],
+      "size": [
+        26,
+        33
+      ],
+      "anchor_px": [
+        13,
+        16
+      ],
+      "connect_dirs": [
+        "S",
+        "E"
+      ],
+      "stitch_rule": "NW outer corner",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_11": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "transparent_overlay",
+      "row": 2,
+      "col": 11,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_11.png",
+      "raw_rect": [
+        679,
+        132,
+        58,
+        69
+      ],
+      "size": [
+        29,
+        34
+      ],
+      "anchor_px": [
+        14,
+        17
+      ],
+      "connect_dirs": [
+        "S",
+        "E"
+      ],
+      "stitch_rule": "NW outer corner",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_12": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "transparent_overlay",
+      "row": 2,
+      "col": 12,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_12.png",
+      "raw_rect": [
+        747,
+        132,
+        53,
+        69
+      ],
+      "size": [
+        26,
+        34
+      ],
+      "anchor_px": [
+        13,
+        17
+      ],
+      "connect_dirs": [
+        "S",
+        "W"
+      ],
+      "stitch_rule": "NE outer corner",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_13": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "transparent_overlay",
+      "row": 2,
+      "col": 13,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_13.png",
+      "raw_rect": [
+        810,
+        132,
+        50,
+        69
+      ],
+      "size": [
+        25,
+        34
+      ],
+      "anchor_px": [
+        12,
+        17
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "stitch_rule": "45-deg diagonal",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_14": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "transparent_overlay",
+      "row": 2,
+      "col": 14,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_14.png",
+      "raw_rect": [
+        870,
+        132,
+        50,
+        68
+      ],
+      "size": [
+        25,
+        34
+      ],
+      "anchor_px": [
+        12,
+        17
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "stitch_rule": "45-deg diagonal",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_15": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "transparent_overlay",
+      "row": 2,
+      "col": 15,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_15.png",
+      "raw_rect": [
+        931,
+        133,
+        40,
+        41
+      ],
+      "size": [
+        20,
+        20
+      ],
+      "anchor_px": [
+        10,
+        10
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_16": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "transparent_overlay",
+      "row": 2,
+      "col": 16,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_16.png",
+      "raw_rect": [
+        932,
+        177,
+        39,
+        23
+      ],
+      "size": [
+        20,
+        11
+      ],
+      "anchor_px": [
+        10,
+        5
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c2_dirt_grass_17": {
+      "category": "C2",
+      "ground_type": "dirt_grass",
+      "role": "transparent_overlay",
+      "row": 2,
+      "col": 17,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c2_dirt_grass_17.png",
+      "raw_rect": [
+        980,
+        133,
+        35,
+        68
+      ],
+      "size": [
+        18,
+        33
+      ],
+      "anchor_px": [
+        9,
+        16
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_01": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "full_tile32",
+      "row": 3,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_01.png",
+      "raw_rect": [
+        148,
+        218,
+        56,
+        66
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_02": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "full_tile32",
+      "row": 3,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_02.png",
+      "raw_rect": [
+        212,
+        218,
+        56,
+        66
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_03": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "full_tile32",
+      "row": 3,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_03.png",
+      "raw_rect": [
+        276,
+        218,
+        56,
+        66
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_04": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "full_tile32",
+      "row": 3,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_04.png",
+      "raw_rect": [
+        340,
+        217,
+        56,
+        67
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_05": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "full_tile32",
+      "row": 3,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_05.png",
+      "raw_rect": [
+        404,
+        218,
+        50,
+        66
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_06": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "transparent_overlay",
+      "row": 3,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_06.png",
+      "raw_rect": [
+        464,
+        217,
+        47,
+        30
+      ],
+      "size": [
+        24,
+        15
+      ],
+      "anchor_px": [
+        12,
+        7
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "stitch_rule": "N edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_07": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "transparent_overlay",
+      "row": 3,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_07.png",
+      "raw_rect": [
+        464,
+        256,
+        47,
+        28
+      ],
+      "size": [
+        24,
+        14
+      ],
+      "anchor_px": [
+        12,
+        7
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "stitch_rule": "S edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_08": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "transparent_overlay",
+      "row": 3,
+      "col": 8,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_08.png",
+      "raw_rect": [
+        523,
+        217,
+        33,
+        67
+      ],
+      "size": [
+        16,
+        34
+      ],
+      "anchor_px": [
+        8,
+        17
+      ],
+      "connect_dirs": [
+        "N",
+        "S"
+      ],
+      "stitch_rule": "W edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_09": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "transparent_overlay",
+      "row": 3,
+      "col": 9,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_09.png",
+      "raw_rect": [
+        569,
+        217,
+        36,
+        67
+      ],
+      "size": [
+        18,
+        34
+      ],
+      "anchor_px": [
+        9,
+        17
+      ],
+      "connect_dirs": [
+        "N",
+        "S"
+      ],
+      "stitch_rule": "E edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_10": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "transparent_overlay",
+      "row": 3,
+      "col": 10,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_10.png",
+      "raw_rect": [
+        617,
+        217,
+        54,
+        67
+      ],
+      "size": [
+        27,
+        34
+      ],
+      "anchor_px": [
+        13,
+        17
+      ],
+      "connect_dirs": [
+        "S",
+        "E"
+      ],
+      "stitch_rule": "NW outer corner",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_11": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "transparent_overlay",
+      "row": 3,
+      "col": 11,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_11.png",
+      "raw_rect": [
+        679,
+        217,
+        58,
+        67
+      ],
+      "size": [
+        29,
+        34
+      ],
+      "anchor_px": [
+        14,
+        17
+      ],
+      "connect_dirs": [
+        "S",
+        "E"
+      ],
+      "stitch_rule": "NW outer corner",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_12": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "transparent_overlay",
+      "row": 3,
+      "col": 12,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_12.png",
+      "raw_rect": [
+        747,
+        217,
+        53,
+        67
+      ],
+      "size": [
+        26,
+        34
+      ],
+      "anchor_px": [
+        13,
+        17
+      ],
+      "connect_dirs": [
+        "S",
+        "W"
+      ],
+      "stitch_rule": "NE outer corner",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_13": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "transparent_overlay",
+      "row": 3,
+      "col": 13,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_13.png",
+      "raw_rect": [
+        809,
+        217,
+        52,
+        67
+      ],
+      "size": [
+        26,
+        34
+      ],
+      "anchor_px": [
+        13,
+        17
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "stitch_rule": "45-deg diagonal",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_14": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "transparent_overlay",
+      "row": 3,
+      "col": 14,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_14.png",
+      "raw_rect": [
+        871,
+        217,
+        51,
+        67
+      ],
+      "size": [
+        25,
+        34
+      ],
+      "anchor_px": [
+        12,
+        17
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "stitch_rule": "45-deg diagonal",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_15": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "transparent_overlay",
+      "row": 3,
+      "col": 15,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_15.png",
+      "raw_rect": [
+        932,
+        217,
+        39,
+        41
+      ],
+      "size": [
+        20,
+        20
+      ],
+      "anchor_px": [
+        10,
+        10
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_16": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "transparent_overlay",
+      "row": 3,
+      "col": 16,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_16.png",
+      "raw_rect": [
+        932,
+        261,
+        39,
+        23
+      ],
+      "size": [
+        20,
+        11
+      ],
+      "anchor_px": [
+        10,
+        5
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_17": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "transparent_overlay",
+      "row": 3,
+      "col": 17,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_17.png",
+      "raw_rect": [
+        980,
+        217,
+        35,
+        40
+      ],
+      "size": [
+        18,
+        20
+      ],
+      "anchor_px": [
+        9,
+        10
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c3_scatter_stone_18": {
+      "category": "C3",
+      "ground_type": "scatter_stone",
+      "role": "transparent_overlay",
+      "row": 3,
+      "col": 18,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c3_scatter_stone_18.png",
+      "raw_rect": [
+        980,
+        262,
+        35,
+        22
+      ],
+      "size": [
+        18,
+        11
+      ],
+      "anchor_px": [
+        9,
+        5
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_01": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "full_tile32",
+      "row": 4,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_01.png",
+      "raw_rect": [
+        149,
+        301,
+        56,
+        68
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_02": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "full_tile32",
+      "row": 4,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_02.png",
+      "raw_rect": [
+        212,
+        301,
+        57,
+        68
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_03": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "full_tile32",
+      "row": 4,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_03.png",
+      "raw_rect": [
+        276,
+        301,
+        57,
+        68
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_04": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "full_tile32",
+      "row": 4,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_04.png",
+      "raw_rect": [
+        340,
+        301,
+        56,
+        68
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_05": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "full_tile32",
+      "row": 4,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_05.png",
+      "raw_rect": [
+        404,
+        301,
+        51,
+        68
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_06": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "transparent_overlay",
+      "row": 4,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_06.png",
+      "raw_rect": [
+        464,
+        301,
+        47,
+        30
+      ],
+      "size": [
+        24,
+        15
+      ],
+      "anchor_px": [
+        12,
+        7
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "stitch_rule": "N edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_07": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "transparent_overlay",
+      "row": 4,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_07.png",
+      "raw_rect": [
+        464,
+        342,
+        47,
+        28
+      ],
+      "size": [
+        24,
+        13
+      ],
+      "anchor_px": [
+        12,
+        6
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "stitch_rule": "S edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_08": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "transparent_overlay",
+      "row": 4,
+      "col": 8,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_08.png",
+      "raw_rect": [
+        523,
+        301,
+        32,
+        69
+      ],
+      "size": [
+        16,
+        34
+      ],
+      "anchor_px": [
+        8,
+        17
+      ],
+      "connect_dirs": [
+        "N",
+        "S"
+      ],
+      "stitch_rule": "W edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_09": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "transparent_overlay",
+      "row": 4,
+      "col": 9,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_09.png",
+      "raw_rect": [
+        570,
+        301,
+        35,
+        69
+      ],
+      "size": [
+        18,
+        34
+      ],
+      "anchor_px": [
+        9,
+        17
+      ],
+      "connect_dirs": [
+        "N",
+        "S"
+      ],
+      "stitch_rule": "E edge strip",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_10": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "transparent_overlay",
+      "row": 4,
+      "col": 10,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_10.png",
+      "raw_rect": [
+        617,
+        301,
+        54,
+        69
+      ],
+      "size": [
+        26,
+        34
+      ],
+      "anchor_px": [
+        13,
+        17
+      ],
+      "connect_dirs": [
+        "S",
+        "E"
+      ],
+      "stitch_rule": "NW outer corner",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_11": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "transparent_overlay",
+      "row": 4,
+      "col": 11,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_11.png",
+      "raw_rect": [
+        679,
+        301,
+        58,
+        69
+      ],
+      "size": [
+        29,
+        34
+      ],
+      "anchor_px": [
+        14,
+        17
+      ],
+      "connect_dirs": [
+        "S",
+        "E"
+      ],
+      "stitch_rule": "NW outer corner",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_12": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "transparent_overlay",
+      "row": 4,
+      "col": 12,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_12.png",
+      "raw_rect": [
+        747,
+        301,
+        53,
+        69
+      ],
+      "size": [
+        26,
+        34
+      ],
+      "anchor_px": [
+        13,
+        17
+      ],
+      "connect_dirs": [
+        "S",
+        "W"
+      ],
+      "stitch_rule": "NE outer corner",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_13": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "transparent_overlay",
+      "row": 4,
+      "col": 13,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_13.png",
+      "raw_rect": [
+        810,
+        301,
+        51,
+        69
+      ],
+      "size": [
+        26,
+        34
+      ],
+      "anchor_px": [
+        13,
+        17
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "stitch_rule": "45-deg diagonal",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_14": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "transparent_overlay",
+      "row": 4,
+      "col": 14,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_14.png",
+      "raw_rect": [
+        871,
+        301,
+        51,
+        69
+      ],
+      "size": [
+        26,
+        34
+      ],
+      "anchor_px": [
+        13,
+        17
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "stitch_rule": "45-deg diagonal",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_15": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "transparent_overlay",
+      "row": 4,
+      "col": 15,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_15.png",
+      "raw_rect": [
+        932,
+        301,
+        39,
+        41
+      ],
+      "size": [
+        20,
+        20
+      ],
+      "anchor_px": [
+        10,
+        10
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_16": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "transparent_overlay",
+      "row": 4,
+      "col": 16,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_16.png",
+      "raw_rect": [
+        932,
+        346,
+        39,
+        23
+      ],
+      "size": [
+        20,
+        12
+      ],
+      "anchor_px": [
+        10,
+        6
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_17": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "transparent_overlay",
+      "row": 4,
+      "col": 17,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_17.png",
+      "raw_rect": [
+        980,
+        301,
+        35,
+        41
+      ],
+      "size": [
+        18,
+        20
+      ],
+      "anchor_px": [
+        9,
+        10
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c4_mixed_ground_18": {
+      "category": "C4",
+      "ground_type": "mixed_ground",
+      "role": "transparent_overlay",
+      "row": 4,
+      "col": 18,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c4_mixed_ground_18.png",
+      "raw_rect": [
+        980,
+        346,
+        35,
+        23
+      ],
+      "size": [
+        18,
+        12
+      ],
+      "anchor_px": [
+        9,
+        6
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_01": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "full_tile32",
+      "row": 5,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_01.png",
+      "raw_rect": [
+        152,
+        387,
+        51,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_02": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "full_tile32",
+      "row": 5,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_02.png",
+      "raw_rect": [
+        210,
+        387,
+        52,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_03": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "full_tile32",
+      "row": 5,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_03.png",
+      "raw_rect": [
+        269,
+        387,
+        50,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_04": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "full_tile32",
+      "row": 5,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_04.png",
+      "raw_rect": [
+        326,
+        388,
+        53,
+        58
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "stitch_rule": "32x32 tile grid",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_05": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "transparent_overlay",
+      "row": 5,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_05.png",
+      "raw_rect": [
+        386,
+        388,
+        53,
+        58
+      ],
+      "size": [
+        26,
+        29
+      ],
+      "anchor_px": [
+        13,
+        14
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_06": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "transparent_overlay",
+      "row": 5,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_06.png",
+      "raw_rect": [
+        449,
+        388,
+        50,
+        58
+      ],
+      "size": [
+        25,
+        29
+      ],
+      "anchor_px": [
+        12,
+        14
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_07": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "transparent_overlay",
+      "row": 5,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_07.png",
+      "raw_rect": [
+        507,
+        388,
+        30,
+        58
+      ],
+      "size": [
+        15,
+        29
+      ],
+      "anchor_px": [
+        7,
+        14
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_08": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "transparent_overlay",
+      "row": 5,
+      "col": 8,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_08.png",
+      "raw_rect": [
+        551,
+        388,
+        31,
+        58
+      ],
+      "size": [
+        16,
+        29
+      ],
+      "anchor_px": [
+        8,
+        14
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_09": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "transparent_overlay",
+      "row": 5,
+      "col": 9,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_09.png",
+      "raw_rect": [
+        592,
+        388,
+        61,
+        58
+      ],
+      "size": [
+        30,
+        29
+      ],
+      "anchor_px": [
+        15,
+        14
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_10": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "transparent_overlay",
+      "row": 5,
+      "col": 10,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_10.png",
+      "raw_rect": [
+        660,
+        388,
+        68,
+        58
+      ],
+      "size": [
+        34,
+        29
+      ],
+      "anchor_px": [
+        17,
+        14
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_11": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "transparent_overlay",
+      "row": 5,
+      "col": 11,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_11.png",
+      "raw_rect": [
+        738,
+        388,
+        66,
+        58
+      ],
+      "size": [
+        33,
+        29
+      ],
+      "anchor_px": [
+        16,
+        14
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_12": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "transparent_overlay",
+      "row": 5,
+      "col": 12,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_12.png",
+      "raw_rect": [
+        813,
+        388,
+        47,
+        58
+      ],
+      "size": [
+        23,
+        29
+      ],
+      "anchor_px": [
+        11,
+        14
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_13": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "transparent_overlay",
+      "row": 5,
+      "col": 13,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_13.png",
+      "raw_rect": [
+        867,
+        388,
+        45,
+        58
+      ],
+      "size": [
+        22,
+        29
+      ],
+      "anchor_px": [
+        11,
+        14
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_14": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "transparent_overlay",
+      "row": 5,
+      "col": 14,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_14.png",
+      "raw_rect": [
+        919,
+        388,
+        43,
+        58
+      ],
+      "size": [
+        22,
+        29
+      ],
+      "anchor_px": [
+        11,
+        14
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c5_edge_corner_15": {
+      "category": "C5",
+      "ground_type": "edge_corner",
+      "role": "transparent_overlay",
+      "row": 5,
+      "col": 15,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c5_edge_corner_15.png",
+      "raw_rect": [
+        969,
+        388,
+        45,
+        58
+      ],
+      "size": [
+        22,
+        29
+      ],
+      "anchor_px": [
+        11,
+        14
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c6_irregular_patch_01": {
+      "category": "C6",
+      "ground_type": "irregular_patch",
+      "role": "transparent_overlay",
+      "row": 6,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c6_irregular_patch_01.png",
+      "raw_rect": [
+        149,
+        466,
+        106,
+        76
+      ],
+      "size": [
+        53,
+        38
+      ],
+      "anchor_px": [
+        26,
+        19
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c6_irregular_patch_02": {
+      "category": "C6",
+      "ground_type": "irregular_patch",
+      "role": "transparent_overlay",
+      "row": 6,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c6_irregular_patch_02.png",
+      "raw_rect": [
+        267,
+        463,
+        82,
+        79
+      ],
+      "size": [
+        41,
+        40
+      ],
+      "anchor_px": [
+        20,
+        20
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c6_irregular_patch_03": {
+      "category": "C6",
+      "ground_type": "irregular_patch",
+      "role": "transparent_overlay",
+      "row": 6,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c6_irregular_patch_03.png",
+      "raw_rect": [
+        361,
+        463,
+        82,
+        79
+      ],
+      "size": [
+        41,
+        39
+      ],
+      "anchor_px": [
+        20,
+        19
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c6_irregular_patch_04": {
+      "category": "C6",
+      "ground_type": "irregular_patch",
+      "role": "transparent_overlay",
+      "row": 6,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c6_irregular_patch_04.png",
+      "raw_rect": [
+        454,
+        463,
+        86,
+        77
+      ],
+      "size": [
+        43,
+        39
+      ],
+      "anchor_px": [
+        21,
+        19
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c6_irregular_patch_05": {
+      "category": "C6",
+      "ground_type": "irregular_patch",
+      "role": "transparent_overlay",
+      "row": 6,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c6_irregular_patch_05.png",
+      "raw_rect": [
+        551,
+        470,
+        104,
+        66
+      ],
+      "size": [
+        53,
+        33
+      ],
+      "anchor_px": [
+        26,
+        16
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c6_irregular_patch_06": {
+      "category": "C6",
+      "ground_type": "irregular_patch",
+      "role": "transparent_overlay",
+      "row": 6,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c6_irregular_patch_06.png",
+      "raw_rect": [
+        654,
+        464,
+        74,
+        78
+      ],
+      "size": [
+        38,
+        38
+      ],
+      "anchor_px": [
+        19,
+        19
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c6_irregular_patch_07": {
+      "category": "C6",
+      "ground_type": "irregular_patch",
+      "role": "transparent_overlay",
+      "row": 6,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c6_irregular_patch_07.png",
+      "raw_rect": [
+        733,
+        471,
+        93,
+        65
+      ],
+      "size": [
+        46,
+        32
+      ],
+      "anchor_px": [
+        23,
+        16
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c6_irregular_patch_08": {
+      "category": "C6",
+      "ground_type": "irregular_patch",
+      "role": "transparent_overlay",
+      "row": 6,
+      "col": 8,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c6_irregular_patch_08.png",
+      "raw_rect": [
+        835,
+        480,
+        71,
+        60
+      ],
+      "size": [
+        37,
+        31
+      ],
+      "anchor_px": [
+        18,
+        15
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c6_irregular_patch_09": {
+      "category": "C6",
+      "ground_type": "irregular_patch",
+      "role": "transparent_overlay",
+      "row": 6,
+      "col": 9,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c6_irregular_patch_09.png",
+      "raw_rect": [
+        845,
+        467,
+        28,
+        25
+      ],
+      "size": [
+        15,
+        13
+      ],
+      "anchor_px": [
+        7,
+        6
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c6_irregular_patch_10": {
+      "category": "C6",
+      "ground_type": "irregular_patch",
+      "role": "transparent_overlay",
+      "row": 6,
+      "col": 10,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c6_irregular_patch_10.png",
+      "raw_rect": [
+        903,
+        469,
+        112,
+        73
+      ],
+      "size": [
+        56,
+        36
+      ],
+      "anchor_px": [
+        28,
+        18
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_01": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_01.png",
+      "raw_rect": [
+        152,
+        560,
+        34,
+        24
+      ],
+      "size": [
+        17,
+        12
+      ],
+      "anchor_px": [
+        8,
+        6
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_02": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_02.png",
+      "raw_rect": [
+        151,
+        589,
+        52,
+        32
+      ],
+      "size": [
+        26,
+        16
+      ],
+      "anchor_px": [
+        13,
+        8
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_03": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_03.png",
+      "raw_rect": [
+        199,
+        557,
+        54,
+        32
+      ],
+      "size": [
+        27,
+        16
+      ],
+      "anchor_px": [
+        13,
+        8
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_04": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_04.png",
+      "raw_rect": [
+        215,
+        596,
+        50,
+        25
+      ],
+      "size": [
+        24,
+        12
+      ],
+      "anchor_px": [
+        12,
+        6
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_05": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_05.png",
+      "raw_rect": [
+        266,
+        557,
+        53,
+        37
+      ],
+      "size": [
+        26,
+        18
+      ],
+      "anchor_px": [
+        13,
+        9
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_06": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_06.png",
+      "raw_rect": [
+        280,
+        598,
+        39,
+        23
+      ],
+      "size": [
+        20,
+        11
+      ],
+      "anchor_px": [
+        10,
+        5
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_07": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_07.png",
+      "raw_rect": [
+        332,
+        562,
+        39,
+        26
+      ],
+      "size": [
+        19,
+        13
+      ],
+      "anchor_px": [
+        9,
+        6
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_08": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 8,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_08.png",
+      "raw_rect": [
+        333,
+        600,
+        41,
+        21
+      ],
+      "size": [
+        20,
+        11
+      ],
+      "anchor_px": [
+        10,
+        5
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_09": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 9,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_09.png",
+      "raw_rect": [
+        385,
+        566,
+        43,
+        49
+      ],
+      "size": [
+        21,
+        24
+      ],
+      "anchor_px": [
+        10,
+        12
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_10": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 10,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_10.png",
+      "raw_rect": [
+        438,
+        557,
+        43,
+        62
+      ],
+      "size": [
+        21,
+        31
+      ],
+      "anchor_px": [
+        10,
+        15
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_11": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 11,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_11.png",
+      "raw_rect": [
+        493,
+        559,
+        48,
+        58
+      ],
+      "size": [
+        24,
+        29
+      ],
+      "anchor_px": [
+        12,
+        14
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_12": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 12,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_12.png",
+      "raw_rect": [
+        548,
+        557,
+        58,
+        63
+      ],
+      "size": [
+        27,
+        32
+      ],
+      "anchor_px": [
+        13,
+        16
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_13": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 13,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_13.png",
+      "raw_rect": [
+        615,
+        566,
+        46,
+        50
+      ],
+      "size": [
+        22,
+        24
+      ],
+      "anchor_px": [
+        11,
+        12
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_14": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 14,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_14.png",
+      "raw_rect": [
+        673,
+        567,
+        62,
+        40
+      ],
+      "size": [
+        31,
+        21
+      ],
+      "anchor_px": [
+        15,
+        10
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_15": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 15,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_15.png",
+      "raw_rect": [
+        748,
+        560,
+        33,
+        30
+      ],
+      "size": [
+        16,
+        15
+      ],
+      "anchor_px": [
+        8,
+        7
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_16": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 16,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_16.png",
+      "raw_rect": [
+        791,
+        569,
+        51,
+        49
+      ],
+      "size": [
+        26,
+        24
+      ],
+      "anchor_px": [
+        13,
+        12
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_17": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 17,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_17.png",
+      "raw_rect": [
+        890,
+        558,
+        123,
+        63
+      ],
+      "size": [
+        63,
+        30
+      ],
+      "anchor_px": [
+        31,
+        15
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    },
+    "c7_ground_detail_18": {
+      "category": "C7",
+      "ground_type": "ground_detail",
+      "role": "transparent_overlay",
+      "row": 7,
+      "col": 18,
+      "res_path": "res://assets/art_test/batch5_6/ground_transitions/c7_ground_detail_18.png",
+      "raw_rect": [
+        984,
+        604,
+        30,
+        16
+      ],
+      "size": [
+        15,
+        9
+      ],
+      "anchor_px": [
+        7,
+        4
+      ],
+      "connect_dirs": [],
+      "stitch_rule": "free-position overlay on ground",
+      "collision": "none (walkable ground)"
+    }
+  }
+}

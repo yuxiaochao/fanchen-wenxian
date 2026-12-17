@@ -1,0 +1,2 @@
+古树广场C1/C6/C7穿越测试: start=(180,1120) end=(417, 1120) zero_false_collision=true
+桥头C6道路+石桥穿越测试: end=(1247, 1611) zero_false_collision=true
