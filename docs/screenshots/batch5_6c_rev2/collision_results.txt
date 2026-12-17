@@ -1,0 +1,4 @@
+古树广场三层地表穿行: end=(1217, 236) zero_false_collision=true
+林间连续泥土路穿行: end=(418, 776) zero_false_collision=true
+桥南西岸Rev2.1样条阻挡: end=(1738, 894) blocked=true
+桥头石板路+石桥西->东过桥: end=(2017, 806) pass=true
