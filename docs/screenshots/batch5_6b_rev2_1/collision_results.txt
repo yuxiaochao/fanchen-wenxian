@@ -1,0 +1,3 @@
+西岸样条碰撞阻挡: end=(379, 372) blocked=true
+西->东真实物理过桥: apex=(494, 254) end=(585, 283) pass=true
+东->西真实物理过桥: end=(408, 285) pass=true
