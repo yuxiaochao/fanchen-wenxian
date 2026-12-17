@@ -90,6 +90,7 @@ func save_game(slot: int = 1) -> Dictionary:
 			"opened_chests": GameState.opened_chests.duplicate(true),
 			"harvested_nodes": GameState.harvested_nodes.duplicate(true),
 			"world_flags": GameState.world_flags.duplicate(true),
+			"map_layout_versions": GameState.map_layout_versions.duplicate(true),
 			"cave_pillar_progress": GameState.cave_pillar_progress,
 			"npc_affinities": GameState.npc_affinities.duplicate(true),
 			"shop_states": GameState.shop_states.duplicate(true),
@@ -177,6 +178,7 @@ func load_game(slot: int = 1) -> Dictionary:
 	GameState.opened_chests = w.get("opened_chests", {}).duplicate(true)
 	GameState.harvested_nodes = w.get("harvested_nodes", {}).duplicate(true)
 	GameState.world_flags = w.get("world_flags", {}).duplicate(true)
+	GameState.map_layout_versions = w.get("map_layout_versions", {}).duplicate(true)
 	GameState.cave_pillar_progress = int(w.get("cave_pillar_progress", 0))
 	GameState.npc_affinities = w.get("npc_affinities", {}).duplicate(true)
 	GameState.shop_states = w.get("shop_states", {}).duplicate(true)
@@ -194,6 +196,7 @@ func load_game(slot: int = 1) -> Dictionary:
 	GameState.mp = clampi(int(p.get("mp", GameState.get_max_mp())), 0, GameState.get_max_mp())
 	GameState.shield_hp = maxi(0, int(p.get("shield_hp", 0)))
 
+	GameState.pending_save_load = true
 	EventBus.game_loaded.emit(slot)
 	EventBus.player_stats_changed.emit()
 	EventBus.map_change_requested.emit(GameState.current_map_id, GameState.player_pos)

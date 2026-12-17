@@ -57,6 +57,8 @@ var nearby_station: String = "" # "", "alchemy_furnace", "forging_anvil"
 var opened_chests: Dictionary = {}
 var harvested_nodes: Dictionary = {}   # node_id -> respawn_day
 var world_flags: Dictionary = {}       # "cave_puzzle_solved": true, "sect_member": true ...
+var map_layout_versions: Dictionary = {} # map_id -> "rev3" 等布局版本号（防止旧档重复迁移）
+var pending_save_load: bool = false    # 标记下一次 map_change_requested 来自读档
 var cave_pillar_progress: int = 0      # 五行石碑解谜进度 0..5
 var npc_affinities: Dictionary = {}
 var shop_states: Dictionary = {}       # shop_id -> {last_refresh_day, stock:{item_id:count}, trade_volume:{item_id:net_bought}}
@@ -129,13 +131,15 @@ func start_new_game(p_name: String = "韩立凡", diff: String = "standard") -> 
 	equipment_affixes = {"weapon": {}, "defense_artifact": {}}
 
 	current_map_id = "qingshi_village"
-	player_pos = Vector2(240, 340)
+	player_pos = Vector2(704, 520) if WorldMapBuilder.default_qingshi_version == "rev3" else Vector2(240, 340)
 	current_tile_qi_bonus = 0.0
 	nearby_station = ""
 
 	opened_chests.clear()
 	harvested_nodes.clear()
 	world_flags.clear()
+	map_layout_versions = {"qingshi_village": WorldMapBuilder.default_qingshi_version}
+	pending_save_load = false
 	cave_pillar_progress = 0
 	craft_pity_bonus = {"alchemy": 0.0, "forging": 0.0, "talisman": 0.0}
 

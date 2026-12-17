@@ -14,9 +14,12 @@ var name_label: Label
 var quest_marker: Label
 
 
-func setup(p_npc_id: String) -> void:
+func setup(p_npc_id: String, pos_override: Dictionary = {}) -> void:
 	npc_id = p_npc_id
 	cfg = DataManager.get_npc(npc_id).duplicate(true)
+	for k in ["spawn_pos", "work_pos", "patrol_pos"]:
+		if pos_override.has(k):
+			cfg[k] = pos_override[k]
 	var sp: Array = cfg.get("spawn_pos", [300, 300])
 	global_position = Vector2(float(sp[0]), float(sp[1]))
 	_target_pos = global_position

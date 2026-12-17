@@ -2,8 +2,13 @@ class_name WorldMapBuilder
 extends Node2D
 ## 青云凡域七大无缝连通像素地图构建器（自然弯曲道路/溪流自动边缘过渡、青石村精雕景观、景物Y排序遮挡与动态环境光影）
 
+static var default_qingshi_version: String = "rev3"
+
 var current_map_id: String = ""
 var map_size: Vector2 = Vector2(1280, 800)
+var qingshi_map_version: String = "rev3"
+var last_migration_info: Dictionary = {}
+var _rev3_layer: QingshiRev3MapLayer = null
 
 var ground_layer: Node2D
 var water_anim_layer: Node2D
@@ -21,6 +26,15 @@ var _textures: Dictionary = {}
 
 
 func _ready() -> void:
+	qingshi_map_version = default_qingshi_version
+	for arg in OS.get_cmdline_user_args():
+		if arg == "--qingshi-version=rev2":
+			qingshi_map_version = "rev2"
+			default_qingshi_version = "rev2"
+		elif arg == "--qingshi-version=rev3":
+			qingshi_map_version = "rev3"
+			default_qingshi_version = "rev3"
+
 	ground_layer = Node2D.new()
 	ground_layer.name = "GroundLayer"
 	add_child(ground_layer)
@@ -54,16 +68,26 @@ func _get_tex(path: String) -> Texture2D:
 	return _textures[path]
 
 
+func set_qingshi_map_version(ver: String) -> void:
+	qingshi_map_version = "rev2" if ver == "rev2" else "rev3"
+	default_qingshi_version = qingshi_map_version
+
+
 func load_map(map_id: String, player: PlayerController, spawn_pos: Vector2) -> void:
 	var cfg := DataManager.get_map(map_id)
 	if cfg.is_empty():
 		push_error("未知地图 ID: " + map_id)
 		return
 
+	var prev_map_id: String = current_map_id
+	var from_save: bool = GameState.pending_save_load
+	GameState.pending_save_load = false
+
 	current_map_id = map_id
 	GameState.current_map_id = map_id
+	var use_rev3: bool = (map_id == "qingshi_village" and qingshi_map_version == "rev3")
 	var sz: Array = cfg.get("size", [1280, 800])
-	map_size = Vector2(float(sz[0]), float(sz[1]))
+	map_size = QingshiRev3MapLayer.MAP_SIZE if use_rev3 else Vector2(float(sz[0]), float(sz[1]))
 
 	if player.get_parent() == ysort_layer:
 		ysort_layer.remove_child(player)
@@ -75,22 +99,40 @@ func load_map(map_id: String, player: PlayerController, spawn_pos: Vector2) -> v
 		ch.queue_free()
 
 	_inner_barrier_node = null
+	_rev3_layer = null
 	_trap_entries.clear()
 	_water_sprites.clear()
 	_trap_clock = 0.0
+	last_migration_info = {}
 
 	var smoke_pts: Array[Vector2] = []
 	var lantern_pts: Array[Vector2] = []
 	var spirit_pts: Array[Vector2] = []
+	var final_spawn: Vector2 = spawn_pos
 
-	_build_organic_terrain_and_borders(cfg)
-	_build_scenery_trees(cfg)
-	_build_buildings(cfg, smoke_pts, lantern_pts, spirit_pts)
-	_build_portals(cfg, spirit_pts)
-	_build_gather_nodes(cfg)
-	_build_chests(cfg)
-	_build_npcs(map_id)
-	_build_enemies(cfg)
+	if use_rev3:
+		_rev3_layer = QingshiRev3MapLayer.new()
+		_rev3_layer.build_into(ground_layer, ysort_layer, smoke_pts, lantern_pts, spirit_pts)
+		var rev3_ent: Dictionary = QingshiRev3MapLayer.get_rev3_entity_layout()
+		var rev3_cfg: Dictionary = cfg.duplicate(true)
+		rev3_cfg["portals"] = rev3_ent["portals"]
+		rev3_cfg["gather_nodes"] = rev3_ent["gather_nodes"]
+		rev3_cfg["chests"] = rev3_ent["chests"]
+		_build_portals(rev3_cfg, spirit_pts)
+		_build_gather_nodes(rev3_cfg)
+		_build_chests(rev3_cfg)
+		_build_rev3_interactive_props(rev3_ent["interactive_props"])
+		_build_npcs(map_id, rev3_ent["npcs"])
+		final_spawn = _resolve_rev3_spawn(spawn_pos, from_save, prev_map_id, rev3_ent["return_portal_remap"])
+	else:
+		_build_organic_terrain_and_borders(cfg)
+		_build_scenery_trees(cfg)
+		_build_buildings(cfg, smoke_pts, lantern_pts, spirit_pts)
+		_build_portals(cfg, spirit_pts)
+		_build_gather_nodes(cfg)
+		_build_chests(cfg)
+		_build_npcs(map_id)
+		_build_enemies(cfg)
 
 	if map_id == "ancient_cave":
 		_build_ancient_cave_mechanisms(cfg, spirit_pts)
@@ -98,8 +140,8 @@ func load_map(map_id: String, player: PlayerController, spawn_pos: Vector2) -> v
 	ambient_effects.configure(map_size, smoke_pts, lantern_pts, spirit_pts, map_id == "ancient_cave")
 
 	ysort_layer.add_child(player)
-	player.global_position = spawn_pos
-	GameState.player_pos = spawn_pos
+	player.global_position = final_spawn
+	GameState.player_pos = final_spawn
 	player.set_camera_limits(map_size)
 
 	_update_ambient_lighting()
@@ -113,6 +155,8 @@ func load_map(map_id: String, player: PlayerController, spawn_pos: Vector2) -> v
 
 
 func _process(delta: float) -> void:
+	if _rev3_layer != null:
+		_rev3_layer.tick_water(delta)
 	# 流动溪水水波帧动画
 	if not _water_sprites.is_empty():
 		_water_anim_clock += delta * 3.5
@@ -586,8 +630,8 @@ func _build_gather_nodes(cfg: Dictionary) -> void:
 		var pos := Vector2(float(g["pos"][0]), float(g["pos"][1]))
 		var spr_name: String = g.get("sprite", "mortal_herb_node")
 
-		var holder: Node2D = null
-		holder = _create_callback_interactable(
+		var holder_ref: Array = [null]
+		var holder := _create_callback_interactable(
 			pos,
 			"按 E 采集【%s】" % item_name,
 			func():
@@ -595,8 +639,10 @@ func _build_gather_nodes(cfg: Dictionary) -> void:
 					AudioManager.play_sfx("pickup")
 					GameState.harvested_nodes[nid] = TimeManager.total_days + int(g.get("respawn_days", 2))
 					EventBus.spawn_float_text(pos + Vector2(0, -16), "+1 %s" % item_name, Color(0.62, 0.92, 0.72))
-					holder.queue_free()
+					if is_instance_valid(holder_ref[0]):
+						holder_ref[0].queue_free()
 		)
+		holder_ref[0] = holder
 		var spr := Sprite2D.new()
 		spr.texture = _get_tex("res://assets/environments/%s.png" % spr_name)
 		spr.position = Vector2(0, -8)
@@ -617,8 +663,8 @@ func _spawn_chest_node(ch: Dictionary) -> Node2D:
 	spr.texture = _get_tex("res://assets/environments/chest_open.png" if already_open else "res://assets/environments/chest_closed.png")
 	spr.position = Vector2(0, -6)
 
-	var holder: Node2D = null
-	holder = _create_callback_interactable(
+	var holder_ref: Array = [null]
+	var holder := _create_callback_interactable(
 		pos,
 		"宝箱已开启" if already_open else "按 E 开启古旧宝箱",
 		func():
@@ -627,7 +673,8 @@ func _spawn_chest_node(ch: Dictionary) -> Node2D:
 				return
 			GameState.opened_chests[cid] = true
 			spr.texture = _get_tex("res://assets/environments/chest_open.png")
-			holder.set_meta("prompt", "宝箱已开启")
+			if is_instance_valid(holder_ref[0]):
+				holder_ref[0].set_meta("prompt", "宝箱已开启")
 			var got_list: Array[String] = []
 			for it in ch.get("items", []):
 				InventorySystem.add_item(it["item_id"], int(it["count"]))
@@ -635,18 +682,60 @@ func _spawn_chest_node(ch: Dictionary) -> Node2D:
 			AudioManager.play_sfx("pickup")
 			EventBus.push_notify("开启宝箱获得：%s" % "、".join(got_list), "good")
 	)
+	holder_ref[0] = holder
 	holder.add_child(spr)
 	ysort_layer.add_child(holder)
 	return holder
 
 
-func _build_npcs(map_id: String) -> void:
+func _build_rev3_interactive_props(props_list: Array) -> void:
+	for p in props_list:
+		var b_copy: Dictionary = {"type": str(p["type"])}
+		var inter := _create_callback_interactable(
+			p["pos"],
+			str(p["prompt"]),
+			func(): _on_building_interacted(b_copy)
+		)
+		ysort_layer.add_child(inter)
+
+
+func _resolve_rev3_spawn(raw_pos: Vector2, from_save: bool, prev_map_id: String, remap_list: Array) -> Vector2:
+	# 1. 跨图回程传送口自动映射到 Rev3 对应村口
+	if not from_save and prev_map_id != "" and prev_map_id != "qingshi_village":
+		for rm in remap_list:
+			if raw_pos.distance_to(rm["old_pos"]) <= 12.0:
+				last_migration_info = {"mode": "return_portal_remap", "raw_pos": raw_pos, "final_pos": rm["rev3_pos"], "migrated": true}
+				return rm["rev3_pos"]
+		return raw_pos
+
+	# 2. 读档旧坐标一次性安全迁移：合法无障碍坐标尽量保留，仅在落入障碍/越界时移至最近安全点；同档二次读取绝不重复迁移
+	if from_save:
+		var layout_ver: String = str(GameState.map_layout_versions.get("qingshi_village", ""))
+		if layout_ver == "rev3":
+			last_migration_info = {"mode": "already_rev3_skip", "raw_pos": raw_pos, "final_pos": raw_pos, "migrated": false}
+			return raw_pos
+		var blocked: bool = _rev3_layer.is_position_blocked(raw_pos, 9.5)
+		var safe_pos: Vector2 = _rev3_layer.find_nearest_safe_position(raw_pos, 9.5) if blocked else raw_pos
+		GameState.map_layout_versions["qingshi_village"] = "rev3"
+		last_migration_info = {
+			"mode": "old_save_migrated_safe" if blocked else "old_save_kept_valid",
+			"raw_pos": raw_pos,
+			"final_pos": safe_pos,
+			"was_blocked": blocked,
+			"migrated": blocked
+		}
+		return safe_pos
+
+	return raw_pos
+
+
+func _build_npcs(map_id: String, overrides: Dictionary = {}) -> void:
 	for nid in DataManager.npcs.keys():
 		var ncfg: Dictionary = DataManager.npcs[nid]
 		if ncfg.get("home_map", "") == map_id:
 			var actor := NPCActor.new()
 			ysort_layer.add_child(actor)
-			actor.setup(nid)
+			actor.setup(nid, overrides.get(nid, {}))
 
 
 func _build_enemies(cfg: Dictionary) -> void:

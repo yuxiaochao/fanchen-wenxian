@@ -1,0 +1,31 @@
+[PASS] 1A_FORMAL_ENTRY_REV3 | map=qingshi_village ver=rev3 size=(1600, 1024) pos=(704, 520) load=304.92ms
+[PASS] 1B_FALLBACK_TO_REV2 | ver=rev2 size=(1280, 800) pos=(240, 340) load=444.11ms
+PERF_REV2: load_ms=444.11 walk_fps=99.3 avg_frame_ms=10.07 nodes=741 peak_mem_mb=110.6
+PERF_REV3: load_ms=304.92 walk_fps=146.4 avg_frame_ms=6.83 nodes=2676 peak_mem_mb=110.6
+[PASS] 2A_OLD_SAVE_VALID_POS_KEPT | raw=(500,540) final=(500, 540) mode=old_save_kept_valid
+[PASS] 2B_OLD_SAVE_BLOCKED_BUILDING_MIGRATED | raw=(958,460) safe=(958, 492) mode=old_save_migrated_safe
+[PASS] 2C_OLD_SAVE_BLOCKED_WATER_MIGRATED | raw=(1072,720) safe=(1140, 720) mode=old_save_migrated_safe
+[PASS] 2D_SAME_SAVE_DOUBLE_LOAD_NO_REMIGRATION | read1=(958, 492)(already_rev3_skip) read2=(958, 492)(already_rev3_skip)
+[PASS] 3A_NPC_INTERACT_elder_chen | npc_pos=(839, 396) player_pos=(832, 402) dialogue_fired=true
+[PASS] 3A_NPC_INTERACT_villager_ahu | npc_pos=(1321, 593) player_pos=(1301, 592) dialogue_fired=true
+[PASS] 3A_NPC_INTERACT_taoist_xuanchen | npc_pos=(1367, 231) player_pos=(1372, 275) dialogue_fired=true
+[PASS] 3B_GATHER_qs_herb_1 | reached=true triggered=true item=zhixue_herb(0->1)
+[PASS] 3B_GATHER_qs_herb_2 | reached=true triggered=true item=zhixue_herb(1->2)
+[PASS] 3B_GATHER_qs_herb_3 | reached=true triggered=true item=qingxin_grass(0->1)
+[PASS] 3B_GATHER_qs_herb_4 | reached=true triggered=true item=ninglu_herb(0->1)
+[PASS] 3C_CHEST_chest_qs_shrine | reached=true triggered=true stone_chipped=0->6 qingxin=1->3
+[PASS] 3D_INTERACT_VILLAGE_WELL | hp=50->70
+[PASS] 3E_DOOR_PlayerHouse | end=(262, 324)
+[PASS] 3E_DOOR_GeneralStore | end=(255, 511)
+[PASS] 3E_DOOR_MedicalHall | end=(498, 375)
+[PASS] 3E_DOOR_ElderHouse | end=(846, 352)
+[PASS] 3E_DOOR_Blacksmith | end=(600, 736)
+[PASS] 3E_DOOR_Watermill | end=(930, 504)
+[PASS] 3E_DOOR_VillagerHouseAhu | end=(1341, 551)
+[PASS] 3E_DOOR_AncientShrine | end=(1370, 229)
+[PASS] 3F_PORTAL_WEST_LINCHUAN_ROUNDTRIP | go=true back=true land=(68, 546)
+[PASS] 3F_PORTAL_EAST_LUOXIA_ROUNDTRIP | go=true back=true land=(1520, 576)
+[PASS] 3G_REGRESSION_BRIDGE_BIDIR | w2e=true e2w=true
+[PASS] 3G_REGRESSION_FARM_EAST_GATE_AND_FENCES | upper_x=368.5 lower_x=368.5 gate=true
+[PASS] 3G_REGRESSION_SHRINE_STAIRS | up=true dn=true diagB=true diagT=true
+SUMMARY: PASSED=28 FAILED=0

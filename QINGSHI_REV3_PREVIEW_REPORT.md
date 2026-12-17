@@ -24,8 +24,8 @@ Godot_v4.3-stable_win64_console.exe --path . --audio-driver Dummy --resolution 1
 # 1600x1024 整图 + 七区 2x 实机截图 + 18 项真实物理测试
 Godot_v4.3-stable_win64_console.exe --path . --audio-driver Dummy --resolution 1280x720 res://scenes/tests/qingshi_rev3_preview.tscn -- --capture-rev3
 
-# 正常速度连续试玩录像（西村口 -> 广场 -> 水磨坊前坪 -> 回桥引道 -> 过桥 -> 古祠）
-Godot_v4.3-stable_win64_console.exe --path . --audio-driver Dummy --resolution 1280x720 res://scenes/tests/qingshi_rev3_preview.tscn -- --record-walkthrough --video-dir <temp_dir>
+# 1:1 实际游戏时间连续试玩录像与真实 PlayerController 补测（西村口 -> 广场 -> 水磨坊前坪 -> 回桥引道 -> 过桥 -> 古祠）
+Godot_v4.3-stable_win64_console.exe --path . --audio-driver Dummy --resolution 1280x720 res://scenes/tests/qingshi_rev3_preview.tscn -- --supplement-verify --video-dir <temp_dir>
 ```
 
 ---
@@ -104,8 +104,11 @@ Godot_v4.3-stable_win64_console.exe --path . --audio-driver Dummy --resolution 1
 - `08_zone_east_bamboo_ahu_2x.png` — 区域 7：东岸竹林群落、阿虎民居与 R6 林中空地（2×）
 - `09_comparison_rev2_vs_rev3.png` — 同视角前后对比：Stage C CP1 Rev2 (7.5/10) vs Rev3 Preview
 
-### C. 连续正常速度真实试玩录像（零跳剪、零传送）
-- `10_walkthrough_west_to_shrine.mp4` — **8.25 秒（99 帧 @ 12 FPS，1280×720，6.05 MB）**：林凡以真实 `move_and_slide()`（`132 px/s`）从西村口 `(44, 548)` 连续穿过牌坊、商街、古树广场、水磨坊前坪 `(932, 496)`、折返桥引道、跨过分层石桥、沿东岸 R7 登上古祠石阶并最终抵达后山古祠前庭 `(1372, 224)`。
+### C. 连续实际游戏时间真实试玩录像（零加速、零跳剪、零传送）
+- `10_walkthrough_west_to_shrine.mp4`（1280×720，9.11 MB，由 `--supplement-verify` 挂载项目真实 `PlayerController` + 真实 `InputMap` 录制）：
+  - **游戏内实际耗时**：`13.45s`（`807` 个 60 Hz 物理步）
+  - **输出视频时长**：`201` 帧 / `15.0 FPS` = **`13.40s`**（每 4 物理步采集 1 帧，严格 1:1 实际时间）
+  - **完整路线**：西村口 `(44, 548)` → 牌坊 → 商街 → 古树广场 → 水磨坊前坪 `(930, 501)` → 回桥引道 → 跨过分层石桥 → 东岸 R7 → 登上古祠石阶 → 后山古祠前庭 `(1371, 225)`（27/27 途经点全达，详见 `walkthrough_realtime_log.txt`）。
 
 ---
 
