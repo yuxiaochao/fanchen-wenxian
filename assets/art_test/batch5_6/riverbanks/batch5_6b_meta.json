@@ -1,0 +1,2397 @@
+{
+  "batch": "Batch-5.6B Natural Riverbanks",
+  "raw": "res://assets/raw/chatgpt_batch5_6b_riverbanks.png",
+  "raw_note": "Source uploaded as 1024x682 JPG on dark background (#070705 + warm halo), archived losslessly as PNG",
+  "tile_base_px": 32,
+  "scale_freeform": 0.5,
+  "resample": "NEAREST",
+  "color_harmonization": "water aligned toward Rev2 teal [26,97,97], grass toward Rev2 [97,116,52]",
+  "directional_audit": {
+    "straight_banks_present": [
+      "N (grass top, water bottom) x6"
+    ],
+    "straight_banks_missing": [
+      "S (grass bottom, water top)",
+      "W (grass left, water right)",
+      "E (grass right, water left)"
+    ],
+    "diag45_present": [
+      "NW '/' (grass top-left, water bottom-right) x11"
+    ],
+    "diag45_derivable_by_flip_h": [
+      "NE '\\' (grass top-right, water bottom-left)"
+    ],
+    "diag45_missing": [
+      "SW '\\' (grass bottom-left, water top-right)",
+      "SE '/' (grass bottom-right, water top-left)"
+    ],
+    "corners_present": [
+      "NW outer (5-1,5-3,5-5,5-7)",
+      "NE outer (5-2,5-4,5-8,5-9)",
+      "SW inner (5-6)",
+      "SE inner (5-10)"
+    ],
+    "arcs_present": [
+      "Concave (Row 3 x7)",
+      "Convex (Row 4 x7)"
+    ]
+  },
+  "items": {
+    "straight_n_01": {
+      "category": "straight",
+      "row": 1,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/straight_n_01.png",
+      "raw_rect": [
+        92,
+        38,
+        127,
+        58
+      ],
+      "size": [
+        63,
+        25
+      ],
+      "anchor_px": [
+        31,
+        21
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": 61,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -31,
+        -17,
+        63,
+        15
+      ]
+    },
+    "straight_n_02": {
+      "category": "straight",
+      "row": 1,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/straight_n_02.png",
+      "raw_rect": [
+        236,
+        38,
+        139,
+        58
+      ],
+      "size": [
+        70,
+        25
+      ],
+      "anchor_px": [
+        35,
+        21
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": 68,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -35,
+        -17,
+        70,
+        15
+      ]
+    },
+    "straight_n_03": {
+      "category": "straight",
+      "row": 1,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/straight_n_03.png",
+      "raw_rect": [
+        392,
+        38,
+        145,
+        58
+      ],
+      "size": [
+        72,
+        30
+      ],
+      "anchor_px": [
+        36,
+        26
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": 70,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -36,
+        -22,
+        72,
+        20
+      ]
+    },
+    "straight_n_04": {
+      "category": "straight",
+      "row": 1,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/straight_n_04.png",
+      "raw_rect": [
+        554,
+        38,
+        131,
+        58
+      ],
+      "size": [
+        66,
+        29
+      ],
+      "anchor_px": [
+        33,
+        25
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": 64,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -33,
+        -21,
+        66,
+        19
+      ]
+    },
+    "straight_n_05": {
+      "category": "straight",
+      "row": 1,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/straight_n_05.png",
+      "raw_rect": [
+        702,
+        38,
+        122,
+        58
+      ],
+      "size": [
+        61,
+        29
+      ],
+      "anchor_px": [
+        30,
+        25
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": 59,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -30,
+        -21,
+        61,
+        19
+      ]
+    },
+    "straight_n_06": {
+      "category": "straight",
+      "row": 1,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/straight_n_06.png",
+      "raw_rect": [
+        841,
+        38,
+        172,
+        58
+      ],
+      "size": [
+        86,
+        30
+      ],
+      "anchor_px": [
+        43,
+        26
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": 84,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -43,
+        -22,
+        86,
+        20
+      ]
+    },
+    "diag45_nw_01": {
+      "category": "diag45",
+      "row": 2,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/diag45_nw_01.png",
+      "raw_rect": [
+        93,
+        108,
+        65,
+        59
+      ],
+      "size": [
+        32,
+        30
+      ],
+      "anchor_px": [
+        16,
+        26
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "repeat_step_x_px": 24,
+      "repeat_step_y_px": 24,
+      "collision_rect": [
+        -12,
+        -15,
+        24,
+        15
+      ]
+    },
+    "diag45_nw_02": {
+      "category": "diag45",
+      "row": 2,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/diag45_nw_02.png",
+      "raw_rect": [
+        175,
+        108,
+        64,
+        59
+      ],
+      "size": [
+        32,
+        30
+      ],
+      "anchor_px": [
+        16,
+        26
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "repeat_step_x_px": 24,
+      "repeat_step_y_px": 24,
+      "collision_rect": [
+        -12,
+        -15,
+        24,
+        15
+      ]
+    },
+    "diag45_nw_03": {
+      "category": "diag45",
+      "row": 2,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/diag45_nw_03.png",
+      "raw_rect": [
+        252,
+        108,
+        68,
+        59
+      ],
+      "size": [
+        34,
+        30
+      ],
+      "anchor_px": [
+        17,
+        26
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "repeat_step_x_px": 24,
+      "repeat_step_y_px": 24,
+      "collision_rect": [
+        -13,
+        -15,
+        26,
+        15
+      ]
+    },
+    "diag45_nw_04": {
+      "category": "diag45",
+      "row": 2,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/diag45_nw_04.png",
+      "raw_rect": [
+        337,
+        108,
+        69,
+        59
+      ],
+      "size": [
+        34,
+        29
+      ],
+      "anchor_px": [
+        17,
+        25
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "repeat_step_x_px": 24,
+      "repeat_step_y_px": 24,
+      "collision_rect": [
+        -13,
+        -14,
+        26,
+        14
+      ]
+    },
+    "diag45_nw_05": {
+      "category": "diag45",
+      "row": 2,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/diag45_nw_05.png",
+      "raw_rect": [
+        423,
+        108,
+        66,
+        59
+      ],
+      "size": [
+        33,
+        29
+      ],
+      "anchor_px": [
+        16,
+        25
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "repeat_step_x_px": 24,
+      "repeat_step_y_px": 24,
+      "collision_rect": [
+        -12,
+        -14,
+        25,
+        14
+      ]
+    },
+    "diag45_nw_06": {
+      "category": "diag45",
+      "row": 2,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/diag45_nw_06.png",
+      "raw_rect": [
+        506,
+        108,
+        73,
+        59
+      ],
+      "size": [
+        36,
+        27
+      ],
+      "anchor_px": [
+        18,
+        23
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "repeat_step_x_px": 24,
+      "repeat_step_y_px": 24,
+      "collision_rect": [
+        -14,
+        -13,
+        28,
+        13
+      ]
+    },
+    "diag45_nw_07": {
+      "category": "diag45",
+      "row": 2,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/diag45_nw_07.png",
+      "raw_rect": [
+        596,
+        108,
+        61,
+        59
+      ],
+      "size": [
+        31,
+        29
+      ],
+      "anchor_px": [
+        15,
+        25
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "repeat_step_x_px": 24,
+      "repeat_step_y_px": 24,
+      "collision_rect": [
+        -11,
+        -14,
+        23,
+        14
+      ]
+    },
+    "diag45_nw_08": {
+      "category": "diag45",
+      "row": 2,
+      "col": 8,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/diag45_nw_08.png",
+      "raw_rect": [
+        676,
+        108,
+        57,
+        59
+      ],
+      "size": [
+        28,
+        29
+      ],
+      "anchor_px": [
+        14,
+        25
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "repeat_step_x_px": 24,
+      "repeat_step_y_px": 24,
+      "collision_rect": [
+        -10,
+        -14,
+        20,
+        14
+      ]
+    },
+    "diag45_nw_09": {
+      "category": "diag45",
+      "row": 2,
+      "col": 9,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/diag45_nw_09.png",
+      "raw_rect": [
+        750,
+        108,
+        88,
+        59
+      ],
+      "size": [
+        44,
+        30
+      ],
+      "anchor_px": [
+        22,
+        26
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "repeat_step_x_px": 24,
+      "repeat_step_y_px": 24,
+      "collision_rect": [
+        -18,
+        -15,
+        36,
+        15
+      ]
+    },
+    "diag45_nw_10": {
+      "category": "diag45",
+      "row": 2,
+      "col": 10,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/diag45_nw_10.png",
+      "raw_rect": [
+        854,
+        108,
+        81,
+        59
+      ],
+      "size": [
+        40,
+        30
+      ],
+      "anchor_px": [
+        20,
+        26
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "repeat_step_x_px": 24,
+      "repeat_step_y_px": 24,
+      "collision_rect": [
+        -16,
+        -15,
+        32,
+        15
+      ]
+    },
+    "diag45_nw_11": {
+      "category": "diag45",
+      "row": 2,
+      "col": 11,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/diag45_nw_11.png",
+      "raw_rect": [
+        951,
+        108,
+        62,
+        59
+      ],
+      "size": [
+        31,
+        30
+      ],
+      "anchor_px": [
+        15,
+        26
+      ],
+      "connect_dirs": [
+        "NE",
+        "SW"
+      ],
+      "repeat_step_x_px": 24,
+      "repeat_step_y_px": 24,
+      "collision_rect": [
+        -11,
+        -15,
+        23,
+        15
+      ]
+    },
+    "arc_concave_01": {
+      "category": "concave",
+      "row": 3,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_concave_01.png",
+      "raw_rect": [
+        94,
+        178,
+        108,
+        63
+      ],
+      "size": [
+        54,
+        29
+      ],
+      "anchor_px": [
+        27,
+        25
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -23,
+        -14,
+        46,
+        14
+      ]
+    },
+    "arc_concave_02": {
+      "category": "concave",
+      "row": 3,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_concave_02.png",
+      "raw_rect": [
+        221,
+        178,
+        118,
+        63
+      ],
+      "size": [
+        59,
+        28
+      ],
+      "anchor_px": [
+        29,
+        24
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -25,
+        -14,
+        51,
+        14
+      ]
+    },
+    "arc_concave_03": {
+      "category": "concave",
+      "row": 3,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_concave_03.png",
+      "raw_rect": [
+        361,
+        178,
+        135,
+        63
+      ],
+      "size": [
+        68,
+        31
+      ],
+      "anchor_px": [
+        34,
+        27
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -30,
+        -15,
+        60,
+        15
+      ]
+    },
+    "arc_concave_04": {
+      "category": "concave",
+      "row": 3,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_concave_04.png",
+      "raw_rect": [
+        514,
+        178,
+        131,
+        63
+      ],
+      "size": [
+        66,
+        31
+      ],
+      "anchor_px": [
+        33,
+        27
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -29,
+        -15,
+        58,
+        15
+      ]
+    },
+    "arc_concave_05": {
+      "category": "concave",
+      "row": 3,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_concave_05.png",
+      "raw_rect": [
+        661,
+        178,
+        114,
+        63
+      ],
+      "size": [
+        57,
+        30
+      ],
+      "anchor_px": [
+        28,
+        26
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -24,
+        -15,
+        49,
+        15
+      ]
+    },
+    "arc_concave_06": {
+      "category": "concave",
+      "row": 3,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_concave_06.png",
+      "raw_rect": [
+        792,
+        178,
+        88,
+        63
+      ],
+      "size": [
+        44,
+        29
+      ],
+      "anchor_px": [
+        22,
+        25
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -18,
+        -14,
+        36,
+        14
+      ]
+    },
+    "arc_concave_07": {
+      "category": "concave",
+      "row": 3,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_concave_07.png",
+      "raw_rect": [
+        896,
+        178,
+        117,
+        63
+      ],
+      "size": [
+        58,
+        33
+      ],
+      "anchor_px": [
+        29,
+        29
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -25,
+        -16,
+        50,
+        16
+      ]
+    },
+    "arc_convex_01": {
+      "category": "convex",
+      "row": 4,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_convex_01.png",
+      "raw_rect": [
+        94,
+        256,
+        108,
+        64
+      ],
+      "size": [
+        54,
+        26
+      ],
+      "anchor_px": [
+        27,
+        22
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -23,
+        -13,
+        46,
+        13
+      ]
+    },
+    "arc_convex_02": {
+      "category": "convex",
+      "row": 4,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_convex_02.png",
+      "raw_rect": [
+        221,
+        256,
+        118,
+        64
+      ],
+      "size": [
+        59,
+        27
+      ],
+      "anchor_px": [
+        29,
+        23
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -25,
+        -13,
+        51,
+        13
+      ]
+    },
+    "arc_convex_03": {
+      "category": "convex",
+      "row": 4,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_convex_03.png",
+      "raw_rect": [
+        361,
+        256,
+        135,
+        64
+      ],
+      "size": [
+        68,
+        32
+      ],
+      "anchor_px": [
+        34,
+        28
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -30,
+        -16,
+        60,
+        16
+      ]
+    },
+    "arc_convex_04": {
+      "category": "convex",
+      "row": 4,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_convex_04.png",
+      "raw_rect": [
+        514,
+        256,
+        132,
+        64
+      ],
+      "size": [
+        67,
+        32
+      ],
+      "anchor_px": [
+        33,
+        28
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -29,
+        -16,
+        59,
+        16
+      ]
+    },
+    "arc_convex_05": {
+      "category": "convex",
+      "row": 4,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_convex_05.png",
+      "raw_rect": [
+        662,
+        256,
+        113,
+        64
+      ],
+      "size": [
+        56,
+        28
+      ],
+      "anchor_px": [
+        28,
+        24
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -24,
+        -14,
+        48,
+        14
+      ]
+    },
+    "arc_convex_06": {
+      "category": "convex",
+      "row": 4,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_convex_06.png",
+      "raw_rect": [
+        792,
+        256,
+        88,
+        64
+      ],
+      "size": [
+        44,
+        27
+      ],
+      "anchor_px": [
+        22,
+        23
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -18,
+        -13,
+        36,
+        13
+      ]
+    },
+    "arc_convex_07": {
+      "category": "convex",
+      "row": 4,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/arc_convex_07.png",
+      "raw_rect": [
+        896,
+        256,
+        118,
+        64
+      ],
+      "size": [
+        59,
+        28
+      ],
+      "anchor_px": [
+        29,
+        24
+      ],
+      "connect_dirs": [
+        "E",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -25,
+        -14,
+        51,
+        14
+      ]
+    },
+    "corner_01": {
+      "category": "corner",
+      "row": 5,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/corner_01.png",
+      "raw_rect": [
+        93,
+        326,
+        73,
+        77
+      ],
+      "size": [
+        36,
+        37
+      ],
+      "anchor_px": [
+        18,
+        33
+      ],
+      "connect_dirs": [
+        "S",
+        "E"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -18,
+        -18,
+        36,
+        18
+      ]
+    },
+    "corner_02": {
+      "category": "corner",
+      "row": 5,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/corner_02.png",
+      "raw_rect": [
+        184,
+        326,
+        71,
+        77
+      ],
+      "size": [
+        36,
+        36
+      ],
+      "anchor_px": [
+        18,
+        32
+      ],
+      "connect_dirs": [
+        "S",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -18,
+        -18,
+        36,
+        18
+      ]
+    },
+    "corner_03": {
+      "category": "corner",
+      "row": 5,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/corner_03.png",
+      "raw_rect": [
+        277,
+        326,
+        72,
+        77
+      ],
+      "size": [
+        36,
+        37
+      ],
+      "anchor_px": [
+        18,
+        33
+      ],
+      "connect_dirs": [
+        "S",
+        "E"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -18,
+        -18,
+        36,
+        18
+      ]
+    },
+    "corner_04": {
+      "category": "corner",
+      "row": 5,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/corner_04.png",
+      "raw_rect": [
+        366,
+        326,
+        72,
+        77
+      ],
+      "size": [
+        36,
+        37
+      ],
+      "anchor_px": [
+        18,
+        33
+      ],
+      "connect_dirs": [
+        "S",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -18,
+        -18,
+        36,
+        18
+      ]
+    },
+    "corner_05": {
+      "category": "corner",
+      "row": 5,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/corner_05.png",
+      "raw_rect": [
+        462,
+        326,
+        73,
+        77
+      ],
+      "size": [
+        36,
+        36
+      ],
+      "anchor_px": [
+        18,
+        32
+      ],
+      "connect_dirs": [
+        "S",
+        "E"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -18,
+        -18,
+        36,
+        18
+      ]
+    },
+    "corner_06": {
+      "category": "corner",
+      "row": 5,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/corner_06.png",
+      "raw_rect": [
+        557,
+        326,
+        73,
+        77
+      ],
+      "size": [
+        36,
+        35
+      ],
+      "anchor_px": [
+        18,
+        31
+      ],
+      "connect_dirs": [
+        "N",
+        "E"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -18,
+        -17,
+        36,
+        17
+      ]
+    },
+    "corner_07": {
+      "category": "corner",
+      "row": 5,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/corner_07.png",
+      "raw_rect": [
+        654,
+        326,
+        75,
+        77
+      ],
+      "size": [
+        37,
+        37
+      ],
+      "anchor_px": [
+        18,
+        33
+      ],
+      "connect_dirs": [
+        "S",
+        "E"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -18,
+        -18,
+        37,
+        18
+      ]
+    },
+    "corner_08": {
+      "category": "corner",
+      "row": 5,
+      "col": 8,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/corner_08.png",
+      "raw_rect": [
+        746,
+        326,
+        77,
+        77
+      ],
+      "size": [
+        38,
+        36
+      ],
+      "anchor_px": [
+        19,
+        32
+      ],
+      "connect_dirs": [
+        "S",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -19,
+        -18,
+        38,
+        18
+      ]
+    },
+    "corner_09": {
+      "category": "corner",
+      "row": 5,
+      "col": 9,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/corner_09.png",
+      "raw_rect": [
+        846,
+        326,
+        65,
+        77
+      ],
+      "size": [
+        32,
+        37
+      ],
+      "anchor_px": [
+        16,
+        33
+      ],
+      "connect_dirs": [
+        "S",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -16,
+        -18,
+        32,
+        18
+      ]
+    },
+    "corner_10": {
+      "category": "corner",
+      "row": 5,
+      "col": 10,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/corner_10.png",
+      "raw_rect": [
+        934,
+        326,
+        82,
+        77
+      ],
+      "size": [
+        41,
+        37
+      ],
+      "anchor_px": [
+        20,
+        33
+      ],
+      "connect_dirs": [
+        "N",
+        "W"
+      ],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -20,
+        -18,
+        41,
+        18
+      ]
+    },
+    "trans_01": {
+      "category": "transition",
+      "row": 6,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/trans_01.png",
+      "raw_rect": [
+        96,
+        415,
+        62,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trans_02": {
+      "category": "transition",
+      "row": 6,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/trans_02.png",
+      "raw_rect": [
+        172,
+        415,
+        61,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trans_03": {
+      "category": "transition",
+      "row": 6,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/trans_03.png",
+      "raw_rect": [
+        247,
+        415,
+        63,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trans_04": {
+      "category": "transition",
+      "row": 6,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/trans_04.png",
+      "raw_rect": [
+        325,
+        415,
+        62,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trans_05": {
+      "category": "transition",
+      "row": 6,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/trans_05.png",
+      "raw_rect": [
+        403,
+        415,
+        66,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trans_06": {
+      "category": "transition",
+      "row": 6,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/trans_06.png",
+      "raw_rect": [
+        485,
+        415,
+        61,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trans_07": {
+      "category": "transition",
+      "row": 6,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/trans_07.png",
+      "raw_rect": [
+        562,
+        415,
+        58,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trans_08": {
+      "category": "transition",
+      "row": 6,
+      "col": 8,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/trans_08.png",
+      "raw_rect": [
+        637,
+        415,
+        62,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trans_09": {
+      "category": "transition",
+      "row": 6,
+      "col": 9,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/trans_09.png",
+      "raw_rect": [
+        717,
+        415,
+        60,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trans_10": {
+      "category": "transition",
+      "row": 6,
+      "col": 10,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/trans_10.png",
+      "raw_rect": [
+        795,
+        415,
+        61,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trans_11": {
+      "category": "transition",
+      "row": 6,
+      "col": 11,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/trans_11.png",
+      "raw_rect": [
+        875,
+        415,
+        61,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trans_12": {
+      "category": "transition",
+      "row": 6,
+      "col": 12,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/trans_12.png",
+      "raw_rect": [
+        957,
+        415,
+        60,
+        59
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "shallow_01": {
+      "category": "shallow",
+      "row": 7,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/shallow_01.png",
+      "raw_rect": [
+        96,
+        491,
+        59,
+        61
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        -16,
+        -16,
+        32,
+        32
+      ]
+    },
+    "shallow_02": {
+      "category": "shallow",
+      "row": 7,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/shallow_02.png",
+      "raw_rect": [
+        169,
+        491,
+        58,
+        61
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        -16,
+        -16,
+        32,
+        32
+      ]
+    },
+    "shallow_03": {
+      "category": "shallow",
+      "row": 7,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/shallow_03.png",
+      "raw_rect": [
+        241,
+        491,
+        60,
+        61
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        -16,
+        -16,
+        32,
+        32
+      ]
+    },
+    "shallow_04": {
+      "category": "shallow",
+      "row": 7,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/shallow_04.png",
+      "raw_rect": [
+        315,
+        491,
+        61,
+        61
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        -16,
+        -16,
+        32,
+        32
+      ]
+    },
+    "shallow_05": {
+      "category": "shallow",
+      "row": 7,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/shallow_05.png",
+      "raw_rect": [
+        391,
+        491,
+        59,
+        61
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        -16,
+        -16,
+        32,
+        32
+      ]
+    },
+    "shallow_06": {
+      "category": "shallow",
+      "row": 7,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/shallow_06.png",
+      "raw_rect": [
+        464,
+        491,
+        61,
+        61
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        -16,
+        -16,
+        32,
+        32
+      ]
+    },
+    "shallow_07": {
+      "category": "shallow",
+      "row": 7,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/shallow_07.png",
+      "raw_rect": [
+        539,
+        491,
+        66,
+        61
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        -16,
+        -16,
+        32,
+        32
+      ]
+    },
+    "shallow_08": {
+      "category": "shallow",
+      "row": 7,
+      "col": 8,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/shallow_08.png",
+      "raw_rect": [
+        620,
+        491,
+        62,
+        61
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        -16,
+        -16,
+        32,
+        32
+      ]
+    },
+    "shallow_09": {
+      "category": "shallow",
+      "row": 7,
+      "col": 9,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/shallow_09.png",
+      "raw_rect": [
+        697,
+        491,
+        69,
+        61
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        -16,
+        -16,
+        32,
+        32
+      ]
+    },
+    "shallow_10": {
+      "category": "shallow",
+      "row": 7,
+      "col": 10,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/shallow_10.png",
+      "raw_rect": [
+        781,
+        491,
+        70,
+        61
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        -16,
+        -16,
+        32,
+        32
+      ]
+    },
+    "shallow_11": {
+      "category": "shallow",
+      "row": 7,
+      "col": 11,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/shallow_11.png",
+      "raw_rect": [
+        865,
+        491,
+        70,
+        61
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        -16,
+        -16,
+        32,
+        32
+      ]
+    },
+    "shallow_12": {
+      "category": "shallow",
+      "row": 7,
+      "col": 12,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/shallow_12.png",
+      "raw_rect": [
+        952,
+        491,
+        65,
+        61
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": 32,
+      "repeat_step_y_px": 32,
+      "collision_rect": [
+        -16,
+        -16,
+        32,
+        32
+      ]
+    },
+    "prop_01": {
+      "category": "prop",
+      "row": 8,
+      "col": 1,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/prop_01.png",
+      "raw_rect": [
+        94,
+        566,
+        55,
+        72
+      ],
+      "size": [
+        28,
+        33
+      ],
+      "anchor_px": [
+        14,
+        29
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -10,
+        -8,
+        20,
+        8
+      ]
+    },
+    "prop_02": {
+      "category": "prop",
+      "row": 8,
+      "col": 2,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/prop_02.png",
+      "raw_rect": [
+        155,
+        566,
+        43,
+        72
+      ],
+      "size": [
+        22,
+        23
+      ],
+      "anchor_px": [
+        11,
+        19
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -7,
+        -8,
+        14,
+        8
+      ]
+    },
+    "prop_03": {
+      "category": "prop",
+      "row": 8,
+      "col": 3,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/prop_03.png",
+      "raw_rect": [
+        209,
+        566,
+        61,
+        72
+      ],
+      "size": [
+        30,
+        35
+      ],
+      "anchor_px": [
+        15,
+        31
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -11,
+        -8,
+        22,
+        8
+      ]
+    },
+    "prop_04": {
+      "category": "prop",
+      "row": 8,
+      "col": 4,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/prop_04.png",
+      "raw_rect": [
+        281,
+        566,
+        58,
+        72
+      ],
+      "size": [
+        29,
+        34
+      ],
+      "anchor_px": [
+        14,
+        30
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -10,
+        -8,
+        21,
+        8
+      ]
+    },
+    "prop_05": {
+      "category": "prop",
+      "row": 8,
+      "col": 5,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/prop_05.png",
+      "raw_rect": [
+        354,
+        566,
+        67,
+        72
+      ],
+      "size": [
+        34,
+        38
+      ],
+      "anchor_px": [
+        17,
+        34
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -13,
+        -8,
+        26,
+        8
+      ]
+    },
+    "prop_06": {
+      "category": "prop",
+      "row": 8,
+      "col": 6,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/prop_06.png",
+      "raw_rect": [
+        437,
+        566,
+        43,
+        72
+      ],
+      "size": [
+        23,
+        31
+      ],
+      "anchor_px": [
+        11,
+        27
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -7,
+        -8,
+        15,
+        8
+      ]
+    },
+    "prop_07": {
+      "category": "prop",
+      "row": 8,
+      "col": 7,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/prop_07.png",
+      "raw_rect": [
+        493,
+        566,
+        31,
+        72
+      ],
+      "size": [
+        16,
+        21
+      ],
+      "anchor_px": [
+        8,
+        17
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -4,
+        -8,
+        8,
+        8
+      ]
+    },
+    "prop_08": {
+      "category": "prop",
+      "row": 8,
+      "col": 8,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/prop_08.png",
+      "raw_rect": [
+        535,
+        566,
+        43,
+        72
+      ],
+      "size": [
+        24,
+        29
+      ],
+      "anchor_px": [
+        12,
+        25
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -8,
+        -8,
+        16,
+        8
+      ]
+    },
+    "prop_09": {
+      "category": "prop",
+      "row": 8,
+      "col": 9,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/prop_09.png",
+      "raw_rect": [
+        591,
+        566,
+        38,
+        72
+      ],
+      "size": [
+        21,
+        25
+      ],
+      "anchor_px": [
+        10,
+        21
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -6,
+        -8,
+        13,
+        8
+      ]
+    },
+    "prop_10": {
+      "category": "prop",
+      "row": 8,
+      "col": 10,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/prop_10.png",
+      "raw_rect": [
+        641,
+        566,
+        43,
+        72
+      ],
+      "size": [
+        22,
+        24
+      ],
+      "anchor_px": [
+        11,
+        20
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -7,
+        -8,
+        14,
+        8
+      ]
+    },
+    "prop_11": {
+      "category": "prop",
+      "row": 8,
+      "col": 11,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/prop_11.png",
+      "raw_rect": [
+        697,
+        566,
+        125,
+        72
+      ],
+      "size": [
+        63,
+        26
+      ],
+      "anchor_px": [
+        31,
+        22
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -27,
+        -8,
+        55,
+        8
+      ]
+    },
+    "prop_12": {
+      "category": "prop",
+      "row": 8,
+      "col": 12,
+      "res_path": "res://assets/art_test/batch5_6/riverbanks/prop_12.png",
+      "raw_rect": [
+        823,
+        566,
+        188,
+        72
+      ],
+      "size": [
+        96,
+        31
+      ],
+      "anchor_px": [
+        48,
+        27
+      ],
+      "connect_dirs": [],
+      "repeat_step_x_px": null,
+      "repeat_step_y_px": null,
+      "collision_rect": [
+        -44,
+        -8,
+        88,
+        8
+      ]
+    }
+  }
+}
