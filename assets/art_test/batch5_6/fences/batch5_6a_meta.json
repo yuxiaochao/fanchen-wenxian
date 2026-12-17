@@ -1,0 +1,1607 @@
+{
+  "batch": "Batch-5.6A Fences",
+  "raw": "res://assets/raw/chatgpt_batch5_6a_fences.png",
+  "raw_alpha": "native RGBA, 256 alpha levels, 62.9% fully transparent, 15.8% semi-transparent halo",
+  "scale": 0.41,
+  "resample": "NEAREST",
+  "items": {
+    "fence_h_long_a": {
+      "kind": "ew_segment",
+      "res_path": "res://assets/art_test/batch5_6/fences/fence_h_long_a.png",
+      "raw_rect": [
+        29,
+        24,
+        184,
+        70
+      ],
+      "size": [
+        76,
+        29
+      ],
+      "anchor_px": [
+        38,
+        27
+      ],
+      "sprite_offset_uncentered": [
+        -38,
+        -27
+      ],
+      "post_centers_x": [
+        5,
+        70
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            5,
+            27
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            70,
+            27
+          ]
+        }
+      ],
+      "repeat_step_px": 65,
+      "collision_rect": [
+        -38,
+        -6,
+        76,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 105,
+      "stitch_test": "pass_ew"
+    },
+    "fence_h_long_b": {
+      "kind": "ew_segment",
+      "res_path": "res://assets/art_test/batch5_6/fences/fence_h_long_b.png",
+      "raw_rect": [
+        253,
+        23,
+        136,
+        71
+      ],
+      "size": [
+        56,
+        30
+      ],
+      "anchor_px": [
+        28,
+        28
+      ],
+      "sprite_offset_uncentered": [
+        -28,
+        -28
+      ],
+      "post_centers_x": [
+        5,
+        50
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            5,
+            28
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            50,
+            28
+          ]
+        }
+      ],
+      "repeat_step_px": 45,
+      "collision_rect": [
+        -28,
+        -6,
+        56,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 119,
+      "stitch_test": "pass_ew"
+    },
+    "fence_h_end_open_r": {
+      "kind": "end",
+      "res_path": "res://assets/art_test/batch5_6/fences/fence_h_end_open_r.png",
+      "raw_rect": [
+        445,
+        23,
+        92,
+        71
+      ],
+      "size": [
+        38,
+        29
+      ],
+      "anchor_px": [
+        19,
+        27
+      ],
+      "sprite_offset_uncentered": [
+        -19,
+        -27
+      ],
+      "post_centers_x": [
+        4
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -19,
+        -6,
+        38,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 98,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "fence_h_end_open_l": {
+      "kind": "end",
+      "res_path": "res://assets/art_test/batch5_6/fences/fence_h_end_open_l.png",
+      "raw_rect": [
+        588,
+        26,
+        91,
+        68
+      ],
+      "size": [
+        38,
+        28
+      ],
+      "anchor_px": [
+        19,
+        26
+      ],
+      "sprite_offset_uncentered": [
+        -19,
+        -26
+      ],
+      "post_centers_x": [
+        33
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            33,
+            26
+          ]
+        }
+      ],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -19,
+        -6,
+        38,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 86,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "post_a": {
+      "kind": "post",
+      "res_path": "res://assets/art_test/batch5_6/fences/post_a.png",
+      "raw_rect": [
+        738,
+        23,
+        28,
+        76
+      ],
+      "size": [
+        12,
+        32
+      ],
+      "anchor_px": [
+        6,
+        30
+      ],
+      "sprite_offset_uncentered": [
+        -6,
+        -30
+      ],
+      "post_centers_x": [
+        6
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -6,
+        -6,
+        12,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 18,
+      "stitch_test": "pass_standalone_post_only"
+    },
+    "post_stone_a": {
+      "kind": "post",
+      "res_path": "res://assets/art_test/batch5_6/fences/post_stone_a.png",
+      "raw_rect": [
+        810,
+        19,
+        27,
+        80
+      ],
+      "size": [
+        12,
+        33
+      ],
+      "anchor_px": [
+        6,
+        31
+      ],
+      "sprite_offset_uncentered": [
+        -6,
+        -31
+      ],
+      "post_centers_x": [
+        5
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -6,
+        -6,
+        12,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 28,
+      "stitch_test": "pass_standalone_post_only"
+    },
+    "post_stone_b": {
+      "kind": "post",
+      "res_path": "res://assets/art_test/batch5_6/fences/post_stone_b.png",
+      "raw_rect": [
+        879,
+        21,
+        30,
+        78
+      ],
+      "size": [
+        13,
+        32
+      ],
+      "anchor_px": [
+        6,
+        30
+      ],
+      "sprite_offset_uncentered": [
+        -6,
+        -30
+      ],
+      "post_centers_x": [
+        6
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -6,
+        -6,
+        13,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 27,
+      "stitch_test": "pass_standalone_post_only"
+    },
+    "post_stone_c": {
+      "kind": "post",
+      "res_path": "res://assets/art_test/batch5_6/fences/post_stone_c.png",
+      "raw_rect": [
+        955,
+        19,
+        34,
+        83
+      ],
+      "size": [
+        14,
+        34
+      ],
+      "anchor_px": [
+        7,
+        32
+      ],
+      "sprite_offset_uncentered": [
+        -7,
+        -32
+      ],
+      "post_centers_x": [
+        7
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -7,
+        -6,
+        14,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 35,
+      "stitch_test": "pass_standalone_post_only"
+    },
+    "fence_h_short": {
+      "kind": "ew_segment",
+      "res_path": "res://assets/art_test/batch5_6/fences/fence_h_short.png",
+      "raw_rect": [
+        30,
+        130,
+        116,
+        86
+      ],
+      "size": [
+        48,
+        36
+      ],
+      "anchor_px": [
+        24,
+        34
+      ],
+      "sprite_offset_uncentered": [
+        -24,
+        -34
+      ],
+      "post_centers_x": [
+        5,
+        42
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            5,
+            34
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            42,
+            34
+          ]
+        }
+      ],
+      "repeat_step_px": 37,
+      "collision_rect": [
+        -24,
+        -6,
+        48,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 168,
+      "stitch_test": "pass_ew"
+    },
+    "fence_turn_stub_r_a": {
+      "kind": "end",
+      "res_path": "res://assets/art_test/batch5_6/fences/fence_turn_stub_r_a.png",
+      "raw_rect": [
+        218,
+        129,
+        68,
+        86
+      ],
+      "size": [
+        28,
+        36
+      ],
+      "anchor_px": [
+        14,
+        34
+      ],
+      "sprite_offset_uncentered": [
+        -14,
+        -34
+      ],
+      "post_centers_x": [
+        5
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -14,
+        -6,
+        28,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 119,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "fence_turn_stub_r_b": {
+      "kind": "end",
+      "res_path": "res://assets/art_test/batch5_6/fences/fence_turn_stub_r_b.png",
+      "raw_rect": [
+        341,
+        130,
+        52,
+        86
+      ],
+      "size": [
+        22,
+        36
+      ],
+      "anchor_px": [
+        11,
+        34
+      ],
+      "sprite_offset_uncentered": [
+        -11,
+        -34
+      ],
+      "post_centers_x": [
+        4
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -11,
+        -6,
+        22,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 56,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "fence_turn_stub_r_c": {
+      "kind": "end",
+      "res_path": "res://assets/art_test/batch5_6/fences/fence_turn_stub_r_c.png",
+      "raw_rect": [
+        448,
+        132,
+        39,
+        85
+      ],
+      "size": [
+        16,
+        35
+      ],
+      "anchor_px": [
+        8,
+        33
+      ],
+      "sprite_offset_uncentered": [
+        -8,
+        -33
+      ],
+      "post_centers_x": [
+        4
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -8,
+        -6,
+        16,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 32,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "post_tall_a": {
+      "kind": "post",
+      "res_path": "res://assets/art_test/batch5_6/fences/post_tall_a.png",
+      "raw_rect": [
+        554,
+        133,
+        23,
+        83
+      ],
+      "size": [
+        10,
+        34
+      ],
+      "anchor_px": [
+        5,
+        32
+      ],
+      "sprite_offset_uncentered": [
+        -5,
+        -32
+      ],
+      "post_centers_x": [
+        4
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -5,
+        -6,
+        10,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 22,
+      "stitch_test": "pass_standalone_post_only"
+    },
+    "post_tall_b": {
+      "kind": "post",
+      "res_path": "res://assets/art_test/batch5_6/fences/post_tall_b.png",
+      "raw_rect": [
+        651,
+        132,
+        23,
+        86
+      ],
+      "size": [
+        10,
+        36
+      ],
+      "anchor_px": [
+        5,
+        34
+      ],
+      "sprite_offset_uncentered": [
+        -5,
+        -34
+      ],
+      "post_centers_x": [
+        4
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -5,
+        -6,
+        10,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 31,
+      "stitch_test": "pass_standalone_post_only"
+    },
+    "post_stone_d": {
+      "kind": "post",
+      "res_path": "res://assets/art_test/batch5_6/fences/post_stone_d.png",
+      "raw_rect": [
+        740,
+        135,
+        28,
+        81
+      ],
+      "size": [
+        12,
+        34
+      ],
+      "anchor_px": [
+        6,
+        32
+      ],
+      "sprite_offset_uncentered": [
+        -6,
+        -32
+      ],
+      "post_centers_x": [
+        6
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -6,
+        -6,
+        12,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 12,
+      "stitch_test": "pass_standalone_post_only"
+    },
+    "post_stone_e": {
+      "kind": "post",
+      "res_path": "res://assets/art_test/batch5_6/fences/post_stone_e.png",
+      "raw_rect": [
+        831,
+        136,
+        27,
+        80
+      ],
+      "size": [
+        12,
+        33
+      ],
+      "anchor_px": [
+        6,
+        31
+      ],
+      "sprite_offset_uncentered": [
+        -6,
+        -31
+      ],
+      "post_centers_x": [
+        6
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -6,
+        -6,
+        12,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 16,
+      "stitch_test": "pass_standalone_post_only"
+    },
+    "post_short_a": {
+      "kind": "post",
+      "res_path": "res://assets/art_test/batch5_6/fences/post_short_a.png",
+      "raw_rect": [
+        907,
+        142,
+        23,
+        74
+      ],
+      "size": [
+        10,
+        31
+      ],
+      "anchor_px": [
+        5,
+        29
+      ],
+      "sprite_offset_uncentered": [
+        -5,
+        -29
+      ],
+      "post_centers_x": [
+        4
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -5,
+        -6,
+        10,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 27,
+      "stitch_test": "pass_standalone_post_only"
+    },
+    "post_short_b": {
+      "kind": "post",
+      "res_path": "res://assets/art_test/batch5_6/fences/post_short_b.png",
+      "raw_rect": [
+        970,
+        142,
+        24,
+        74
+      ],
+      "size": [
+        10,
+        31
+      ],
+      "anchor_px": [
+        5,
+        29
+      ],
+      "sprite_offset_uncentered": [
+        -5,
+        -29
+      ],
+      "post_centers_x": [
+        4
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -5,
+        -6,
+        10,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 43,
+      "stitch_test": "pass_standalone_post_only"
+    },
+    "corner_l_a": {
+      "kind": "corner",
+      "res_path": "res://assets/art_test/batch5_6/fences/corner_l_a.png",
+      "raw_rect": [
+        28,
+        252,
+        62,
+        72
+      ],
+      "size": [
+        26,
+        30
+      ],
+      "anchor_px": [
+        13,
+        28
+      ],
+      "sprite_offset_uncentered": [
+        -13,
+        -28
+      ],
+      "post_centers_x": [
+        4
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            4,
+            28
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            4,
+            28
+          ]
+        }
+      ],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -13,
+        -6,
+        26,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 67,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "corner_l_b": {
+      "kind": "corner",
+      "res_path": "res://assets/art_test/batch5_6/fences/corner_l_b.png",
+      "raw_rect": [
+        118,
+        252,
+        74,
+        71
+      ],
+      "size": [
+        31,
+        30
+      ],
+      "anchor_px": [
+        15,
+        28
+      ],
+      "sprite_offset_uncentered": [
+        -15,
+        -28
+      ],
+      "post_centers_x": [
+        14
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            14,
+            28
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            14,
+            28
+          ]
+        }
+      ],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -15,
+        -6,
+        31,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 62,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "corner_l_c": {
+      "kind": "corner",
+      "res_path": "res://assets/art_test/batch5_6/fences/corner_l_c.png",
+      "raw_rect": [
+        219,
+        251,
+        60,
+        73
+      ],
+      "size": [
+        25,
+        30
+      ],
+      "anchor_px": [
+        12,
+        28
+      ],
+      "sprite_offset_uncentered": [
+        -12,
+        -28
+      ],
+      "post_centers_x": [
+        20
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            20,
+            28
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            20,
+            28
+          ]
+        }
+      ],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -12,
+        -6,
+        25,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 57,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "fence_u_short": {
+      "kind": "ew_segment",
+      "res_path": "res://assets/art_test/batch5_6/fences/fence_u_short.png",
+      "raw_rect": [
+        333,
+        251,
+        91,
+        73
+      ],
+      "size": [
+        38,
+        30
+      ],
+      "anchor_px": [
+        19,
+        28
+      ],
+      "sprite_offset_uncentered": [
+        -19,
+        -28
+      ],
+      "post_centers_x": [
+        4,
+        32
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            4,
+            28
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            32,
+            28
+          ]
+        }
+      ],
+      "repeat_step_px": 28,
+      "collision_rect": [
+        -19,
+        -6,
+        38,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 85,
+      "stitch_test": "pass_ew"
+    },
+    "fence_turn_stub_l": {
+      "kind": "end",
+      "res_path": "res://assets/art_test/batch5_6/fences/fence_turn_stub_l.png",
+      "raw_rect": [
+        463,
+        250,
+        45,
+        74
+      ],
+      "size": [
+        19,
+        31
+      ],
+      "anchor_px": [
+        9,
+        29
+      ],
+      "sprite_offset_uncentered": [
+        -9,
+        -29
+      ],
+      "post_centers_x": [
+        14
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            14,
+            29
+          ]
+        }
+      ],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -9,
+        -6,
+        19,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 34,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "tee_down": {
+      "kind": "tee",
+      "res_path": "res://assets/art_test/batch5_6/fences/tee_down.png",
+      "raw_rect": [
+        559,
+        250,
+        94,
+        77
+      ],
+      "size": [
+        39,
+        32
+      ],
+      "anchor_px": [
+        19,
+        30
+      ],
+      "sprite_offset_uncentered": [
+        -19,
+        -30
+      ],
+      "post_centers_x": [
+        20
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            20,
+            30
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            20,
+            30
+          ]
+        }
+      ],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -19,
+        -6,
+        39,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 95,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "corner_l_d": {
+      "kind": "corner",
+      "res_path": "res://assets/art_test/batch5_6/fences/corner_l_d.png",
+      "raw_rect": [
+        685,
+        251,
+        79,
+        72
+      ],
+      "size": [
+        33,
+        29
+      ],
+      "anchor_px": [
+        16,
+        27
+      ],
+      "sprite_offset_uncentered": [
+        -16,
+        -27
+      ],
+      "post_centers_x": [
+        28
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            28,
+            27
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            28,
+            27
+          ]
+        }
+      ],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -16,
+        -6,
+        33,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 81,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "cross_a": {
+      "kind": "cross",
+      "res_path": "res://assets/art_test/batch5_6/fences/cross_a.png",
+      "raw_rect": [
+        812,
+        251,
+        77,
+        73
+      ],
+      "size": [
+        32,
+        30
+      ],
+      "anchor_px": [
+        16,
+        28
+      ],
+      "sprite_offset_uncentered": [
+        -16,
+        -28
+      ],
+      "post_centers_x": [
+        14
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            14,
+            28
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            14,
+            28
+          ]
+        }
+      ],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -16,
+        -6,
+        32,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 97,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "cross_b": {
+      "kind": "cross",
+      "res_path": "res://assets/art_test/batch5_6/fences/cross_b.png",
+      "raw_rect": [
+        918,
+        250,
+        75,
+        74
+      ],
+      "size": [
+        31,
+        31
+      ],
+      "anchor_px": [
+        15,
+        29
+      ],
+      "sprite_offset_uncentered": [
+        -15,
+        -29
+      ],
+      "post_centers_x": [
+        14
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            14,
+            29
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            14,
+            29
+          ]
+        }
+      ],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -15,
+        -6,
+        31,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 74,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "gate_thatched_fenced": {
+      "kind": "gate",
+      "res_path": "res://assets/art_test/batch5_6/fences/gate_thatched_fenced.png",
+      "raw_rect": [
+        22,
+        351,
+        235,
+        123
+      ],
+      "size": [
+        97,
+        51
+      ],
+      "anchor_px": [
+        48,
+        49
+      ],
+      "sprite_offset_uncentered": [
+        -48,
+        -49
+      ],
+      "post_centers_x": [
+        28,
+        68,
+        77
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            28,
+            49
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            77,
+            49
+          ]
+        }
+      ],
+      "repeat_step_px": 49,
+      "collision_rect": [
+        -48,
+        -6,
+        97,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 562,
+      "stitch_test": "pass_ns_facing_only"
+    },
+    "gate_crossbrace": {
+      "kind": "gate",
+      "res_path": "res://assets/art_test/batch5_6/fences/gate_crossbrace.png",
+      "raw_rect": [
+        291,
+        385,
+        112,
+        88
+      ],
+      "size": [
+        46,
+        37
+      ],
+      "anchor_px": [
+        23,
+        35
+      ],
+      "sprite_offset_uncentered": [
+        -23,
+        -35
+      ],
+      "post_centers_x": [
+        5,
+        40
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            5,
+            35
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            40,
+            35
+          ]
+        }
+      ],
+      "repeat_step_px": 35,
+      "collision_rect": [
+        -23,
+        -6,
+        46,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 125,
+      "stitch_test": "pass_ns_facing_only"
+    },
+    "gate_open_frame": {
+      "kind": "gate",
+      "res_path": "res://assets/art_test/batch5_6/fences/gate_open_frame.png",
+      "raw_rect": [
+        460,
+        366,
+        117,
+        107
+      ],
+      "size": [
+        48,
+        44
+      ],
+      "anchor_px": [
+        24,
+        42
+      ],
+      "sprite_offset_uncentered": [
+        -24,
+        -42
+      ],
+      "post_centers_x": [
+        6,
+        41
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            6,
+            42
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            41,
+            42
+          ]
+        }
+      ],
+      "repeat_step_px": 35,
+      "collision_rect": [
+        -24,
+        -6,
+        48,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 109,
+      "stitch_test": "pass_ns_facing_only"
+    },
+    "gate_post_pair_l": {
+      "kind": "gate_part",
+      "res_path": "res://assets/art_test/batch5_6/fences/gate_post_pair_l.png",
+      "raw_rect": [
+        628,
+        396,
+        35,
+        77
+      ],
+      "size": [
+        15,
+        32
+      ],
+      "anchor_px": [
+        7,
+        30
+      ],
+      "sprite_offset_uncentered": [
+        -7,
+        -30
+      ],
+      "post_centers_x": [
+        4
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -7,
+        -6,
+        15,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 21,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "gate_post_pair_r": {
+      "kind": "gate_part",
+      "res_path": "res://assets/art_test/batch5_6/fences/gate_post_pair_r.png",
+      "raw_rect": [
+        688,
+        396,
+        38,
+        75
+      ],
+      "size": [
+        16,
+        31
+      ],
+      "anchor_px": [
+        8,
+        29
+      ],
+      "sprite_offset_uncentered": [
+        -8,
+        -29
+      ],
+      "post_centers_x": [
+        10
+      ],
+      "connections": [],
+      "repeat_step_px": null,
+      "collision_rect": [
+        -8,
+        -6,
+        16,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 42,
+      "stitch_test": "fail_missing_ns_rail_connection"
+    },
+    "fence_low_short": {
+      "kind": "ew_segment",
+      "res_path": "res://assets/art_test/batch5_6/fences/fence_low_short.png",
+      "raw_rect": [
+        763,
+        402,
+        86,
+        62
+      ],
+      "size": [
+        36,
+        26
+      ],
+      "anchor_px": [
+        18,
+        24
+      ],
+      "sprite_offset_uncentered": [
+        -18,
+        -24
+      ],
+      "post_centers_x": [
+        3,
+        32
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            3,
+            24
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            32,
+            24
+          ]
+        }
+      ],
+      "repeat_step_px": 29,
+      "collision_rect": [
+        -18,
+        -6,
+        36,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 36,
+      "stitch_test": "pass_ew"
+    },
+    "gate_plank_door": {
+      "kind": "gate",
+      "res_path": "res://assets/art_test/batch5_6/fences/gate_plank_door.png",
+      "raw_rect": [
+        893,
+        404,
+        88,
+        65
+      ],
+      "size": [
+        37,
+        27
+      ],
+      "anchor_px": [
+        18,
+        25
+      ],
+      "sprite_offset_uncentered": [
+        -18,
+        -25
+      ],
+      "post_centers_x": [
+        12,
+        32
+      ],
+      "connections": [
+        {
+          "dir": "W",
+          "px": [
+            12,
+            25
+          ]
+        },
+        {
+          "dir": "E",
+          "px": [
+            32,
+            25
+          ]
+        }
+      ],
+      "repeat_step_px": 20,
+      "collision_rect": [
+        -18,
+        -6,
+        37,
+        7
+      ],
+      "ysort_origin": [
+        0,
+        0
+      ],
+      "fringe_pixels_removed_raw": 45,
+      "stitch_test": "pass_ns_facing_only"
+    }
+  },
+  "missing_modules": [
+    "fence_v_ns_segment (true north-south continuous vertical rail segment)",
+    "corner_nw / corner_ne / corner_sw / corner_se (true 4-direction 3/4 top-down corners connecting EW and NS rails)",
+    "tee_up / tee_left / tee_right (3 missing T-junction directions)",
+    "gate_side_ew (side-facing gate/opening for east/west fence lines)"
+  ]
+}
