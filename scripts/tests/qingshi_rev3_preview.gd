@@ -132,6 +132,9 @@ func _ready() -> void:
 	elif "--record-walkthrough" in args:
 		scripted_mode = true
 		call_deferred("_run_record_walkthrough")
+	elif "--supplement-verify" in args:
+		scripted_mode = true
+		call_deferred("_run_supplement_verify")
 
 
 func _load_all_metadata() -> void:
@@ -346,8 +349,9 @@ func _place_continuous_bank(pts: Array[Vector2], is_west: bool) -> void:
 
 func _build_creek_and_bridge() -> void:
 	# 严格采用蓝图第 3 节 10 组起始断面 (Y, center_x, width)
+	# 局部修正：北端水线从 y=102 起始并由连续北岸石坎 + 跌水瀑布 + 岸石自然收口，消除水平平切感
 	var sections: Array = [
-		[96.0, 1160.0, 124.0],
+		[102.0, 1160.0, 120.0],
 		[208.0, 1144.0, 140.0],
 		[320.0, 1120.0, 128.0],
 		[416.0, 1136.0, 112.0],
@@ -413,10 +417,14 @@ func _build_creek_and_bridge() -> void:
 	cp.z_index = -19
 	add_child(cp)
 
-	# 3. 已剥离静态水体的 5.6B Rev2.1 四向连续河岸 + 北端跌水瀑布收口
+	# 3. 已剥离静态水体的 5.6B Rev2.1 四向连续河岸 + 北端自然石坎/跌水瀑布收口（消除水平平切水缘）
 	_place_continuous_bank(west_pts, true)
 	_place_continuous_bank(east_pts, false)
-	_put_bank("arc_concave_04", Vector2(1160, 100))
+	_put_bank("straight_n_01", Vector2(1118, 102))
+	_put_bank("straight_n_02", Vector2(1202, 102))
+	_put_bank("arc_concave_04", Vector2(1160, 104))
+	_put_bank("prop_04", Vector2(1106, 110))
+	_put_bank("prop_03", Vector2(1214, 110))
 	if b55.has("water_waterfall_2tier"):
 		var wf: Dictionary = b55["water_waterfall_2tier"]
 		var wfs := Sprite2D.new()
@@ -424,8 +432,8 @@ func _build_creek_and_bridge() -> void:
 		wfs.centered = false
 		var wfo: Array = wf["sprite_offset_uncentered"]
 		wfs.offset = Vector2(float(wfo[0]), float(wfo[1]))
-		wfs.position = Vector2(1158, 152)
-		wfs.z_index = -11
+		wfs.position = Vector2(1160, 132)
+		wfs.z_index = -10
 		add_child(wfs)
 
 	# 4. 共享样条水线物理碰撞：仅在桥面实测走廊 y=[564, 598] 切开阻挡，紧邻桥南北的水体严格挡人！
@@ -1467,4 +1475,242 @@ func _run_record_walkthrough() -> void:
 			frame_idx += 1
 
 	print("WALKTHROUGH_FRAMES: ", frame_idx, " FINAL_POS: ", player.position.round())
+	get_tree().quit()
+
+
+# ============================================================
+# 14. --supplement-verify：使用项目真实 PlayerController + 真实 InputMap 按键驱动补测与 1:1 实时录像
+# ============================================================
+func _ensure_move_actions() -> void:
+	var key_map: Dictionary = {
+		"move_left": KEY_A, "move_right": KEY_D, "move_up": KEY_W, "move_down": KEY_S
+	}
+	for act in key_map.keys():
+		if not InputMap.has_action(act):
+			InputMap.add_action(act)
+			var ev := InputEventKey.new()
+			ev.keycode = key_map[act]
+			InputMap.action_add_event(act, ev)
+
+
+func _release_move_actions() -> void:
+	for act in ["move_left", "move_right", "move_up", "move_down"]:
+		if Input.is_action_pressed(act):
+			Input.action_release(act)
+
+
+func _press_dir_actions(dir: Vector2) -> void:
+	_release_move_actions()
+	if dir.x < -0.22:
+		Input.action_press("move_left", clampf(-dir.x, 0.25, 1.0))
+	elif dir.x > 0.22:
+		Input.action_press("move_right", clampf(dir.x, 0.25, 1.0))
+	if dir.y < -0.22:
+		Input.action_press("move_up", clampf(-dir.y, 0.25, 1.0))
+	elif dir.y > 0.22:
+		Input.action_press("move_down", clampf(dir.y, 0.25, 1.0))
+
+
+func _pc_walk_to(pc: PlayerController, target: Vector2, max_ticks: int = 360, tol: float = 6.0) -> bool:
+	for _i in range(max_ticks):
+		var diff: Vector2 = target - pc.global_position
+		if diff.length() <= tol:
+			_release_move_actions()
+			return true
+		_press_dir_actions(diff.normalized())
+		await get_tree().physics_frame
+	_release_move_actions()
+	return (target - pc.global_position).length() <= tol
+
+
+func _pc_walk_path(pc: PlayerController, wps: Array, tol: float = 6.0) -> bool:
+	for wp in wps:
+		if not await _pc_walk_to(pc, wp, 360, tol):
+			return false
+	return true
+
+
+func _pc_push_dir(pc: PlayerController, dir: Vector2, ticks: int = 45) -> Vector2:
+	_press_dir_actions(dir.normalized())
+	for _i in range(ticks):
+		await get_tree().physics_frame
+	_release_move_actions()
+	return pc.global_position
+
+
+func _run_supplement_verify() -> void:
+	_ensure_move_actions()
+	overlay_layer.visible = false
+	# 隐藏原预览占位角色，挂载项目真实 PlayerController（严格隔离，不触发存档/剧情/切场）
+	player.visible = false
+	player.position = Vector2(-500, -500)
+
+	GameState.is_in_game = true
+	GameState.spirit_roots = []
+	GameState.speed_buff_mult = 0.0
+	GameState.shield_hp = 0
+
+	var pc := PlayerController.new()
+	pc.name = "RealProjectPlayerController"
+	pc.position = DEFAULT_SPAWN
+	ysort.add_child(pc)
+	pc.set_camera_limits(MAP_SIZE)
+	pc.camera.position_smoothing_enabled = false
+	pc.camera.make_current()
+	await get_tree().process_frame
+	await get_tree().physics_frame
+
+	var sup_logs: Array[String] = []
+	sup_logs.append("PLAYER_CONTROLLER_CLASS: %s (radius=9.5, layer=%d, mask=%d, base_speed=%.1f)" % [
+		pc.get_script().resource_path, pc.collision_layer, pc.collision_mask, PlayerController.BASE_MOVE_SPEED
+	])
+
+	# 1A/1B: 真实 PlayerController 双向过桥
+	var deck_pts: Array = mb_root["bridge_layers"]["walkable_deck_centerline_local"]
+	var bridge_w2e: Array = [Vector2(968, 594)]
+	for dp in deck_pts:
+		bridge_w2e.append(BRIDGE_POS + Vector2(float(dp[0]), float(dp[1])))
+	bridge_w2e.append(Vector2(1176, 594))
+
+	pc.global_position = Vector2(968, 594)
+	var ok_w2e: bool = await _pc_walk_path(pc, bridge_w2e, 6.0)
+	sup_logs.append("S1A_PC_BRIDGE_WEST_TO_EAST: start=(968,594) end=%s result=%s" % [str(pc.global_position.round()), "PASS" if ok_w2e else "FAIL"])
+
+	var bridge_e2w: Array = bridge_w2e.duplicate()
+	bridge_e2w.reverse()
+	var ok_e2w: bool = await _pc_walk_path(pc, bridge_e2w, 6.0)
+	sup_logs.append("S1B_PC_BRIDGE_EAST_TO_WEST: start=(1176,594) end=%s result=%s" % [str(pc.global_position.round()), "PASS" if ok_e2w else "FAIL"])
+
+	# 1C~1F: 真实 PlayerController 古祠石阶上下 + 斜向切入阶底/阶顶
+	pc.global_position = Vector2(1372, 308)
+	var ok_up: bool = await _pc_walk_to(pc, Vector2(1372, 220), 220, 6.0)
+	sup_logs.append("S1C_PC_SHRINE_STAIRS_UP: start=(1372,308) end=%s result=%s" % [str(pc.global_position.round()), "PASS" if ok_up else "FAIL"])
+	var ok_dn: bool = await _pc_walk_to(pc, Vector2(1372, 308), 220, 6.0)
+	sup_logs.append("S1D_PC_SHRINE_STAIRS_DOWN: start=(1372,220) end=%s result=%s" % [str(pc.global_position.round()), "PASS" if ok_dn else "FAIL"])
+
+	pc.global_position = Vector2(1344, 308)
+	var ok_db: bool = await _pc_walk_to(pc, Vector2(1372, 266), 180, 6.0)
+	sup_logs.append("S1E_PC_SHRINE_STAIRS_DIAG_BOT: start=(1344,308) end=%s result=%s" % [str(pc.global_position.round()), "PASS" if ok_db else "FAIL"])
+	pc.global_position = Vector2(1400, 224)
+	var ok_dt: bool = await _pc_walk_to(pc, Vector2(1372, 266), 180, 6.0)
+	sup_logs.append("S1F_PC_SHRINE_STAIRS_DIAG_TOP: start=(1400,224) end=%s result=%s" % [str(pc.global_position.round()), "PASS" if ok_dt else "FAIL"])
+
+	# 1G~1I: 农田东篱开口上段挡人 + 下段挡人 + 开口双向进出
+	pc.global_position = Vector2(382, 718)
+	var eu_end: Vector2 = await _pc_push_dir(pc, Vector2.LEFT, 45)
+	var ok_eu: bool = eu_end.x >= 356.0
+	sup_logs.append("S1G_PC_FARM_EAST_FENCE_UPPER_BLOCK: start=(382,718) end=%s result=%s" % [str(eu_end.round()), "PASS" if ok_eu else "FAIL"])
+
+	pc.global_position = Vector2(382, 826)
+	var el_end: Vector2 = await _pc_push_dir(pc, Vector2.LEFT, 45)
+	var ok_el: bool = el_end.x >= 356.0
+	sup_logs.append("S1H_PC_FARM_EAST_FENCE_LOWER_BLOCK: start=(382,826) end=%s result=%s" % [str(el_end.round()), "PASS" if ok_el else "FAIL"])
+
+	pc.global_position = Vector2(384, 768)
+	var ok_gio: bool = await _pc_walk_path(pc, [Vector2(352, 768), Vector2(280, 768), Vector2(352, 768), Vector2(384, 768)], 6.0)
+	sup_logs.append("S1I_PC_FARM_EAST_GATE_IN_OUT: start=(384,768) end=%s result=%s" % [str(pc.global_position.round()), "PASS" if ok_gio else "FAIL"])
+
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SHOT_DIR))
+	var sf := FileAccess.open(ProjectSettings.globalize_path(SHOT_DIR + "/supplement_verify_results.txt"), FileAccess.WRITE)
+	for l in sup_logs:
+		print(l)
+		sf.store_line(l)
+	sf.close()
+
+	# 2. 1:1 实际游戏时间连续试玩录像（真实 PlayerController + 真实 InputMap + 内存暂存帧，零 I/O 卡顿、零加速、零跳剪！）
+	var out_dir: String = ""
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	for i in range(args.size() - 1):
+		if args[i] == "--video-dir":
+			out_dir = args[i + 1]
+	if out_dir == "":
+		out_dir = ProjectSettings.globalize_path(SHOT_DIR + "/tmp_rt_walk")
+	DirAccess.make_dir_recursive_absolute(out_dir)
+
+	var named_route: Array = [
+		["WP01_WestGate", Vector2(112, 550)],
+		["WP02_CommercialStreet", Vector2(240, 550)],
+		["WP03_MidStreet", Vector2(352, 544)],
+		["WP04_ClinicRoad", Vector2(480, 536)],
+		["WP05_PlazaWest", Vector2(608, 542)],
+		["WP06_AncientTreePlaza", Vector2(704, 538)],
+		["WP07_PlazaEast", Vector2(800, 532)],
+		["WP08_BridgeBranch", Vector2(864, 540)],
+		["WP09_WatermillTurn", Vector2(928, 566)],
+		["WP10_WatermillLane", Vector2(920, 526)],
+		["WP11_WatermillForecourt", Vector2(932, 496)],
+		["WP12_WatermillBack", Vector2(920, 526)],
+		["WP13_BridgeApproach", Vector2(928, 568)],
+		["WP14_BridgeWestLanding", Vector2(984, 594)],
+	]
+	for idx_d in range(deck_pts.size()):
+		var dp: Array = deck_pts[idx_d]
+		named_route.append(["WP15_BridgeDeck_%d" % idx_d, BRIDGE_POS + Vector2(float(dp[0]), float(dp[1]))])
+	named_route.append_array([
+		["WP16_BridgeEastLanding", Vector2(1152, 594)],
+		["WP17_EastBankJunction", Vector2(1248, 580)],
+		["WP18_EastRoadNorth", Vector2(1248, 416)],
+		["WP19_ShrineTrailBend", Vector2(1312, 336)],
+		["WP20_ShrineStairsBot", Vector2(1372, 308)],
+		["WP21_AncientShrineForecourt", Vector2(1372, 220)],
+	])
+
+	pc.global_position = Vector2(44, 548)
+	await get_tree().process_frame
+	await get_tree().physics_frame
+
+	var captured_imgs: Array[Image] = []
+	var rt_logs: Array[String] = []
+	rt_logs.append("WALKTHROUGH_CONTROLLER: %s" % pc.get_script().resource_path)
+	rt_logs.append("RAW_CAPTURE_FPS: 15.0 (1 frame per 4 physics ticks @ 60 Hz, 1:1 real-time)")
+	rt_logs.append("START: t=0.00s tick=0 pos=%s" % str(pc.global_position.round()))
+
+	var phys_ticks: int = 0
+	var wp_idx: int = 0
+	var max_total_ticks: int = 2400  # 40s 充裕上限，不加速
+	while wp_idx < named_route.size() and phys_ticks < max_total_ticks:
+		var wp_name: String = str(named_route[wp_idx][0])
+		var wp_pos: Vector2 = named_route[wp_idx][1]
+		var diff: Vector2 = wp_pos - pc.global_position
+		if diff.length() <= 7.0:
+			rt_logs.append("REACHED %s: t=%.2fs tick=%d pos=%s" % [wp_name, float(phys_ticks) / 60.0, phys_ticks, str(pc.global_position.round())])
+			wp_idx += 1
+			continue
+		_press_dir_actions(diff.normalized())
+		await get_tree().physics_frame
+		phys_ticks += 1
+		if phys_ticks % 4 == 0:
+			captured_imgs.append(get_viewport().get_texture().get_image())
+
+	_release_move_actions()
+	var route_complete: bool = (wp_idx >= named_route.size())
+	var elapsed_s: float = float(phys_ticks) / 60.0
+	rt_logs.append("ROUTE_STATUS: %s (waypoints=%d/%d)" % ["PASS" if route_complete else "FAIL", wp_idx, named_route.size()])
+	rt_logs.append("TOTAL_PHYSICS_TICKS: %d" % phys_ticks)
+	rt_logs.append("IN_GAME_ELAPSED_SECONDS: %.2f" % elapsed_s)
+	rt_logs.append("CAPTURED_FRAMES: %d (video_duration_at_15fps=%.2fs)" % [captured_imgs.size(), float(captured_imgs.size()) / 15.0])
+	rt_logs.append("FINAL_POS: %s" % str(pc.global_position.round()))
+
+	var rf := FileAccess.open(ProjectSettings.globalize_path(SHOT_DIR + "/walkthrough_realtime_log.txt"), FileAccess.WRITE)
+	for l in rt_logs:
+		print(l)
+		rf.store_line(l)
+	rf.close()
+
+	# 录像结束后再落盘全部内存帧，确保录制过程零 I/O 卡顿
+	for fi in range(captured_imgs.size()):
+		captured_imgs[fi].save_png("%s/frame_%04d.png" % [out_dir, fi])
+	print("RT_FRAMES_WRITTEN: ", captured_imgs.size())
+
+	# 3. 同步更新北端溪水修复后的同视角 2x 截图与 1600x1024 整图
+	pc.visible = false
+	player.visible = true
+	player.position = Vector2(1372, 224)
+	_update_player_anim(Vector2.DOWN, false, 0.0)
+	await _snap_view("02_zone_north_mountains_shrine_2x.png", Vector2(1280, 224), 2.0)
+
+	player.position = DEFAULT_SPAWN
+	_update_player_anim(Vector2.DOWN, false, 0.0)
+	await _snap_full_1600x1024("01_full_map_1600x1024.png")
+
 	get_tree().quit()

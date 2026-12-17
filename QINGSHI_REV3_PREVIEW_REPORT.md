@@ -114,3 +114,38 @@ Godot_v4.3-stable_win64_console.exe --path . --audio-driver Dummy --resolution 1
 1. **北端跌水瀑布层级**：北端 `water_waterfall_2tier` 在当前构图中位于上层山脊凹谷与北岸凹弧之间，视觉露出比例偏克制；若验收需要强化北端跌水存在感，可在正式接入时微调瀑布纵坐标（无需改动源图）。
 2. **古祠左崖水线裁切**：因 Batch-5.6D 单块山脊原图宽 311 px，古祠石阶左侧山崖采用了精灵 `region_rect` 裁切左侧 122 px 尾缘，避免草坡尾端伸入灵溪水面；碰撞矩形已同步收窄至陆侧实地。
 3. **本阶段暂不接入系统**：NPC 日程、任务交互点、正式传送门切场、昼夜灯光与存档坐标迁移均按蓝图要求严格保持隔离，待本轮 Rev3 整村预览评审通过后再进入下一阶段。
+
+---
+
+## 6. 验收补测记录（保留 `bc77daf`，基于 `rev3/qingshi-preview` 增量提交）
+
+### 6.1 项目真实 `PlayerController` 复测与农田东篱上下段补测（9/9 PASS）
+
+本次补测直接在隔离预览场景中实例化项目真实的 `res://scripts/player/player_controller.gd`（`radius = 9.5`, `layer = 2`, `mask = 1`, `BASE_MOVE_SPEED = 132.0`，且关闭任何存档/剧情/切场触发），全部通过真实 `InputMap`（`move_left` / `move_right` / `move_up` / `move_down`）按键驱动。完整原始日志见 `docs/screenshots/qingshi_rev3_preview/supplement_verify_results.txt`：
+
+| 补测项 | 起点 | 实测终点 | 结论 | 验证要点 |
+| --- | --- | --- | --- | --- |
+| `S1A_PC_BRIDGE_WEST_TO_EAST` | `(968, 594)` | `(1171, 593)` | **PASS** | 真实 `PlayerController` 西→东过桥 |
+| `S1B_PC_BRIDGE_EAST_TO_WEST` | `(1176, 594)` | `(973, 593)` | **PASS** | 真实 `PlayerController` 东→西过桥 |
+| `S1C_PC_SHRINE_STAIRS_UP` | `(1372, 308)` | `(1372, 224)` | **PASS** | 真实 `PlayerController` 沿古祠石阶上行 |
+| `S1D_PC_SHRINE_STAIRS_DOWN` | `(1372, 220)` | `(1372, 304)` | **PASS** | 真实 `PlayerController` 沿古祠石阶下行 |
+| `S1E_PC_SHRINE_STAIRS_DIAG_BOT` | `(1344, 308)` | `(1370, 270)` | **PASS** | 真实 `PlayerController` 阶底斜向切入 |
+| `S1F_PC_SHRINE_STAIRS_DIAG_TOP` | `(1400, 224)` | `(1374, 262)` | **PASS** | 真实 `PlayerController` 阶顶斜向切入 |
+| `S1G_PC_FARM_EAST_FENCE_UPPER_BLOCK` | `(382, 718)` | `(369, 718)` | **PASS** | 农田东篱开口上段（`y < 746`）向西推进被实墙阻挡 |
+| `S1H_PC_FARM_EAST_FENCE_LOWER_BLOCK` | `(382, 826)` | `(369, 826)` | **PASS** | 农田东篱开口下段（`y > 790`）向西推进被实墙阻挡 |
+| `S1I_PC_FARM_EAST_GATE_IN_OUT` | `(384, 768)` | `(380, 768)` | **PASS** | 农田东篱开口（`y = 768`）双向自由进出 |
+
+### 6.2 1:1 实际游戏时间连续试玩录像（不加速、不跳剪）
+
+- **录像文件**：`docs/screenshots/qingshi_rev3_preview/10_walkthrough_west_to_shrine.mp4`（1280×720，9.11 MB）
+- **控制源**：项目真实 `res://scripts/player/player_controller.gd` + 真实 `InputMap` 按键驱动，录制期间帧图像全内存暂存（录制结束后统一落盘），消除磁盘 I/O 对 60 Hz 物理步长的干扰
+- **原始帧率**：`15.0 FPS`（严格每 4 个 60 Hz 物理步采样 1 帧，1.00× 实际游戏时间）
+- **游戏内实际耗时**：`13.45s`（`807` 物理步；采集 `201` 帧，对应 15 FPS 视频时长 `13.40s`）
+- **完整途经点与终点日志**：`docs/screenshots/qingshi_rev3_preview/walkthrough_realtime_log.txt`（**27/27 途经点全部到达，`ROUTE_STATUS: PASS`**）：
+  - `t=0.00s` 起点西村口 `(44, 548)` → `t=0.47s` 牌坊 `(106, 549)` → `t=1.45s` 商街 `(235, 549)` → `t=4.97s` 古树广场 `(698, 540)` → `t=7.20s` 水磨坊前坪 `(930, 501)` → `t=8.13s` 桥西引道 `(979, 591)` → `t=8.23s~9.53s` 连续跨过分层石桥 7 轴点 → `t=10.32s` 东岸路口 `(1242, 582)` → `t=12.80s` 古祠石阶底 `(1367, 311)` → `t=13.45s` 终点古祠前庭 `(1371, 225)`
+
+### 6.3 北端溪水平切局部修复同视角对比
+
+- **对比图**：`docs/screenshots/qingshi_rev3_preview/11_north_creek_head_before_vs_after_2x.png`（同一 `2.0×` 相机 `(1280, 224)`，左：`bc77daf` 原版水平水缘；右：局部补充北岸石坎 `straight_n_01/02` + 凹弧 `arc_concave_04` + 岸石 `prop_03/04` 后的自然封闭溪源）
+- 同步更新 `02_zone_north_mountains_shrine_2x.png` 与 `01_full_map_1600x1024.png`，其余区域与整图构图零返工。
+

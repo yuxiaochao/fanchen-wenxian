@@ -1,0 +1,10 @@
+PLAYER_CONTROLLER_CLASS: res://scripts/player/player_controller.gd (radius=9.5, layer=2, mask=1, base_speed=132.0)
+S1A_PC_BRIDGE_WEST_TO_EAST: start=(968,594) end=(1171, 593) result=PASS
+S1B_PC_BRIDGE_EAST_TO_WEST: start=(1176,594) end=(973, 593) result=PASS
+S1C_PC_SHRINE_STAIRS_UP: start=(1372,308) end=(1372, 224) result=PASS
+S1D_PC_SHRINE_STAIRS_DOWN: start=(1372,220) end=(1372, 304) result=PASS
+S1E_PC_SHRINE_STAIRS_DIAG_BOT: start=(1344,308) end=(1370, 270) result=PASS
+S1F_PC_SHRINE_STAIRS_DIAG_TOP: start=(1400,224) end=(1374, 262) result=PASS
+S1G_PC_FARM_EAST_FENCE_UPPER_BLOCK: start=(382,718) end=(369, 718) result=PASS
+S1H_PC_FARM_EAST_FENCE_LOWER_BLOCK: start=(382,826) end=(369, 826) result=PASS
+S1I_PC_FARM_EAST_GATE_IN_OUT: start=(384,768) end=(380, 768) result=PASS
