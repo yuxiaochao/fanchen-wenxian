@@ -76,7 +76,8 @@ Godot_v4.3-stable_win64_console.exe --headless --path . res://tests/test_scene.t
 
 ## 4. 既有 45 项业务测试报告
 
-运行 `res://tests/test_scene.tscn`（Godot 4.3 `--headless`）：
+运行 `res://tests/test_scene.tscn`（Godot 4.3 `--headless`），原始完整输出与退出码已归档至 `docs/screenshots/qingshi_rev3_integration/business_45_tests_raw.txt`：
+- **退出码**：`EXIT_CODE: 0`
 - **通过**：**45 项**
 - **失败**：**0 项**
 - **跳过**：**0 项**
@@ -90,12 +91,23 @@ Godot_v4.3-stable_win64_console.exe --headless --path . res://tests/test_scene.t
 - **测试设备**：Windows PC / AMD Radeon RX 6750 GRE 12GB
 - **引擎与渲染**：Godot 4.3 Stable / OpenGL 3.3 Compatibility / 1280×720（同一进程连续采样 120 帧真实行走）
 
-| 指标 | 青石村 Rev2（旧程序化 1280×800） | 青石村 Rev3（正式接入 1600×1024） | 对比结论 |
+### 5.1 同进程连续切换采样（内存为同进程累计峰值）
+
+| 指标 | 青石村 Rev2（旧程序化 1280×800） | 青石村 Rev3（正式接入 1600×1024） |
+| --- | --- | --- |
+| 进村加载耗时 (`load_ms`) | `444.11 ms` | **`304.92 ms`** |
+| 连续走动帧率 (`walk_fps`) | `99.3 FPS`（均值 `10.07 ms/帧`） | **`146.4 FPS`**（均值 `6.83 ms/帧`） |
+| 场景节点数 (`nodes`) | `741` | `2676` |
+| 同进程累计峰值静态内存 (`peak_mem_mb`) | `110.6 MB`（同进程累计峰值） | `110.6 MB`（同进程累计峰值） |
+
+### 5.2 各自独立干净进程对比采样（Step 6A / Step 6B）
+
+| 指标 | 独立干净进程 Rev2 (`--qingshi-version=rev2`) | 独立干净进程 Rev3 (`--qingshi-version=rev3`) | 对比结论 |
 | --- | --- | --- | --- |
-| 进村加载耗时 (`load_ms`) | `444.11 ms` | **`304.92 ms`** | Rev3 加载快约 31%（无需逐像素动态生成大图纹理） |
-| 连续走动帧率 (`walk_fps`) | `99.3 FPS`（均值 `10.07 ms/帧`） | **`146.4 FPS`**（均值 `6.83 ms/帧`） | Rev3 远超 60 FPS 目标且帧时间更稳 |
-| 场景节点数 (`nodes`) | `741` | `2676` | 独立地表/植被/建筑节点增多，但合批渲染帧率依然 >145 FPS |
-| 进程峰值静态内存 (`peak_mem_mb`) | `110.6 MB` | **`110.6 MB`** | 内存峰值持平无明显增长 |
+| 进村加载耗时 (`load_ms`) | `511.06 ms` | **`314.96 ms`** | Rev3 加载快约 38% |
+| 连续走动帧率 (`walk_fps`) | `145.2 FPS`（`6.88 ms/帧`） | **`145.8 FPS`**（`6.86 ms/帧`） | 两者均稳定 >145 FPS |
+| 场景节点数 (`nodes`) | `739` | `2680` | 节点数增加未造成帧率回落 |
+| 各自独立进程峰值静态内存 (`isolated_peak_mem_mb`) | `93.9 MB` | `100.1 MB` | Rev3 净增约 `+6.2 MB`（+6.6%） |
 
 ---
 
@@ -103,3 +115,25 @@ Godot_v4.3-stable_win64_console.exe --headless --path . res://tests/test_scene.t
 
 1. **报告勘误已修正**：已更新 `QINGSHI_REV3_PREVIEW_REPORT.md` 第 1 节与第 4C 节，将录像命令统一为 `--supplement-verify`，并明确分开写明游戏内实际耗时 **`13.45s`**（807 物理步）与输出视频时长 **`201 帧 / 15.0 FPS = 13.40s`**，移除旧版 `8.25s` 作为当前录像的描述。
 2. **非阻塞说明**：正式 `PlayerController` 当前仍加载项目原有 `assets/characters/player_mortal.png` 角色贴图（未替换为 Batch-2B 4×5 图集），按本阶段“不再改美术”约束保持原状，留待后续角色正式换装阶段统一切换。
+
+---
+
+## 7. 合并前专项补测记录（保留 `00d69b3`，全独立进程验证）
+
+完整原始日志：`docs/screenshots/qingshi_rev3_integration/merge_gate_results.txt`（全部 7 个独立进程 `EXIT_CODE: 0`，使用隔离 `--test-save-dir=user://tmp_merge_gate_saves`，测试后自动清理，零触碰真实存档）。
+
+### 7.1 Rev3 古祠 `(1372, 225)` 存档 → Rev2 回退读档走动再存再读 → 切回 Rev3 全链路
+
+| 步骤（独立进程） | 模式参数 | 实际落点与走动校验 | 迁移模式与版本标记 | 结论 |
+| --- | --- | --- | --- | --- |
+| `MG1` Rev3 存档 | `--qingshi-version=rev3` | 古祠存档 `(1372, 225)` | `layout_vers={"qingshi_village":"rev3"}` | **PASS** |
+| `MG2` Rev2 读同一副本并走动再存 | `--qingshi-version=rev2` | 越界安全迁移至 **`(240, 340)`**；真实 `move_right` 走动 30 帧至 **`(306, 340)`**（`dist=66.0px`）后重存 | `rev3_to_rev2_migrated_safe`，标记更新为 `"rev2"` | **PASS** |
+| `MG3` Rev2 退出再读 | `--qingshi-version=rev2` | 精确保持 **`(306, 340)`**，无重复迁移 | `already_rev2_skip`，标记保持 `"rev2"` | **PASS** |
+| `MG4` 切回 Rev3 读同一副本 | `--qingshi-version=rev3` | 识别到 `"rev2"` 未跳过检查，校验 `(306, 340)` 无障碍后保留落点 **`(306, 340)`**；真实 `move_down` 走至 **`(306, 395)`**（`dist=55.0px`） | `old_save_kept_valid`，标记更新为 `"rev3"` | **PASS** |
+
+### 7.2 Rev3 古祠聚灵蒲团真按键修炼 & 临川城（异图）采集/宝箱防重发回归
+
+- `MG5_REV3_SHRINE_CUSHION_REAL_KEY_E`：**PASS** — 在 Rev3 古祠前庭 `(1372, 224)` 保留原版 `meditation_mat`（`label="古祠聚灵蒲团"`, `qi_bonus=0.45`）；角色站立自动识别 `qi_bonus=0.45` 与提示 `按 E 在【古祠聚灵蒲团】打坐吐纳 (灵气+0.45)`，发送真实按键 `KEY_E` 成功触发修炼（`cultivation_exp: 0.0 -> 77.2`，`shichen: 15 -> 17`）。
+- `MG6_OTHER_MAP_LINCHUAN_GATHER`：**PASS** — 临川城采集点 `lc_herb_1` 实测触发：`qingxin_grass` `0→1`，节点正常销毁无报错，`harvested_nodes["lc_herb_1"] = true`。
+- `MG7_OTHER_MAP_LINCHUAN_CHEST_NO_DUP`：**PASS** — 临川城宝箱 `chest_lc_inn` 首次开启发放 `zhixue_herb 0→2`、`stone_chipped 10→18`；第二次触发严格拦截，奖励保持 `(zx:2, sc:18)` 零重复发放。
+

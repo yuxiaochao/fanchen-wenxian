@@ -3,13 +3,37 @@ extends Node
 
 const SAVE_VERSION: String = "1.0.0"
 const DEFAULT_SAVE_DIR: String = "user://saves"
+const PLAYTEST_SAVE_DIR: String = "user://saves_rev3_playtest"
 const FALLBACK_SAVE_DIR: String = "res://.saves"
 const MAX_SLOT: int = 3 # 0=自动存档, 1..3=手动存档槽
 
 var active_save_dir: String = DEFAULT_SAVE_DIR
+var is_playtest_isolated: bool = false
 
 
 func _ready() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--test-save-dir="):
+			var custom_dir: String = arg.substr("--test-save-dir=".length())
+			if custom_dir != "":
+				active_save_dir = custom_dir
+				DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(active_save_dir))
+				return
+	is_playtest_isolated = OS.has_feature("rev3_playtest") or ("--playtest-saves" in OS.get_cmdline_user_args())
+	if is_playtest_isolated:
+		# 试玩版严格使用独立存档目录（优先与 exe 同级 playtest_saves，其次 user://saves_rev3_playtest），绝不读取/迁移/覆盖正式存档
+		if OS.has_feature("standalone"):
+			var exe_save_dir: String = OS.get_executable_path().get_base_dir().path_join("playtest_saves")
+			if DirAccess.make_dir_recursive_absolute(exe_save_dir) == OK:
+				var probe_exe := FileAccess.open(exe_save_dir.path_join(".probe"), FileAccess.WRITE)
+				if probe_exe != null:
+					probe_exe.close()
+					DirAccess.remove_absolute(exe_save_dir.path_join(".probe"))
+					active_save_dir = exe_save_dir
+					return
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(PLAYTEST_SAVE_DIR))
+		active_save_dir = PLAYTEST_SAVE_DIR
+		return
 	var err := DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(DEFAULT_SAVE_DIR))
 	if err == OK:
 		var probe := FileAccess.open(DEFAULT_SAVE_DIR + "/.probe", FileAccess.WRITE)

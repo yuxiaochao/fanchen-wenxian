@@ -121,7 +121,7 @@ func load_map(map_id: String, player: PlayerController, spawn_pos: Vector2) -> v
 		_build_portals(rev3_cfg, spirit_pts)
 		_build_gather_nodes(rev3_cfg)
 		_build_chests(rev3_cfg)
-		_build_rev3_interactive_props(rev3_ent["interactive_props"])
+		_build_rev3_interactive_props(rev3_ent["interactive_props"], spirit_pts)
 		_build_npcs(map_id, rev3_ent["npcs"])
 		final_spawn = _resolve_rev3_spawn(spawn_pos, from_save, prev_map_id, rev3_ent["return_portal_remap"])
 	else:
@@ -133,6 +133,8 @@ func load_map(map_id: String, player: PlayerController, spawn_pos: Vector2) -> v
 		_build_chests(cfg)
 		_build_npcs(map_id)
 		_build_enemies(cfg)
+		if map_id == "qingshi_village":
+			final_spawn = _resolve_rev2_spawn(spawn_pos, from_save, cfg)
 
 	if map_id == "ancient_cave":
 		_build_ancient_cave_mechanisms(cfg, spirit_pts)
@@ -688,15 +690,73 @@ func _spawn_chest_node(ch: Dictionary) -> Node2D:
 	return holder
 
 
-func _build_rev3_interactive_props(props_list: Array) -> void:
+func _build_rev3_interactive_props(props_list: Array, spirit_pts: Array[Vector2]) -> void:
 	for p in props_list:
-		var b_copy: Dictionary = {"type": str(p["type"])}
-		var inter := _create_callback_interactable(
-			p["pos"],
-			str(p["prompt"]),
-			func(): _on_building_interacted(b_copy)
-		)
-		ysort_layer.add_child(inter)
+		var ptype: String = str(p["type"])
+		var pos: Vector2 = p["pos"]
+		if ptype == "meditation_mat":
+			var b_cfg: Dictionary = {"type": "meditation_mat", "label": str(p.get("label", "古祠聚灵蒲团")), "qi_bonus": float(p.get("qi_bonus", 0.45))}
+			var node := Node2D.new()
+			node.position = pos
+			node.z_index = -10
+			var spr := Sprite2D.new()
+			spr.texture = _get_tex("res://assets/environments/meditation_mat.png")
+			node.add_child(spr)
+			var lbl := Label.new()
+			lbl.text = str(b_cfg["label"])
+			lbl.add_theme_font_size_override("font_size", 10)
+			lbl.add_theme_color_override("font_color", Color(0.92, 0.86, 0.68))
+			lbl.add_theme_color_override("font_outline_color", Color(0.05, 0.08, 0.10, 0.95))
+			lbl.add_theme_constant_override("outline_size", 3)
+			lbl.position = Vector2(-65, 16)
+			lbl.custom_minimum_size = Vector2(130, 16)
+			lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			node.add_child(lbl)
+			node.add_to_group("context_zones")
+			node.set_meta("qi_bonus", float(b_cfg["qi_bonus"]))
+			ground_layer.add_child(node)
+			spirit_pts.append(pos + Vector2(0, -18))
+			var inter := _create_callback_interactable(pos, _get_building_prompt(b_cfg), func(): _on_building_interacted(b_cfg))
+			ysort_layer.add_child(inter)
+		else:
+			var b_copy: Dictionary = {"type": ptype}
+			var inter := _create_callback_interactable(pos, str(p["prompt"]), func(): _on_building_interacted(b_copy))
+			ysort_layer.add_child(inter)
+
+
+func _is_rev2_pos_blocked(pos: Vector2, cfg: Dictionary) -> bool:
+	if pos.x < 48.0 or pos.x > map_size.x - 48.0 or pos.y < 48.0 or pos.y > map_size.y - 48.0:
+		return true
+	for b in cfg.get("buildings", []):
+		var btype: String = str(b.get("type", ""))
+		if btype == "meditation_mat":
+			continue
+		var bp := Vector2(float(b["pos"][0]), float(b["pos"][1]))
+		var hw: float = 68.0 if btype in ["house_village", "house_elder", "house_town", "ancient_shrine"] else 30.0
+		var hh: float = 30.0 if btype in ["house_village", "house_elder", "house_town", "ancient_shrine"] else 22.0
+		if absf(pos.x - bp.x) <= hw and absf(pos.y - (bp.y - 10.0)) <= hh:
+			return true
+	return false
+
+
+func _resolve_rev2_spawn(raw_pos: Vector2, from_save: bool, cfg: Dictionary) -> Vector2:
+	if not from_save:
+		return raw_pos
+	var layout_ver: String = str(GameState.map_layout_versions.get("qingshi_village", ""))
+	var blocked: bool = _is_rev2_pos_blocked(raw_pos, cfg)
+	if layout_ver == "rev2" and not blocked:
+		last_migration_info = {"mode": "already_rev2_skip", "raw_pos": raw_pos, "final_pos": raw_pos, "migrated": false}
+		return raw_pos
+	var safe_pos: Vector2 = Vector2(240, 340) if blocked else raw_pos
+	GameState.map_layout_versions["qingshi_village"] = "rev2"
+	last_migration_info = {
+		"mode": "rev3_to_rev2_migrated_safe" if blocked else "rev3_to_rev2_kept_valid",
+		"raw_pos": raw_pos,
+		"final_pos": safe_pos,
+		"was_blocked": blocked,
+		"migrated": blocked
+	}
+	return safe_pos
 
 
 func _resolve_rev3_spawn(raw_pos: Vector2, from_save: bool, prev_map_id: String, remap_list: Array) -> Vector2:

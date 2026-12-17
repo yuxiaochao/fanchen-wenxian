@@ -1,0 +1,44 @@
+=== STEP 1: Save in Rev3 at (1372,225) ===
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.11.2.261112 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon RX 6750 GRE 12GB
+
+[PASS] MG1_SAVE_REV3_SHRINE | ver=rev3 saved_pos=(1372, 225) layout_vers={ "qingshi_village": "rev3" }
+EXIT_CODE: 0
+=== STEP 2: Load in Rev2, Walk & Re-save ===
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.11.2.261112 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon RX 6750 GRE 12GB
+
+[PASS] MG2_LOAD_REV2_WALK_RESAVE | land=(240, 340) walked=(306, 340) dist=66.0 mode=rev3_to_rev2_migrated_safe layout_vers={ "qingshi_village": "rev2" }
+EXIT_CODE: 0
+=== STEP 3: Reload same save in Rev2 ===
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.11.2.261112 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon RX 6750 GRE 12GB
+
+[PASS] MG3_RELOAD_REV2_PRESERVED | pos=(306, 340) mode=already_rev2_skip layout_vers={ "qingshi_village": "rev2" }
+EXIT_CODE: 0
+=== STEP 4: Switch back to Rev3 & Load ===
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.11.2.261112 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon RX 6750 GRE 12GB
+
+[PASS] MG4_SWITCH_BACK_REV3 | raw=(306.0002, 340) land=(306, 340) walked=(306, 395) dist=55.0 mode=old_save_kept_valid layout_vers={ "qingshi_village": "rev3" }
+EXIT_CODE: 0
+=== STEP 5: Rev3 Shrine Cushion (Real KEY_E) + Linchuan Gather & Chest No-Dup ===
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.11.2.261112 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon RX 6750 GRE 12GB
+
+[PASS] MG5_REV3_SHRINE_CUSHION_REAL_KEY_E | qi_bonus=0.45 prompt='按 E 在【古祠聚灵蒲团】打坐吐纳 (灵气+0.45)' exp=0.0->77.2 shichen=15->17
+[PASS] MG6_OTHER_MAP_LINCHUAN_GATHER | item=qingxin_grass(0->1) harvested=true
+[PASS] MG7_OTHER_MAP_LINCHUAN_CHEST_NO_DUP | 1st=(zx:0->2,sc:10->18) 2nd=(zx:2,sc:18)
+EXIT_CODE: 0
+=== STEP 6A: Clean Separate Process Perf - REV2 ===
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.11.2.261112 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon RX 6750 GRE 12GB
+
+CLEAN_PERF_REV2: load_ms=511.06 walk_fps=145.2 avg_frame_ms=6.88 nodes=739 isolated_peak_mem_mb=93.9
+EXIT_CODE: 0
+=== STEP 6B: Clean Separate Process Perf - REV3 ===
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.11.2.261112 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon RX 6750 GRE 12GB
+
+CLEAN_PERF_REV3: load_ms=314.96 walk_fps=145.8 avg_frame_ms=6.86 nodes=2680 isolated_peak_mem_mb=100.1
+EXIT_CODE: 0
