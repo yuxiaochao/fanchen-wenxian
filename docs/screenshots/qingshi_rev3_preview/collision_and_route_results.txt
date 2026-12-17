@@ -1,0 +1,18 @@
+T01_SPAWN_AND_WEST_GATE_ROUNDTRIP: start=(704,520) end=(698, 544) result=PASS
+T02_PLAZA_ANCIENT_TREE_LOOP: start=(704,544) end=(707, 518) result=PASS
+T03_DOOR_PlayerHouse: start=(352, 544) target=(254, 318) end=(257, 321) result=PASS
+T03_DOOR_GeneralStore: start=(240, 552) target=(258, 502) end=(256, 506) result=PASS
+T03_DOOR_MedicalHall: start=(486, 536) target=(500, 366) end=(500, 372) result=PASS
+T03_DOOR_ElderHouse: start=(834, 434) target=(848, 344) end=(847, 349) result=PASS
+T03_DOOR_Blacksmith: start=(448, 538) target=(602, 726) end=(601, 730) result=PASS
+T03_DOOR_Watermill: start=(928, 568) target=(932, 496) end=(931, 500) result=PASS
+T03_DOOR_VillagerHouseAhu: start=(1248, 580) target=(1344, 542) end=(1343, 546) result=PASS
+T03_DOOR_AncientShrine: start=(1248, 580) target=(1372, 220) end=(1372, 225) result=PASS
+T04A_BRIDGE_WEST_TO_EAST: start=(968,594) end=(1172, 594) result=PASS
+T04B_BRIDGE_EAST_TO_WEST: start=(1176,594) end=(971, 594) result=PASS
+T04C_WATER_BLOCK_NORTH_OF_BRIDGE: start=(996,540) end=(1040, 540) result=PASS
+T04D_WATER_BLOCK_SOUTH_OF_BRIDGE: start=(992,636) end=(1000, 636) result=PASS
+T05A_FARMLAND_EAST_GATE_IN_OUT: start=(384,768) end=(380, 768) result=PASS
+T05B_FARMLAND_PERIMETER_BLOCK: N_y=656.5(PASS) S_y=876.5(PASS) W_x=112.5(PASS)
+T06_SOUTH_FLORA_AND_R5_VIEWPOINT: trunk_block=PASS canopy_pass=PASS r5_viewpoint=PASS
+T07_SHRINE_STAIRS_CLIFF_BOUND: up=PASS dn=PASS diag_bot=PASS diag_top=PASS cliffL=PASS cliffR=PASS bound=PASS

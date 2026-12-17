@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/tests/qingshi_rev3_preview.gd" id="1"]
+
+[node name="QingshiRev3Preview" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
