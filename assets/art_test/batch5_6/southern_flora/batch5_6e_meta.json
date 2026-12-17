@@ -1,0 +1,373 @@
+{
+  "batch": "Batch-5.6E Southern Flora",
+  "raw": "res://assets/raw/chatgpt_batch5_6e_southern_flora.png",
+  "sha256_verified": "13ddc23503ba6962fceaba87c5e4a5219124c9c67e34cd9f62f204c3631498b3",
+  "raw_size": [
+    1536,
+    1024
+  ],
+  "alpha_threshold": 150,
+  "resample": "NEAREST",
+  "items": {
+    "camphor": {
+      "kind": "tree",
+      "res_path": "res://assets/art_test/batch5_6/southern_flora/camphor.png",
+      "raw_mask_bbox_xyxy": [
+        9,
+        10,
+        354,
+        441
+      ],
+      "attached_detail_ccs": 0,
+      "scale_factor": 0.3202,
+      "size": [
+        110,
+        138
+      ],
+      "anchor_px": [
+        51,
+        135
+      ],
+      "sprite_offset_uncentered": [
+        -51,
+        -135
+      ],
+      "blocks_movement": true,
+      "collision_size": [
+        20,
+        10
+      ],
+      "detached_ccs_after_nearest": 0
+    },
+    "oak": {
+      "kind": "tree",
+      "res_path": "res://assets/art_test/batch5_6/southern_flora/oak.png",
+      "raw_mask_bbox_xyxy": [
+        341,
+        56,
+        807,
+        441
+      ],
+      "attached_detail_ccs": 0,
+      "scale_factor": 0.3195,
+      "size": [
+        149,
+        123
+      ],
+      "anchor_px": [
+        74,
+        120
+      ],
+      "sprite_offset_uncentered": [
+        -74,
+        -120
+      ],
+      "blocks_movement": true,
+      "collision_size": [
+        22,
+        10
+      ],
+      "detached_ccs_after_nearest": 0
+    },
+    "elm": {
+      "kind": "tree",
+      "res_path": "res://assets/art_test/batch5_6/southern_flora/elm.png",
+      "raw_mask_bbox_xyxy": [
+        827,
+        11,
+        1184,
+        441
+      ],
+      "attached_detail_ccs": 1,
+      "scale_factor": 0.3209,
+      "size": [
+        115,
+        138
+      ],
+      "anchor_px": [
+        35,
+        135
+      ],
+      "sprite_offset_uncentered": [
+        -35,
+        -135
+      ],
+      "blocks_movement": true,
+      "collision_size": [
+        16,
+        9
+      ],
+      "detached_ccs_after_nearest": 1
+    },
+    "persimmon": {
+      "kind": "tree",
+      "res_path": "res://assets/art_test/batch5_6/southern_flora/persimmon.png",
+      "raw_mask_bbox_xyxy": [
+        1213,
+        123,
+        1523,
+        441
+      ],
+      "attached_detail_ccs": 0,
+      "scale_factor": 0.3208,
+      "size": [
+        99,
+        102
+      ],
+      "anchor_px": [
+        38,
+        99
+      ],
+      "sprite_offset_uncentered": [
+        -38,
+        -99
+      ],
+      "blocks_movement": true,
+      "collision_size": [
+        14,
+        8
+      ],
+      "detached_ccs_after_nearest": 0
+    },
+    "sapling": {
+      "kind": "tree",
+      "res_path": "res://assets/art_test/batch5_6/southern_flora/sapling.png",
+      "raw_mask_bbox_xyxy": [
+        65,
+        485,
+        273,
+        753
+      ],
+      "attached_detail_ccs": 0,
+      "scale_factor": 0.3209,
+      "size": [
+        67,
+        86
+      ],
+      "anchor_px": [
+        33,
+        83
+      ],
+      "sprite_offset_uncentered": [
+        -33,
+        -83
+      ],
+      "blocks_movement": true,
+      "collision_size": [
+        10,
+        6
+      ],
+      "detached_ccs_after_nearest": 0
+    },
+    "tea_shrub": {
+      "kind": "shrub",
+      "res_path": "res://assets/art_test/batch5_6/southern_flora/tea_shrub.png",
+      "raw_mask_bbox_xyxy": [
+        387,
+        541,
+        664,
+        743
+      ],
+      "attached_detail_ccs": 0,
+      "scale_factor": 0.2376,
+      "size": [
+        66,
+        48
+      ],
+      "anchor_px": [
+        31,
+        45
+      ],
+      "sprite_offset_uncentered": [
+        -31,
+        -45
+      ],
+      "blocks_movement": true,
+      "collision_size": [
+        22,
+        10
+      ],
+      "detached_ccs_after_nearest": 0
+    },
+    "hedge": {
+      "kind": "shrub",
+      "res_path": "res://assets/art_test/batch5_6/southern_flora/hedge.png",
+      "raw_mask_bbox_xyxy": [
+        720,
+        510,
+        1187,
+        745
+      ],
+      "attached_detail_ccs": 0,
+      "scale_factor": 0.2383,
+      "size": [
+        111,
+        56
+      ],
+      "anchor_px": [
+        54,
+        53
+      ],
+      "sprite_offset_uncentered": [
+        -54,
+        -53
+      ],
+      "blocks_movement": true,
+      "collision_size": [
+        56,
+        12
+      ],
+      "detached_ccs_after_nearest": 0
+    },
+    "bamboo": {
+      "kind": "tree",
+      "res_path": "res://assets/art_test/batch5_6/southern_flora/bamboo.png",
+      "raw_mask_bbox_xyxy": [
+        1233,
+        466,
+        1474,
+        751
+      ],
+      "attached_detail_ccs": 0,
+      "scale_factor": 0.3193,
+      "size": [
+        77,
+        91
+      ],
+      "anchor_px": [
+        33,
+        88
+      ],
+      "sprite_offset_uncentered": [
+        -33,
+        -88
+      ],
+      "blocks_movement": true,
+      "collision_size": [
+        16,
+        8
+      ],
+      "detached_ccs_after_nearest": 1
+    },
+    "moss_log": {
+      "kind": "prop",
+      "res_path": "res://assets/art_test/batch5_6/southern_flora/moss_log.png",
+      "raw_mask_bbox_xyxy": [
+        33,
+        834,
+        337,
+        978
+      ],
+      "attached_detail_ccs": 0,
+      "scale_factor": 0.2083,
+      "size": [
+        63,
+        30
+      ],
+      "anchor_px": [
+        21,
+        27
+      ],
+      "sprite_offset_uncentered": [
+        -21,
+        -27
+      ],
+      "blocks_movement": true,
+      "collision_size": [
+        40,
+        10
+      ],
+      "detached_ccs_after_nearest": 0
+    },
+    "fern_rocks": {
+      "kind": "rock",
+      "res_path": "res://assets/art_test/batch5_6/southern_flora/fern_rocks.png",
+      "raw_mask_bbox_xyxy": [
+        387,
+        821,
+        719,
+        981
+      ],
+      "attached_detail_ccs": 0,
+      "scale_factor": 0.2125,
+      "size": [
+        71,
+        34
+      ],
+      "anchor_px": [
+        40,
+        31
+      ],
+      "sprite_offset_uncentered": [
+        -40,
+        -31
+      ],
+      "blocks_movement": true,
+      "collision_size": [
+        34,
+        12
+      ],
+      "detached_ccs_after_nearest": 0
+    },
+    "daisies": {
+      "kind": "grass",
+      "res_path": "res://assets/art_test/batch5_6/southern_flora/daisies.png",
+      "raw_mask_bbox_xyxy": [
+        796,
+        849,
+        1112,
+        978
+      ],
+      "attached_detail_ccs": 2,
+      "scale_factor": 0.1318,
+      "size": [
+        42,
+        17
+      ],
+      "anchor_px": [
+        21,
+        15
+      ],
+      "sprite_offset_uncentered": [
+        -21,
+        -15
+      ],
+      "blocks_movement": false,
+      "collision_size": [
+        0,
+        0
+      ],
+      "detached_ccs_after_nearest": 8
+    },
+    "seed_grass": {
+      "kind": "grass",
+      "res_path": "res://assets/art_test/batch5_6/southern_flora/seed_grass.png",
+      "raw_mask_bbox_xyxy": [
+        1208,
+        820,
+        1496,
+        978
+      ],
+      "attached_detail_ccs": 3,
+      "scale_factor": 0.1392,
+      "size": [
+        40,
+        22
+      ],
+      "anchor_px": [
+        19,
+        20
+      ],
+      "sprite_offset_uncentered": [
+        -19,
+        -20
+      ],
+      "blocks_movement": false,
+      "collision_size": [
+        0,
+        0
+      ],
+      "detached_ccs_after_nearest": 10
+    }
+  }
+}
