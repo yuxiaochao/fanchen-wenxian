@@ -11,7 +11,7 @@
       "description": "你生于偏远的青石村，近日后山古祠夜半常现奇异青光。先向村长陈伯请安，再去西南农田（经农田东口进入）采集两株【止血草】回村长处复命。",
       "objectives": [
         {"type": "talk", "target": "elder_chen", "count": 1, "label": "在古树广场北侧与村长陈伯交谈"},
-        {"type": "collect", "target": "zhixue_herb", "count": 2, "label": "从西南农田东口进入采集止血草"}
+        {"type": "collect", "target": "zhixue_herb", "count": 2, "label": "从西南农田东口进入采集止血草", "guide_label": "西南农田采止血草", "guide_map": "qingshi_village"}
       ],
       "rewards": {
         "items": [{"item_id": "mortal_wood_stick", "count": 1}],
@@ -102,8 +102,8 @@
       "turn_in_npc": "master_wanbao",
       "description": "从【青云坊市】东侧山径进入【落霞森林】。凝露灵草分别长在溪西和石桥东南；过林中石桥往东北，可在遗迹的古旧宝箱找到【古修洞府残图】，也可从劫修身上取得。集齐后经树林北口回万宝阁，向钱万钧复命。",
       "objectives": [
-        {"type": "collect", "target": "ninglu_herb", "count": 2, "label": "从坊市东侧入林，采两株凝露灵草"},
-        {"type": "collect", "target": "cave_map_fragment", "count": 1, "label": "到林东北遗迹寻宝箱，或从劫修取得残图"}
+        {"type": "collect", "target": "ninglu_herb", "count": 2, "label": "从坊市东侧入林，采两株凝露灵草", "guide_label": "在溪西与石桥东南采凝露灵草", "guide_map": "luoxia_forest"},
+        {"type": "collect", "target": "cave_map_fragment", "count": 1, "label": "到林东北遗迹寻宝箱，或从劫修取得残图", "guide_label": "到森林东北遗迹找残图", "guide_map": "luoxia_forest"}
       ],
       "rewards": {
         "items": [
@@ -126,8 +126,8 @@
       "description": "按残图指引穿过【隐雾山脉】进入【古修洞府】。按五行相生之序（金->水->木->火->土）激活石碑破除禁制，击败傀儡守卫，在太虚传承祭坛择取机缘，并突破至【炼气二层】或更高境界！",
       "objectives": [
         {"type": "visit_map", "target": "ancient_cave", "count": 1, "label": "踏入秘境【古修洞府】"},
-        {"type": "world_flag", "target": "cave_puzzle_solved", "count": 1, "label": "破解洞府五行石碑禁制"},
-        {"type": "world_flag", "target": "cave_legacy_claimed", "count": 1, "label": "在太虚祭坛择取古修核心机缘"},
+        {"type": "world_flag", "target": "cave_puzzle_solved", "count": 1, "label": "破解洞府五行石碑禁制", "guide_label": "破解五行石碑禁制", "guide_map": "ancient_cave"},
+        {"type": "world_flag", "target": "cave_legacy_claimed", "count": 1, "label": "在太虚祭坛择取古修核心机缘", "guide_label": "到太虚祭坛择取传承", "guide_map": "ancient_cave"},
         {"type": "reach_realm_order", "target": "qi_2", "min_layer": 2, "count": 1, "label": "修为精进至【炼气二层】及以上"}
       ],
       "rewards": {

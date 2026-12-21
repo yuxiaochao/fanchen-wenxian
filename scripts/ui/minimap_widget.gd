@@ -2,7 +2,50 @@ class_name MinimapWidget
 extends Control
 ## 右上角实时古风舆图缩略小地图：动态绘制当前区域地形、溪流、建筑、传送点、NPC、妖兽与玩家实时方位
 
+const ROUTE_HIGHLIGHT_RANGE := 156.0
 var _pulse: float = 0.0
+var _route_exit_id: String = ""
+
+
+## 只推荐当前区域的下一座传送口。仅用于显示，不操纵玩家。
+func set_task_destination(destination: String) -> String:
+	_route_exit_id = _next_area(GameState.current_map_id, destination)
+	var portal := get_route_portal()
+	return str(portal.get_meta("portal_label", "")) if portal != null else ""
+
+
+func get_route_portal() -> Node2D:
+	if _route_exit_id.is_empty():
+		return null
+	for portal in get_tree().get_nodes_in_group("map_portals"):
+		if portal is Node2D and not portal.is_queued_for_deletion() and str(portal.get_meta("portal_destination", "")) == _route_exit_id:
+			return portal as Node2D
+	return null
+
+
+func is_route_portal_near() -> bool:
+	var portal := get_route_portal()
+	return portal != null and GameState.player_pos.distance_squared_to(portal.global_position) <= ROUTE_HIGHLIGHT_RANGE * ROUTE_HIGHLIGHT_RANGE
+
+
+func _next_area(start: String, goal: String) -> String:
+	if goal.is_empty() or goal == start:
+		return ""
+	var queue: Array[String] = [start]
+	var first_hops: Dictionary = {start: ""}
+	var cursor := 0
+	while cursor < queue.size():
+		var area := queue[cursor]
+		cursor += 1
+		for edge in DataManager.get_map(area).get("portals", []):
+			var next := str(edge.get("target_map", ""))
+			if next.is_empty() or first_hops.has(next):
+				continue
+			first_hops[next] = next if area == start else first_hops[area]
+			if next == goal:
+				return str(first_hops[next])
+			queue.append(next)
+	return ""
 
 
 func _ready() -> void:
@@ -34,13 +77,23 @@ func _draw() -> void:
 	draw_rect(rect, bg_col)
 
 	var sz_arr: Array = mcfg.get("size", [1280, 800])
-	var mw := maxf(1.0, float(sz_arr[0]))
-	var mh := maxf(1.0, float(sz_arr[1]))
-	var sx := size.x / mw
-	var sy := size.y / mh
+	var map_extents := Vector2(float(sz_arr[0]), float(sz_arr[1]))
+	var world := get_tree().get_first_node_in_group("world_map_builder") as WorldMapBuilder
+	if world != null and world.current_map_id == GameState.current_map_id:
+		map_extents = world.map_size
+	var mw := maxf(1.0, map_extents.x)
+	var mh := maxf(1.0, map_extents.y)
+	var scale_xy := Vector2(size.x / mw, size.y / mh)
+	var sx := scale_xy.x
+	var sy := scale_xy.y
 
-	# 绘制弯曲溪流轨迹
-	if GameState.current_map_id in ["qingshi_village", "luoxia_forest"]:
+	# Rev3 使用实景水域轮廓，不在小地图上画旧版的溪流。
+	var water := world.get_minimap_water_polygon().duplicate() if world != null else PackedVector2Array()
+	if water.size() >= 3:
+		for i in range(water.size()):
+			water[i] *= scale_xy
+		draw_colored_polygon(water, Color(0.28, 0.54, 0.58, 0.9))
+	elif GameState.current_map_id in ["qingshi_village", "luoxia_forest"]:
 		var pts := PackedVector2Array()
 		for i in range(16):
 			var wy := float(i) * (mh / 15.0)
@@ -57,10 +110,19 @@ func _draw() -> void:
 		var bcol := Color(0.66, 0.56, 0.42, 0.92) if btype != "ancient_shrine" else Color(0.42, 0.78, 0.74, 0.95)
 		draw_rect(Rect2(bp - Vector2(4, 3), Vector2(8, 6)), bcol)
 
-	# 绘制区域连通传送点
-	for p in mcfg.get("portals", []):
-		var pp := Vector2(float(p["pos"][0]) * sx, float(p["pos"][1]) * sy)
-		draw_circle(pp, 3.6, Color(0.45, 0.86, 0.82, 0.9))
+	# 使用场景真实出口坐标（包括青石村 Rev3）。只有任务出口在近处亮起。
+	var highlighted := get_route_portal() if is_route_portal_near() else null
+	for portal in get_tree().get_nodes_in_group("map_portals"):
+		if not (portal is Node2D) or portal.is_queued_for_deletion():
+			continue
+		var pp: Vector2 = portal.global_position * scale_xy
+		pp = pp.clamp(Vector2(9, 9), size - Vector2(9, 9))
+		if portal == highlighted:
+			draw_circle(pp, 9.0, Color("73532f"))
+			draw_arc(pp, 7.5, 0.0, TAU, 24, Color("ffe0a0"), 2.0, true)
+			draw_circle(pp, 3.3, Color("ffe0a0"))
+		else:
+			draw_circle(pp, 3.2, Color(0.45, 0.70, 0.66, 0.65))
 
 	# 绘制 NPC（金点）与敌人（朱砂红点）
 	for npc in get_tree().get_nodes_in_group("npcs"):

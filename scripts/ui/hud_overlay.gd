@@ -27,6 +27,9 @@ var minimap: MinimapWidget
 var lbl_time_weather: Label
 var lbl_location_qi: Label
 var lbl_quest_tracker: Label
+var lbl_quest_caption: Label
+var autosave_badge: PanelContainer
+var _autosave_tween: Tween
 var hotbar_hbox: HBoxContainer
 var toast_vbox: VBoxContainer
 
@@ -50,6 +53,7 @@ func _ready() -> void:
 	EventBus.quest_updated.connect(func(_q): refresh_hud())
 	EventBus.quest_completed.connect(func(_q, _t): refresh_hud())
 	EventBus.notification_pushed.connect(_on_notification_pushed)
+	EventBus.game_saved.connect(_on_game_saved)
 
 
 # =====================================================================
@@ -341,10 +345,18 @@ func _build_hud() -> void:
 
 	var quest_panel := PanelContainer.new()
 	quest_panel.add_theme_stylebox_override("panel", UITheme.make_xuan_panel_style())
+	var quest_box := VBoxContainer.new()
+	quest_box.add_theme_constant_override("separation", 4)
+	quest_panel.add_child(quest_box)
+	lbl_quest_caption = UITheme.make_section_caption("下一步")
+	lbl_quest_caption.add_theme_font_size_override("font_size", 12)
+	lbl_quest_caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	quest_box.add_child(lbl_quest_caption)
 	lbl_quest_tracker = Label.new()
-	lbl_quest_tracker.add_theme_font_size_override("font_size", 12)
+	lbl_quest_tracker.add_theme_font_size_override("font_size", 15)
+	lbl_quest_tracker.add_theme_color_override("font_color", Color("f6e8ca"))
 	lbl_quest_tracker.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	quest_panel.add_child(lbl_quest_tracker)
+	quest_box.add_child(lbl_quest_tracker)
 	right_box.add_child(quest_panel)
 
 	# --- 底部中央：纯图标古风斗法快捷栏（带快捷键角标与悬浮详情）---
@@ -377,6 +389,17 @@ func _build_hud() -> void:
 	toast_vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toast_vbox.alignment = BoxContainer.ALIGNMENT_END
 	hud_root.add_child(toast_vbox)
+
+	autosave_badge = UITheme.make_seal_label("已自动存档", Color("263b34"))
+	autosave_badge.name = "AutosaveBadge"
+	autosave_badge.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	autosave_badge.offset_left = 16
+	autosave_badge.offset_top = -40
+	autosave_badge.offset_right = 108
+	autosave_badge.offset_bottom = -13
+	autosave_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	autosave_badge.hide()
+	hud_root.add_child(autosave_badge)
 
 
 func _make_stat_bar(parent: Node, fill_col: Color) -> ProgressBar:
@@ -440,7 +463,10 @@ func refresh_hud() -> void:
 
 	var mcfg := DataManager.get_map(GameState.current_map_id)
 	lbl_location_qi.text = "%s · 灵气 %.2f" % [mcfg.get("name", ""), GameState.get_current_ambient_qi()]
-	lbl_quest_tracker.text = QuestSystem.get_tracked_quest_summary()
+	var guidance := QuestSystem.get_hud_guidance()
+	var next_exit := minimap.set_task_destination(str(guidance.get("map", "")))
+	lbl_quest_caption.text = "下一步" if guidance.is_empty() else ("下一步  ·  %s" % guidance["title"])
+	lbl_quest_tracker.text = next_exit if not next_exit.is_empty() else str(guidance.get("step", "自由探索 · 纪事 [L]"))
 
 	_refresh_icon_hotbar()
 
@@ -534,6 +560,19 @@ func _make_hotbar_cell(key_tag: String, icon_path: String, count: int, tip: Stri
 		box.add_child(cl)
 
 	return p
+
+
+func _on_game_saved(slot: int) -> void:
+	if slot != 0 or autosave_badge == null or not GameState.is_in_game:
+		return
+	if _autosave_tween != null and _autosave_tween.is_valid():
+		_autosave_tween.kill()
+	autosave_badge.modulate.a = 1.0
+	autosave_badge.show()
+	_autosave_tween = autosave_badge.create_tween()
+	_autosave_tween.tween_interval(1.6)
+	_autosave_tween.tween_property(autosave_badge, "modulate:a", 0.0, 0.35)
+	_autosave_tween.tween_callback(autosave_badge.hide)
 
 
 func _on_notification_pushed(msg: String, color_type: String) -> void:

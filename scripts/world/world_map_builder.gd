@@ -26,6 +26,7 @@ var _textures: Dictionary = {}
 
 
 func _ready() -> void:
+	add_to_group("world_map_builder")
 	qingshi_map_version = default_qingshi_version
 	for arg in OS.get_cmdline_user_args():
 		if arg == "--qingshi-version=rev2":
@@ -151,9 +152,10 @@ func load_map(map_id: String, player: PlayerController, spawn_pos: Vector2) -> v
 	QuestSystem.notify_map_visited(map_id)
 	EventBus.map_loaded.emit(map_id)
 
-	var qi_val := float(cfg.get("ambient_qi", 0.5))
-	var warn_prefix := "【高危区域警示】" if bool(cfg.get("high_risk_warning", false)) else ""
-	EventBus.push_notify("%s踏入【%s】（天地灵气浓度 %.2f）" % [warn_prefix, cfg.get("name", map_id), qi_val], "warn" if warn_prefix != "" else "info")
+	# 普通地点与灵气已在小地图顶部更新；底部只保留真正需要注意的入区警示。
+	if bool(cfg.get("high_risk_warning", false)):
+		var qi_val := float(cfg.get("ambient_qi", 0.5))
+		EventBus.push_notify("【高危区域警示】踏入【%s】（天地灵气浓度 %.2f）" % [cfg.get("name", map_id), qi_val], "warn")
 
 
 func _process(delta: float) -> void:
@@ -589,6 +591,10 @@ func _on_building_interacted(b: Dictionary) -> void:
 		EventBus.push_notify("【村碑铭文】西行通临川城，东过石桥入落霞森林；后山古祠常有灵气异象，凡人慎入。", "info")
 
 
+func get_minimap_water_polygon() -> PackedVector2Array:
+	return _rev3_layer.water_polygon_pts if _rev3_layer != null else PackedVector2Array()
+
+
 func _build_portals(cfg: Dictionary, spirit_pts: Array[Vector2]) -> void:
 	for p in cfg.get("portals", []):
 		var pos := Vector2(float(p["pos"][0]), float(p["pos"][1]))
@@ -618,6 +624,9 @@ func _build_portals(cfg: Dictionary, spirit_pts: Array[Vector2]) -> void:
 				else:
 					EventBus.map_change_requested.emit(t_map, t_pos)
 		)
+		inter.set_meta("portal_destination", t_map)
+		inter.set_meta("portal_label", label_txt)
+		inter.add_to_group("map_portals")
 		ysort_layer.add_child(inter)
 
 

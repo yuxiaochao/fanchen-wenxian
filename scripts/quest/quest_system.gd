@@ -213,15 +213,55 @@ func complete_quest(quest_id: String, choice_id: String = "") -> Dictionary:
 	return {"ok": true, "msg": "已完成任务【%s】！%s" % [title, special_note]}
 
 
-func get_tracked_quest_summary() -> String:
-	if active_quests.is_empty():
-		return "当前无进行中任务 · 可自由探索青云凡域、突破更高炼气境界"
-	# 优先展示主线任务
-	var target_qid: String = active_quests.keys()[0]
-	for qid in active_quests.keys():
+func _tracked_quest_id() -> String:
+	for qid in active_quests:
 		if DataManager.get_quest(qid).get("category", "") == "main":
-			target_qid = qid
-			break
+			return str(qid)
+	return str(active_quests.keys()[0]) if not active_quests.is_empty() else ""
+
+
+## HUD 只读第一项未完成目标；完整任务清单仍由仙途纪事展示。
+func get_hud_guidance() -> Dictionary:
+	var qid := _tracked_quest_id()
+	if qid.is_empty():
+		return {}
+	_recheck_state_objectives(qid)
+	var q := DataManager.get_quest(qid)
+	var title := "%s·%s" % [q.get("chapter", "任务"), q.get("title", "")]
+	var objs: Array = q.get("objectives", [])
+	var progress: Array = active_quests[qid]["progress"]
+	for i in range(objs.size()):
+		var objective: Dictionary = objs[i]
+		var count := int(objective.get("count", 1))
+		if int(progress[i]) >= count:
+			continue
+		var destination := str(objective.get("guide_map", ""))
+		if destination.is_empty():
+			match str(objective.get("type", "")):
+				"visit_map":
+					destination = str(objective.get("target", ""))
+				"talk":
+					destination = str(DataManager.get_npc(str(objective.get("target", ""))).get("home_map", ""))
+		var step := str(objective.get("guide_label", objective.get("label", "")))
+		if count > 1:
+			step += "  %d/%d" % [int(progress[i]), count]
+		return {"title": title, "step": step, "map": destination}
+	var npc_id := str(q.get("turn_in_npc", ""))
+	if not npc_id.is_empty():
+		for item in q.get("consume_items", []):
+			var item_id := str(item.get("item_id", ""))
+			var need := int(item.get("count", 0))
+			if InventorySystem.get_item_count(item_id) < need:
+				return {"title": title, "step": "备齐交付物品：%s ×%d" % [DataManager.get_item(item_id).get("name", item_id), need]}
+		var npc := DataManager.get_npc(npc_id)
+		return {"title": title, "step": "找%s交付任务" % npc.get("name", npc_id), "map": npc.get("home_map", "")}
+	return {"title": title, "step": "查看仙途纪事 [L]"}
+
+
+func get_tracked_quest_summary() -> String:
+	var target_qid := _tracked_quest_id()
+	if target_qid.is_empty():
+		return "当前无进行中任务 · 可自由探索青云凡域、突破更高炼气境界"
 	_recheck_state_objectives(target_qid)
 	var q := DataManager.get_quest(target_qid)
 	var lines: Array[String] = ["【%s·%s】" % [q.get("chapter", "任务"), q.get("title", "")]]

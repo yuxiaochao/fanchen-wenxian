@@ -172,8 +172,9 @@ func save_game(slot: int = 1) -> Dictionary:
 	f.close()
 
 	EventBus.game_saved.emit(slot)
-	var label := "自动存档" if slot == 0 else ("存档槽 %d" % slot)
-	EventBus.push_notify("仙途进度已铭刻至【%s】。" % label, "good")
+	# 自动槽由 HUD 角落状态显示；手动存档仍保留确认通知。
+	if slot > 0:
+		EventBus.push_notify("仙途进度已铭刻至【存档槽 %d】。" % slot, "good")
 	return {"ok": true, "msg": "存档成功"}
 
 
