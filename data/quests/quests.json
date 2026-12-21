@@ -78,7 +78,7 @@
       "turn_in_npc": "master_wanbao",
       "description": "玄尘道人赠你一口旧飞剑，指引你经由【临川城】或【落霞森林】前往修仙者聚集的【青云坊市】，拜访万宝阁主钱万钧了解修仙百艺与交易。",
       "objectives": [
-        {"type": "visit_map", "target": "qingyun_market", "count": 1, "label": "抵达修仙交易地【青云坊市】"},
+        {"type": "visit_map", "target": "qingyun_market", "count": 1, "label": "经村西临川城北上（或村东落霞森林）抵达【青云坊市】"},
         {"type": "talk", "target": "master_wanbao", "count": 1, "label": "与万宝阁主钱万钧交谈"}
       ],
       "rewards": {

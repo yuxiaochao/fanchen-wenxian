@@ -1,15 +1,69 @@
 extends Node
 ## 《凡尘问仙》全系统与 18 步凡人修仙闭环自动化验收测试套件
-## 运行命令: Godot --headless --path . res://scenes/main/test_scene.tscn
+## 运行命令: Godot --headless --path . res://tests/test_scene.tscn -- --test-save-dir=user://tmp_regression
 
 var passed: int = 0
 var failed: int = 0
 var logs: Array[String] = []
 
 
+func _normalize_dir_path(raw_path: String) -> String:
+	var p: String = ProjectSettings.globalize_path(raw_path.strip_edges()).simplify_path().replace("\\", "/")
+	while p.ends_with("/") and p.length() > 1:
+		p = p.substr(0, p.length() - 1)
+	if OS.get_name() == "Windows":
+		p = p.to_lower()
+	return p
+
+
+func _verify_isolated_save_dir() -> bool:
+	var requested_dir: String = ""
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--test-save-dir="):
+			requested_dir = arg.substr("--test-save-dir=".length()).strip_edges()
+			break
+
+	if requested_dir == "":
+		push_error("[GUARD] 拒绝运行回归测试：缺少必需的 --test-save-dir=<独立临时目录> 参数，已立即中止（未写入也未清理任何存档）。")
+		print("[GUARD] 拒绝运行回归测试：缺少必需的 --test-save-dir=<独立临时目录> 参数，已立即中止（未写入也未清理任何存档）。")
+		return false
+
+	var active_norm: String = _normalize_dir_path(SaveManager.active_save_dir)
+	var requested_norm: String = _normalize_dir_path(requested_dir)
+	var protected_dirs: Array[String] = [
+		_normalize_dir_path(SaveManager.DEFAULT_SAVE_DIR),
+		_normalize_dir_path(SaveManager.PLAYTEST_SAVE_DIR),
+		_normalize_dir_path(SaveManager.FALLBACK_SAVE_DIR),
+		_normalize_dir_path(OS.get_executable_path().get_base_dir().path_join("playtest_saves")),
+		_normalize_dir_path("user://")
+	]
+
+	for pdir in protected_dirs:
+		if active_norm == pdir or requested_norm == pdir:
+			push_error("[GUARD] 拒绝运行回归测试：存档目录 '%s' 解析到正式/受保护存档目录 '%s'，已立即中止（未写入也未清理任何存档）。" % [SaveManager.active_save_dir, pdir])
+			print("[GUARD] 拒绝运行回归测试：存档目录 '%s' 解析到正式/受保护存档目录 '%s'，已立即中止（未写入也未清理任何存档）。" % [SaveManager.active_save_dir, pdir])
+			return false
+
+	if active_norm != requested_norm:
+		push_error("[GUARD] 拒绝运行回归测试：SaveManager.active_save_dir ('%s') 与请求临时目录 ('%s') 不一致，已立即中止。" % [SaveManager.active_save_dir, requested_dir])
+		print("[GUARD] 拒绝运行回归测试：SaveManager.active_save_dir ('%s') 与请求临时目录 ('%s') 不一致，已立即中止。" % [SaveManager.active_save_dir, requested_dir])
+		return false
+
+	if SaveManager.test_save_dir_existed_before_init or not SaveManager.test_save_dir_created_by_run:
+		push_error("[GUARD] 拒绝运行回归测试：目标存档目录 '%s' 在本次运行前已存在（回归测试仅允许使用本次运行新建的全新专用目录），已立即中止（未写入、未覆盖、未清理任何存档）。" % SaveManager.active_save_dir)
+		print("[GUARD] 拒绝运行回归测试：目标存档目录 '%s' 在本次运行前已存在（回归测试仅允许使用本次运行新建的全新专用目录），已立即中止（未写入、未覆盖、未清理任何存档）。" % SaveManager.active_save_dir)
+		return false
+
+	print("[GUARD] 独立新建测试存档目录校验通过: %s" % SaveManager.active_save_dir)
+	return true
+
+
 func _ready() -> void:
 	# 静音无头测试音频输出
 	AudioManager.set_mute(true)
+	if not _verify_isolated_save_dir():
+		get_tree().quit(2)
+		return
 	print("==================================================")
 	print("《凡尘问仙》自动化验收测试套件启动...")
 	print("==================================================")

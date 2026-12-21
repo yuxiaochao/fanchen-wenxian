@@ -9,15 +9,26 @@ const MAX_SLOT: int = 3 # 0=自动存档, 1..3=手动存档槽
 
 var active_save_dir: String = DEFAULT_SAVE_DIR
 var is_playtest_isolated: bool = false
+var test_save_dir_arg: String = ""
+var test_save_dir_existed_before_init: bool = false
+var test_save_dir_created_by_run: bool = false
 
 
 func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--test-save-dir="):
-			var custom_dir: String = arg.substr("--test-save-dir=".length())
+			var custom_dir: String = arg.substr("--test-save-dir=".length()).strip_edges()
 			if custom_dir != "":
+				test_save_dir_arg = custom_dir
+				var abs_dir: String = ProjectSettings.globalize_path(custom_dir).simplify_path()
+				var already_exists: bool = DirAccess.dir_exists_absolute(abs_dir) or FileAccess.file_exists(abs_dir)
+				test_save_dir_existed_before_init = already_exists
 				active_save_dir = custom_dir
-				DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(active_save_dir))
+				if not already_exists:
+					var mk_err: Error = DirAccess.make_dir_recursive_absolute(abs_dir)
+					test_save_dir_created_by_run = (mk_err == OK)
+				else:
+					test_save_dir_created_by_run = false
 				return
 	is_playtest_isolated = OS.has_feature("rev3_playtest") or ("--playtest-saves" in OS.get_cmdline_user_args())
 	if is_playtest_isolated:

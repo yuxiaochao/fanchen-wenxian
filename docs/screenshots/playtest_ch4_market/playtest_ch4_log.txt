@@ -1,0 +1,20 @@
+[t=0.37s] [PASS] CH4_01_LOAD_CH4_SAVE | map=qingshi_village ver=rev3 pos=(1377, 234) active=["mq_ch4_market"]
+[t=0.37s] TRACKER_CH4_START: 【第四章·坊市初行】 |  ○ 经村西临川城北上（或村东落霞森林）抵达【青云坊市】 (0/1) |  ○ 与万宝阁主钱万钧交谈 (0/1)
+[t=12.88s] AT_WEST_PORTAL: pos=(56, 547) prompt='按 E 西行：往【临川城】'
+[t=13.08s] [PASS] CH4_02_EXIT_QINGSHI_TO_LINCHUAN | map=linchuan_city pos=(930, 340)
+[t=17.93s] AT_LINCHUAN_NORTH_PORTAL: pos=(517, 98) prompt='按 E 北上山道：往【青云坊市】'
+[t=18.13s] [PASS] CH4_03_ENTER_QINGYUN_MARKET | map=qingyun_market pos=(512, 560)
+[t=18.13s] TRACKER_IN_MARKET: 【第四章·坊市初行】 |  ✓ 经村西临川城北上（或村东落霞森林）抵达【青云坊市】 (1/1) |  ○ 与万宝阁主钱万钧交谈 (0/1)
+[t=18.13s] [PASS] CH4_04_FIND_MASTER_WANBAO | pos=(340, 250)
+[t=21.38s] SNAP: 01_ch4_turnin_wanbao.png
+[t=21.38s] [PASS] CH4_05_TURNIN_CH4_UNLOCK_CH5 | completed=true active=["mq_ch5_forest_clue"] stones=78
+[t=21.55s] SHOP_BUY_BTN_1280x720: text='购入 (8碎灵石)' btn_rect=[P: (602, 185), S: (136, 32)] vis_rect=[P: (602, 185), S: (31, 32)] clipped_right_px=105.0 full_price_visible=false
+[t=21.72s] SHOP_BUY_REAL_MOUSE_CLICK: pos=(618, 201)
+[t=21.72s] SNAP: 02_ch4_shop_buy_verified.png
+[t=21.72s] [PASS] CH4_06_SHOP_BUY_DEDUCT_AND_BAG | item=cinnabar_ink price=8 stones=78->70 count=2->3
+[t=24.92s] AT_MARKET_SOUTH_PORTAL: pos=(508, 590) prompt='按 E 南下：回【临川城】'
+[t=25.12s] [PASS] CH4_07_RETURN_TO_LINCHUAN | map=linchuan_city pos=(512, 120)
+[t=29.65s] AT_LINCHUAN_EAST_PORTAL: pos=(931, 336) prompt='按 E 东归：回【青石村】'
+[t=29.85s] SNAP: 03_ch4_returned_qingshi_rev3.png
+[t=29.85s] [PASS] CH4_08_RETURNED_QINGSHI_REV3 | map=qingshi_village ver=rev3 land=(68, 546) unblocked=true
+[t=29.85s] CH4_SUMMARY: PASSED=8 FAILED=0 ELAPSED=29.85s
