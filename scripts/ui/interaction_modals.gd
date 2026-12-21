@@ -281,6 +281,7 @@ func _build_shop_panel() -> void:
 	left_box.add_child(l_title)
 	var l_scroll := ScrollContainer.new()
 	l_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	l_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_shop_buy_vbox = VBoxContainer.new()
 	_shop_buy_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l_scroll.add_child(_shop_buy_vbox)
@@ -296,6 +297,7 @@ func _build_shop_panel() -> void:
 	right_box.add_child(r_title)
 	var r_scroll := ScrollContainer.new()
 	r_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	r_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_shop_sell_vbox = VBoxContainer.new()
 	_shop_sell_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	r_scroll.add_child(_shop_sell_vbox)
@@ -336,6 +338,7 @@ func _refresh_shop_lists() -> void:
 			b_ic.custom_minimum_size = Vector2(28, 28)
 			b_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			row.add_child(b_ic)
+		# 商品文字换行，让按钮保留显示完整价格所需的最小宽度。
 		var lbl := Label.new()
 		lbl.text = "%s [%s] 库存:%d\n%s" % [
 			icfg.get("name", item_id),
@@ -345,6 +348,7 @@ func _refresh_shop_lists() -> void:
 		]
 		lbl.add_theme_font_size_override("font_size", 12)
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.add_child(lbl)
 
 		var bbtn := Button.new()
@@ -378,6 +382,7 @@ func _refresh_shop_lists() -> void:
 		lbl.text = "%s x%d %s" % [icfg.get("name", iid), int(s["count"]), "[仙缘绑定]" if is_bound else ""]
 		lbl.add_theme_font_size_override("font_size", 13)
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.add_child(lbl)
 
 		var sbtn := Button.new()
