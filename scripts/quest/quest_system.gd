@@ -213,6 +213,20 @@ func complete_quest(quest_id: String, choice_id: String = "") -> Dictionary:
 	return {"ok": true, "msg": "已完成任务【%s】！%s" % [title, special_note]}
 
 
+## 发言只依赖当前任务与交付状态，不改变任务进度。
+func get_npc_story_context(npc_id: String) -> Dictionary:
+	var qid := _tracked_quest_id()
+	if qid.is_empty():
+		return {}
+	var q := DataManager.get_quest(qid)
+	var lines: Dictionary = q.get("npc_dialogue", {}).get(npc_id, {})
+	if q.get("turn_in_npc", "") == npc_id and is_quest_ready_to_turn_in(qid):
+		var ready := str(lines.get("ready", ""))
+		if not ready.is_empty():
+			return {"line": ready}
+	return {"line": str(lines.get("active", "")), "continue_action": str(lines.get("continue_action", ""))}
+
+
 func _tracked_quest_id() -> String:
 	for qid in active_quests:
 		if DataManager.get_quest(qid).get("category", "") == "main":

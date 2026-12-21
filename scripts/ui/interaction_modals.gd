@@ -173,7 +173,8 @@ func _build_dialogue_panel() -> void:
 
 func open_dialogue(npc_cfg: Dictionary) -> void:
 	_current_npc = npc_cfg
-	_refresh_dialogue_content(str(npc_cfg.get("greeting", "道友请了。")))
+	var story := str(QuestSystem.get_npc_story_context(str(npc_cfg.get("id", ""))).get("line", ""))
+	_refresh_dialogue_content(str(npc_cfg.get("greeting", "道友请了。")) if story.is_empty() else story)
 	_open_only(dialogue_panel)
 
 
@@ -204,10 +205,15 @@ func _refresh_dialogue_content(speech_text: String) -> void:
 		var choices: Array = q.get("choices", [])
 		if choices.is_empty():
 			var btn := Button.new()
-			btn.text = "【交付仙途任务】%s·%s" % [q.get("chapter", ""), q.get("title", "")]
+			var story: Dictionary = q.get("npc_dialogue", {}).get(npc_id, {})
+			btn.text = str(story.get("turn_in_action", "【交付仙途任务】%s·%s" % [q.get("chapter", ""), q.get("title", "")]))
 			btn.pressed.connect(func():
 				var res := QuestSystem.complete_quest(qid)
-				_refresh_dialogue_content(res["msg"])
+				var continuation := str(story.get("completed", ""))
+				var message := str(res["msg"])
+				if bool(res.get("ok", false)) and not continuation.is_empty():
+					message += "\n\n" + continuation
+				_refresh_dialogue_content(message)
 			)
 			_add_dialogue_action(btn, true)
 		else:
@@ -220,6 +226,14 @@ func _refresh_dialogue_content(speech_text: String) -> void:
 					_refresh_dialogue_content(res["msg"])
 				)
 				_add_dialogue_action(cbtn, true)
+
+	# 原创开场对白的回应只关闭对话，不接受新任务或发放物品。
+	var continue_action := str(QuestSystem.get_npc_story_context(npc_id).get("continue_action", ""))
+	if not continue_action.is_empty() and _dlg_actions.get_child_count() == 0:
+		var continue_btn := Button.new()
+		continue_btn.text = continue_action
+		continue_btn.pressed.connect(close_all)
+		_add_dialogue_action(continue_btn, true)
 
 	# 2) 可接取支线/隐藏任务
 	for qid in QuestSystem.get_available_quests_for_npc(npc_id):

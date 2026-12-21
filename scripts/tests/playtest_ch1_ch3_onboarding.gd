@@ -199,7 +199,7 @@ func _run_baseline() -> void:
 		await _tap_key(KEY_E)
 		await _tick_wait(6)
 		await _snap("00_baseline_elder_dialogue.png")
-		_log("BASELINE_ELDER_GREETING: " + str(elder.cfg.get("greeting", "")))
+		_log("BASELINE_ELDER_GREETING: " + str(ui.modals._dlg_body.text))
 		_log("BASELINE_TRACKER_AFTER_ELDER:\n" + QuestSystem.get_tracked_quest_summary())
 
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
@@ -214,6 +214,8 @@ func _run_baseline() -> void:
 func _run_full_playtest() -> void:
 	recording = (video_dir != "")
 	await _boot_and_start_from_main_menu()
+	_check(pc.sprite.texture != null and pc.sprite.texture.get_size() == Vector2(128, 192)
+		and pc.sprite.texture.resource_path.ends_with("player_mortal.png"), "CH1_HERO_MORTAL_ATLAS", "凡人服外观及走路图集")
 	_log("TRACKER_INIT: " + QuestSystem.get_tracked_quest_summary().replace("\n", " | "))
 	_log("BAG_INIT: zhixue_herb=%d" % InventorySystem.get_item_count("zhixue_herb"))
 
@@ -222,10 +224,14 @@ func _run_full_playtest() -> void:
 	_check(elder != null, "CH1_FIND_ELDER", "elder_pos=%s" % (str(elder.global_position.round()) if elder != null else "null"))
 	await _walk_to(Vector2(748, 496), 240, 24.0)
 	await _walk_to_npc(elder)
+	_check(elder.sprite.hframes == 1 and elder.sprite.vframes == 4, "CH1_ELDER_FOUR_DIRECTIONS", "陈伯使用新四向人物图")
+	await _snap("10-chen-world.png")
 	await _tap_key(KEY_E)
 	await _tick_wait(6)
+	_check(str(ui.modals._dlg_body.text).contains("血脚印"), "CH1_ELDER_STORY_INTRO", "陈伯先给出桥头线索")
+	await _snap("11-chen-first-talk.png")
 	_log("TRACKER_AFTER_ELDER_TALK: " + QuestSystem.get_tracked_quest_summary().replace("\n", " | "))
-	await _tap_key(KEY_ESCAPE)
+	_check(await _click_button_containing("我去西南农田采药") and not ui.modals.visible, "CH1_STORY_CONTINUE_ACTION", "主要回应关闭对话并继续行动")
 	await _tick_wait(4)
 
 	# 沿主路经商街支路 R3 -> 西南农田东口 (352, 768) 采集两株止血草
@@ -250,8 +256,10 @@ func _run_full_playtest() -> void:
 	await _walk_to_npc(elder)
 	await _tap_key(KEY_E)
 	await _tick_wait(6)
+	_check(str(ui.modals._dlg_body.text).contains("叶背有细红脉"), "CH1_ELDER_HERBS_CONTEXT", "带足草药后切换发言")
 	var turned_ch1: bool = await _click_button_containing("交付")
 	await _tick_wait(6)
+	_check(str(ui.modals._dlg_body.text).contains("沿东岸山道上古祠"), "CH1_ELDER_SENDS_TO_SHRINE", "交付后交代下一段路")
 	await _snap("02_checkpoint_ch1_completed.png")
 	await _tap_key(KEY_ESCAPE)
 	await _tick_wait(4)
@@ -271,10 +279,15 @@ func _run_full_playtest() -> void:
 
 	var taoist := _find_npc("taoist_xuanchen")
 	await _walk_to_npc(taoist)
+	_check(taoist.sprite.hframes == 1 and taoist.sprite.vframes == 4, "CH2_TAOIST_FOUR_DIRECTIONS", "玄尘使用新四向人物图")
+	await _snap("12-xuanchen-world.png")
 	await _tap_key(KEY_E)
 	await _tick_wait(6)
+	_check(str(ui.modals._dlg_body.text).contains("伸手，试着触一触那块碑"), "CH2_TAOIST_TRUST_CONTEXT", "带足草药时显示救人与测灵的发言")
+	await _snap("13-xuanchen-ready.png")
 	var turned_ch2: bool = await _click_button_containing("交付")
 	await _tick_wait(8)
+	_check(str(ui.modals._dlg_body.text).contains("先读懂，再吐纳"), "CH2_TAOIST_TEACHES_MANUAL", "救人测灵后再交代功法")
 	await _snap("03_checkpoint_ch2_awakened.png")
 	await _tap_key(KEY_ESCAPE)
 	await _tick_wait(4)
@@ -331,6 +344,9 @@ func _run_full_playtest() -> void:
 	await _tick_wait(6)
 	_check(GameState.realm_id == "qi_1", "CH3_BREAKTHROUGH_QI_1", "realm=%s tries=%d" % [GameState.realm_id, brk_tries])
 	_log("TRACKER_READY_TURNIN_CH3: " + QuestSystem.get_tracked_quest_summary().replace("\n", " | "))
+	_check(pc.sprite.texture != null and pc.sprite.texture.get_size() == Vector2(128, 192)
+		and pc.sprite.texture.resource_path.ends_with("player_cultivator.png"), "CH3_HERO_CULTIVATOR_ATLAS", "炼气后切换衣着，不换角色")
+	await _snap("14-hero-cultivator-world.png")
 
 	# 向玄尘道人交付第三章，解锁第四章【坊市初行】
 	taoist = _find_npc("taoist_xuanchen")

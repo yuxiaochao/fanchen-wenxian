@@ -8,7 +8,16 @@
       "auto_start": true,
       "giver_npc": "elder_chen",
       "turn_in_npc": "elder_chen",
-      "description": "你生于偏远的青石村，近日后山古祠夜半常现奇异青光。先向村长陈伯请安，再去西南农田（经农田东口进入）采集两株【止血草】回村长处复命。",
+      "description": "昨夜古祠三更自亮，陈伯在村东石桥边发现了带血的脚印。他拦你先别进山：到西南农田，从农田东口进去采两株止血草，带回来让他辨认。",
+      "npc_dialogue": {
+        "elder_chen": {
+          "active": "昨晚三更，后山古祠的灯自己亮了。我去瞧，只见桥头一串血脚印。你先别往山里闯。西南农田从东口进去，摘两株止血草，拿回来我认一认。",
+          "continue_action": "我去西南农田采药",
+          "ready": "叶背有细红脉，是止血草。收好，别给我。昨夜那串脚印越过了村东石桥，有人比我用得着它。",
+          "turn_in_action": "交付 · 请陈伯辨认止血草",
+          "completed": "这根旧木棍你拿着，压草用，不是叫你去逞能。过村东石桥，沿东岸山道上古祠。真有人受了伤，就把草留给他。"
+        }
+      },
       "objectives": [
         {"type": "talk", "target": "elder_chen", "count": 1, "label": "在古树广场北侧与村长陈伯交谈"},
         {"type": "collect", "target": "zhixue_herb", "count": 2, "label": "从西南农田东口进入采集止血草", "guide_label": "西南农田采止血草", "guide_map": "qingshi_village"}
@@ -28,7 +37,20 @@
       "auto_start": false,
       "giver_npc": "elder_chen",
       "turn_in_npc": "taoist_xuanchen",
-      "description": "村长提及后山残破古祠似有异人栖身。带上两株【止血草】过东边石桥、沿东岸山道登上古祠，救助负伤的玄尘道人并测灵根！（若草药不足，西南农田两日再生或西行临川城药堂可购）",
+      "description": "陈伯认出止血草，却让你把它留给后山的伤者。带两株止血草过村东石桥，沿东岸山道上古祠。若草药不足，西南农田两日后再生，也可去临川城药堂买。",
+      "npc_dialogue": {
+        "elder_chen": {
+          "active": "别从西口绕城。过村东石桥，贴着东岸往山上走，就是古祠。到门前先喊一声，别惊着伤者。",
+          "continue_action": "我沿东岸上古祠"
+        },
+        "taoist_xuanchen": {
+          "active": "且在门槛外站一站。不是防你，是我袖里的血会引来山里的东西。若小友肯帮忙，取两株止血草来；西南农田有，找不到便去临川药堂。",
+          "continue_action": "我去找止血草",
+          "ready": "两株都在？一株揉碎敷上，另一株留着换药。你肯救一个素不相识的人，贫道也不藏私。伸手，试着触一触那块碑。",
+          "turn_in_action": "交付 · 给玄尘道人两株止血草",
+          "completed": "多谢。有人入仙门是为了活得久。我先教你一件事：活下来。《引气诀》收好，先读懂，再吐纳。"
+        }
+      },
       "objectives": [
         {"type": "talk", "target": "taoist_xuanchen", "count": 1, "label": "过石桥沿东岸山道上古祠，赠止血草救玄尘道人并测灵根"}
       ],
