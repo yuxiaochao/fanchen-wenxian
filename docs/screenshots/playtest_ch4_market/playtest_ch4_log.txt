@@ -8,6 +8,8 @@
 [t=18.13s] [PASS] CH4_04_FIND_MASTER_WANBAO | pos=(340, 250)
 [t=21.38s] SNAP: 01_ch4_turnin_wanbao.png
 [t=21.38s] [PASS] CH4_05_TURNIN_CH4_UNLOCK_CH5 | completed=true active=["mq_ch5_forest_clue"] stones=78
+[t=21.55s] SHOP_BUY_BTN_1280x720: text='购入 (8碎灵石)' btn_rect=[P: (602, 185), S: (136, 32)] vis_rect=[P: (602, 185), S: (31, 32)] clipped_right_px=105.0 full_price_visible=false
+[t=21.72s] SHOP_BUY_REAL_MOUSE_CLICK: pos=(618, 201)
 [t=21.72s] SNAP: 02_ch4_shop_buy_verified.png
 [t=21.72s] [PASS] CH4_06_SHOP_BUY_DEDUCT_AND_BAG | item=cinnabar_ink price=8 stones=78->70 count=2->3
 [t=24.92s] AT_MARKET_SOUTH_PORTAL: pos=(508, 590) prompt='按 E 南下：回【临川城】'

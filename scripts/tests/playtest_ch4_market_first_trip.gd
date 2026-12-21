@@ -214,8 +214,43 @@ func _run() -> void:
 		var stones_before: int = InventorySystem.spirit_stones_chipped
 		var cnt_before: int = InventorySystem.get_item_count(target_item)
 		var expected_price: int = InventorySystem.get_shop_buy_price("wanbao_pavilion", target_item)
-		var bought_clicked: bool = await _click_button_containing("购入")
-		await _tick_wait(6)
+		var buy_btn: Button = _find_button_containing(ui, "购入")
+		var bought_clicked: bool = false
+		if buy_btn != null:
+			var btn_rect: Rect2 = buy_btn.get_global_rect()
+			var vis_rect: Rect2 = btn_rect
+			var anc: Node = buy_btn.get_parent()
+			while anc != null:
+				if anc is Control and (anc as Control).clip_contents:
+					vis_rect = vis_rect.intersection((anc as Control).get_global_rect())
+				anc = anc.get_parent()
+			var clipped_right: float = maxf(0.0, btn_rect.end.x - vis_rect.end.x)
+			_log("SHOP_BUY_BTN_1280x720: text='%s' btn_rect=%s vis_rect=%s clipped_right_px=%.1f full_price_visible=%s" % [
+				buy_btn.text, str(btn_rect), str(vis_rect), clipped_right, str(clipped_right < 1.0)
+			])
+			if vis_rect.size.x >= 4.0 and vis_rect.size.y >= 4.0:
+				var click_pos: Vector2 = vis_rect.get_center()
+				var mm := InputEventMouseMotion.new()
+				mm.position = click_pos
+				mm.global_position = click_pos
+				get_viewport().push_input(mm)
+				await _tick_wait(2)
+				var md := InputEventMouseButton.new()
+				md.button_index = MOUSE_BUTTON_LEFT
+				md.pressed = true
+				md.position = click_pos
+				md.global_position = click_pos
+				get_viewport().push_input(md)
+				await _tick_wait(2)
+				var mu := InputEventMouseButton.new()
+				mu.button_index = MOUSE_BUTTON_LEFT
+				mu.pressed = false
+				mu.position = click_pos
+				mu.global_position = click_pos
+				get_viewport().push_input(mu)
+				await _tick_wait(6)
+				bought_clicked = true
+				_log("SHOP_BUY_REAL_MOUSE_CLICK: pos=%s" % str(click_pos.round()))
 		await _snap("02_ch4_shop_buy_verified.png")
 		var stones_after: int = InventorySystem.spirit_stones_chipped
 		var cnt_after: int = InventorySystem.get_item_count(target_item)

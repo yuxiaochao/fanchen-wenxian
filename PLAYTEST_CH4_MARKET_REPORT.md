@@ -8,11 +8,12 @@
 
 ---
 
-## 一、最小修复清单（仅防迷路）
+## 一、最小修复清单
 
 | 文件 | 改动内容 | 原因 |
 |---|---|---|
 | `data/quests/quests.json` | 将 `mq_ch4_market` 目标 0 追踪文案从 `抵达修仙交易地【青云坊市】` 改为 `经村西临川城北上（或村东落霞森林）抵达【青云坊市】` | 新人解锁第四章时仅看到“抵达【青云坊市】”，缺乏出村方向指引，易在青石村内迷路。修改后玩家可明确沿既有路线西行经临川城北上（或东行经落霞森林）前往坊市。 |
+| `tests/test_runner.gd` | 在所有测试与存档清理执行前新增 `_verify_isolated_save_dir()` 强校验：缺少 `--test-save-dir=<独立临时目录>` 或解析到正式/受保护存档目录时，立即以退出码 `2` 拒绝执行 | 防止回归测试误删或覆盖玩家正式存档目录中的 `0–3` 号槽与 `.bak` 备份文件。 |
 
 ---
 
@@ -58,14 +59,27 @@
 | 7 | `CH4_07_RETURN_TO_LINCHUAN` | PASS | `map=linchuan_city pos=(512, 120)` |
 | 8 | `CH4_08_RETURNED_QINGSHI_REV3` | PASS | `map=qingshi_village ver=rev3 land=(68, 546) unblocked=true` |
 
-### 3.2 现有业务回归测试（45/45 PASS）
+### 3.2 现有业务回归测试与存档隔离保护（45/45 PASS）
 
-- 命令：`Godot_v4.3-stable_win64_console.exe --headless --path . scenes/tests/test_runner.tscn`
-- 结果：**45 Passed / 0 Failed / 0 Skipped**，退出码 `0`。
+- **回归入口**：`res://tests/test_scene.tscn`（已在 `tests/test_runner.gd` 所有测试前加入独立存档目录保护 `_verify_isolated_save_dir()`：缺少 `--test-save-dir=<独立临时目录>` 或解析到正式/受保护存档目录时，立即以退出码 `2` 中止，不写入也不清理任何存档）。
+- **验证路径 1（临时 `APPDATA` + 哨兵正式存档，拒绝路径）**：
+  - 不带参数：`& $godot --headless --path $proj res://tests/test_scene.tscn` → 退出码 `2`，哨兵存档 `saves/save_slot_0.json` 完好无损。
+  - 传入正式目录：`-- --test-save-dir=user://saves` → 退出码 `2`，哨兵存档 `saves/save_slot_0.json` 完好无损。
+- **验证路径 2（独立临时目录，完整回归）**：
+  - 命令：
+    ```powershell
+    $saveDir = "user://tmp_ch4_regression_$([guid]::NewGuid().ToString('N'))"
+    & $godot --headless --path $proj res://tests/test_scene.tscn -- "--test-save-dir=$saveDir"
+    ```
+  - 结果：**45 Passed / 0 Failed / 0 Skipped**，退出码 `0`，哨兵正式存档完好无损。
 
-### 3.3 非阻塞视觉观察记录（留待后续 UI 优化，不属 Issue #1 范围）
+### 3.3 1280×720「购入」按钮真实鼠标点击核查（非阻塞，本轮不改 UI）
 
-- `02_ch4_shop_buy_verified.png` 中万宝阁左侧货架列表的「购入」按钮在 1280×720 分辨率下右缘略被滚动容器裁剪（不影响点击和交易闭环，未在本轮越界改 UI）。
+- 使用真实鼠标事件（`InputEventMouseMotion` + `InputEventMouseButton` 左键按下/抬起）实测万宝阁首行商品 `朱砂灵墨` 的「购入」按钮：
+  - 按钮文本：`购入 (8碎灵石)`
+  - 按钮全局矩形：`[P: (602, 185), S: (136, 32)]`
+  - 经滚动容器裁剪后的可见区域：`[P: (602, 185), S: (31, 32)]`（右侧被裁剪 `105.0 px`，默认不横向滚动时**价格不完整可见** `full_price_visible=false`）
+  - 真实鼠标点击可见区域中心 `(618, 201)`：**可点到并成功完成购买**（`stones: 78 -> 70`，`count: 2 -> 3`），底部存在横向滚动条可右滑查看完整价格。
 
 ---
 
@@ -76,12 +90,12 @@ $env:APPDATA = "D:\项目\游戏\.tools\godot\appdata"
 $godot = "D:\项目\游戏\.tools\godot\Godot_v4.3-stable_win64_console.exe"
 $proj = "D:\项目\游戏\fanchen-wenxian"
 
-# 1. 生成隔离第四章解锁存档
-& $godot --path $proj scenes/tests/playtest_ch1_ch3_onboarding.tscn -- --test-save-dir=user://tmp_ch4_issue1 --mode=full-playtest
+# 1. 第四章隔离试玩验收
+$ch4Dir = "user://tmp_ch4_playtest_$([guid]::NewGuid().ToString('N'))"
+& $godot --path $proj scenes/tests/playtest_ch1_ch3_onboarding.tscn -- "--test-save-dir=$ch4Dir" --mode=full-playtest
+& $godot --path $proj scenes/tests/playtest_ch4_market_first_trip.tscn -- "--test-save-dir=$ch4Dir"
 
-# 2. 运行第四章「坊市初行」全流程实机验收
-& $godot --path $proj scenes/tests/playtest_ch4_market_first_trip.tscn -- --test-save-dir=user://tmp_ch4_issue1
-
-# 3. 清理临时测试存档
-Remove-Item -Recurse -Force "D:\项目\游戏\.tools\godot\appdata\Godot\app_userdata\凡尘问仙\tmp_ch4_issue1" -ErrorAction SilentlyContinue
+# 2. 45 项业务回归测试（必须携带独立临时存档目录）
+$saveDir = "user://tmp_ch4_regression_$([guid]::NewGuid().ToString('N'))"
+& $godot --headless --path $proj res://tests/test_scene.tscn -- "--test-save-dir=$saveDir"
 ```
