@@ -1,6 +1,8 @@
 extends Node2D
 ## 《凡尘问仙》游戏主场景总入口：组装地图构建器、玩家实体、世界飘字特效层与统一东方仙侠 UI
 
+const GameCursor := preload("res://scripts/ui/game_cursor.gd")
+
 var world_builder: WorldMapBuilder
 var player: PlayerController
 var float_text_layer: Node2D
@@ -8,6 +10,7 @@ var ui_manager: UIManager
 
 
 func _ready() -> void:
+	GameCursor.install(get_tree())
 	world_builder = WorldMapBuilder.new()
 	world_builder.name = "WorldMapBuilder"
 	add_child(world_builder)

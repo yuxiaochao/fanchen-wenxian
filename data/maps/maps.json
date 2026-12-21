@@ -90,7 +90,7 @@
       "ambient_qi": 1.15,
       "danger_level": 2,
       "high_risk_warning": false,
-      "bgm": "peaceful",
+      "bgm": "forest",
       "player_default_spawn": [110, 360],
       "description": "古木蔽日、翠竹伴溪的灵气山林。外围多野兽草药，深处栖息着妖兽、血煞劫修与千年树妖守护兽。",
       "buildings": [

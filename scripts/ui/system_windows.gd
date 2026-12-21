@@ -1001,6 +1001,25 @@ func _build_system_view() -> void:
 	mute_chk.toggled.connect(func(v): AudioManager.set_mute(v))
 	shb.add_child(mute_chk)
 
+	var music_row := HBoxContainer.new()
+	music_row.add_theme_constant_override("separation", 10)
+	var music_label := Label.new()
+	music_label.text = "配乐 %d%%" % roundi(AudioManager.music_level * 100.0)
+	music_row.add_child(music_label)
+	var music_slider := HSlider.new()
+	music_slider.min_value = 0
+	music_slider.max_value = 100
+	music_slider.step = 5
+	music_slider.value = AudioManager.music_level * 100.0
+	music_slider.custom_minimum_size.x = 120
+	music_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	music_slider.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	music_slider.value_changed.connect(func(value: float):
+		AudioManager.set_music_level(value / 100.0)
+		music_label.text = "配乐 %d%%" % roundi(value)
+	)
+	music_row.add_child(music_slider)
+
 	if not load_only_mode:
 		var diff_btn := Button.new()
 		diff_btn.text = "当前磨砺难度：%s（点击切换）" % GameState.difficulty
@@ -1020,3 +1039,4 @@ func _build_system_view() -> void:
 		)
 		shb.add_child(menu_btn)
 	vb.add_child(set_p)
+	vb.add_child(music_row)
