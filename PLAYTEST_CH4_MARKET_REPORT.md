@@ -1,0 +1,87 @@
+# 《凡尘问仙》第四章「坊市初行」实机试玩验收报告（Issue #1）
+
+- **对应 Issue**：[yuxiaochao/fanchen-wenxian#1](https://github.com/yuxiaochao/fanchen-wenxian/issues/1)
+- **工作分支**：`playtest/ch4-market-first-trip`
+- **基线提交**：`291df24baf61dd56777233fcc32921b5dfacd22c`（`playtest/ch1-ch3-onboarding`）
+- **实机验证脚本**：`scenes/tests/playtest_ch4_market_first_trip.tscn` / `scripts/tests/playtest_ch4_market_first_trip.gd`
+- **结论**：**8/8 项第四章实机检查通过（0 失败）**，45/45 项现有业务回归全部通过，未改地图美术、未扩充内容、未调经济数值。
+
+---
+
+## 一、最小修复清单（仅防迷路）
+
+| 文件 | 改动内容 | 原因 |
+|---|---|---|
+| `data/quests/quests.json` | 将 `mq_ch4_market` 目标 0 追踪文案从 `抵达修仙交易地【青云坊市】` 改为 `经村西临川城北上（或村东落霞森林）抵达【青云坊市】` | 新人解锁第四章时仅看到“抵达【青云坊市】”，缺乏出村方向指引，易在青石村内迷路。修改后玩家可明确沿既有路线西行经临川城北上（或东行经落霞森林）前往坊市。 |
+
+---
+
+## 二、实际验证路线与耗时
+
+前置使用隔离存档目录 `user://tmp_ch4_issue1`，先跑通前三章真实开局试玩（`playtest_ch1_ch3_onboarding.tscn -- --test-save-dir=user://tmp_ch4_issue1 --mode=full-playtest`）生成真实的第四章解锁存档（炼气一层，位于青石村 Rev3 后山古祠 `(1377, 234)`），随后从游戏主菜单点击「再 续 仙 缘」读档，全程以真实 `InputMap`（`WASD` / `E` / `Esc`）与真实 UI 按钮走完闭环（总耗时 **29.85s**）：
+
+1. **青石村 Rev3 出村（去程）**
+   - 起点：古祠高台 `(1377, 234)` → 下石阶 → 东岸道路 → 过石桥 → 广场主路 → 村西传送门 `(56, 547)`（提示：`按 E 西行：往【临川城】`）→ 进入 `linchuan_city (930, 340)`。
+2. **临川城北上至青云坊市**
+   - 沿城内主街西行至十字街口再北上 → 北口传送门 `(517, 98)`（提示：`按 E 北上山道：往【青云坊市】`）→ 进入 `qingyun_market (512, 560)`。
+   - 此时任务追踪自动勾选「抵达【青云坊市】 (1/1)」。
+3. **坊市交付第四章并解锁第五章**
+   - 步行至 `master_wanbao`（万宝阁主·钱万钧，`(340, 250)`），按 `E` 交互并点击「交付」按钮。
+   - `mq_ch4_market` 标记完成，解锁 `mq_ch5_forest_clue`（第五章·山中机缘），任务奖励入账后碎灵石余额 `78`（7 下品 8 碎灵石）。
+   - 实机截图：`docs/screenshots/playtest_ch4_market/01_ch4_turnin_wanbao.png`。
+4. **坊市店铺交易验收（精确扣款与入包）**
+   - 在同一对话面板点击「交易灵物」打开 `青云坊市·万宝阁` 货架。
+   - 点击首行在售商品 `朱砂灵墨`（`cinnabar_ink`，单价 `8` 碎灵石）的「购入」按钮。
+   - 验证结果：灵石余额 `78 -> 70`（7 下品灵石，精确扣款 8 碎灵石），背包数量 `2 -> 3`（精确入包 +1）。
+   - 实机截图：`docs/screenshots/playtest_ch4_market/02_ch4_shop_buy_verified.png`。
+5. **原路返回青石村 Rev3（返程）**
+   - 坊市中央大道南下至南口 `(508, 590)`（提示：`按 E 南下：回【临川城】`）→ 进入 `linchuan_city (512, 120)`。
+   - 沿主街南下绕开悬赏皇榜，东行至东口 `(931, 336)`（提示：`按 E 东归：回【青石村】`）→ 返回 `qingshi_village`（Rev3），落点 `(68, 546)` 无碰撞阻塞（`unblocked=true`）。
+   - 实机截图：`docs/screenshots/playtest_ch4_market/03_ch4_returned_qingshi_rev3.png`。
+
+---
+
+## 三、实机测试结果汇总
+
+### 3.1 第四章专项实机测试（8/8 PASS）
+
+原始日志见 `docs/screenshots/playtest_ch4_market/playtest_ch4_log.txt`：
+
+| 序号 | 检查项 | 结果 | 实测数据 |
+|---|---|---|---|
+| 1 | `CH4_01_LOAD_CH4_SAVE` | PASS | `map=qingshi_village ver=rev3 pos=(1377, 234) active=["mq_ch4_market"]` |
+| 2 | `CH4_02_EXIT_QINGSHI_TO_LINCHUAN` | PASS | `map=linchuan_city pos=(930, 340)` |
+| 3 | `CH4_03_ENTER_QINGYUN_MARKET` | PASS | `map=qingyun_market pos=(512, 560)` |
+| 4 | `CH4_04_FIND_MASTER_WANBAO` | PASS | `pos=(340, 250)` |
+| 5 | `CH4_05_TURNIN_CH4_UNLOCK_CH5` | PASS | `completed=true active=["mq_ch5_forest_clue"] stones=78` |
+| 6 | `CH4_06_SHOP_BUY_DEDUCT_AND_BAG` | PASS | `item=cinnabar_ink price=8 stones=78->70 count=2->3` |
+| 7 | `CH4_07_RETURN_TO_LINCHUAN` | PASS | `map=linchuan_city pos=(512, 120)` |
+| 8 | `CH4_08_RETURNED_QINGSHI_REV3` | PASS | `map=qingshi_village ver=rev3 land=(68, 546) unblocked=true` |
+
+### 3.2 现有业务回归测试（45/45 PASS）
+
+- 命令：`Godot_v4.3-stable_win64_console.exe --headless --path . scenes/tests/test_runner.tscn`
+- 结果：**45 Passed / 0 Failed / 0 Skipped**，退出码 `0`。
+
+### 3.3 非阻塞视觉观察记录（留待后续 UI 优化，不属 Issue #1 范围）
+
+- `02_ch4_shop_buy_verified.png` 中万宝阁左侧货架列表的「购入」按钮在 1280×720 分辨率下右缘略被滚动容器裁剪（不影响点击和交易闭环，未在本轮越界改 UI）。
+
+---
+
+## 四、可复现运行方式
+
+```powershell
+$env:APPDATA = "D:\项目\游戏\.tools\godot\appdata"
+$godot = "D:\项目\游戏\.tools\godot\Godot_v4.3-stable_win64_console.exe"
+$proj = "D:\项目\游戏\fanchen-wenxian"
+
+# 1. 生成隔离第四章解锁存档
+& $godot --path $proj scenes/tests/playtest_ch1_ch3_onboarding.tscn -- --test-save-dir=user://tmp_ch4_issue1 --mode=full-playtest
+
+# 2. 运行第四章「坊市初行」全流程实机验收
+& $godot --path $proj scenes/tests/playtest_ch4_market_first_trip.tscn -- --test-save-dir=user://tmp_ch4_issue1
+
+# 3. 清理临时测试存档
+Remove-Item -Recurse -Force "D:\项目\游戏\.tools\godot\appdata\Godot\app_userdata\凡尘问仙\tmp_ch4_issue1" -ErrorAction SilentlyContinue
+```
