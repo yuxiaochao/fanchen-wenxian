@@ -85,6 +85,7 @@ func refresh_current_tab() -> void:
 		return
 	_rebuild_top_tabs()
 	for ch in body_host.get_children():
+		body_host.remove_child(ch)
 		ch.queue_free()
 
 	match current_tab:
@@ -456,162 +457,186 @@ func _build_techniques_view() -> void:
 # =====================================================================
 func _build_inventory_view() -> void:
 	if selected_inv_index >= InventorySystem.slots.size():
-		selected_inv_index = InventorySystem.slots.size() - 1
+		selected_inv_index = -1
+
+	var title_row := HBoxContainer.new()
+	var title := Label.new()
+	title.text = "储物法囊"
+	title.add_theme_font_size_override("font_size", 23)
+	title.add_theme_color_override("font_color", Color("f5dc9f"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_row.add_child(title)
+	title_row.add_child(UITheme.make_seal_label("灵石袋  %s" % InventorySystem.format_currency(), Color("263c37")))
+	body_host.add_child(title_row)
 
 	var split := HBoxContainer.new()
 	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	split.add_theme_constant_override("separation", 16)
+	split.add_theme_constant_override("separation", 12)
 	body_host.add_child(split)
 
-	# 左侧：角色装备立绘与三大法器槽
-	var left_p := PanelContainer.new()
-	left_p.custom_minimum_size = Vector2(310, 0)
-	left_p.add_theme_stylebox_override("panel", UITheme.make_xuan_panel_style())
-	var lv := VBoxContainer.new()
-	lv.add_theme_constant_override("separation", 10)
-	left_p.add_child(lv)
+	var outfit := _inventory_card(split, 202)
+	outfit.add_child(UITheme.make_section_caption("随身装配"))
+	var portrait_center := CenterContainer.new()
+	var portrait := TextureRect.new()
+	var path := "res://assets/portraits/player_cultivator.png" if GameState.get_realm_order() >= 1 else "res://assets/portraits/player_mortal.png"
+	if ResourceLoader.exists(path):
+		portrait.texture = load(path)
+	portrait.custom_minimum_size = Vector2(78, 78)
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait_center.add_child(portrait)
+	outfit.add_child(portrait_center)
 
-	var p_center := CenterContainer.new()
-	var p_rect := TextureRect.new()
-	var p_path := "res://assets/portraits/player_cultivator.png" if GameState.get_realm_order() >= 1 else "res://assets/portraits/player_mortal.png"
-	if ResourceLoader.exists(p_path):
-		p_rect.texture = load(p_path)
-	p_rect.custom_minimum_size = Vector2(92, 92)
-	p_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	p_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	p_center.add_child(p_rect)
-	lv.add_child(p_center)
-
-	var stat_l := Label.new()
-	stat_l.text = "攻击 %d   防御 %d   神识 %d\n气血 %d/%d   灵力 %d/%d" % [
+	var identity := _inventory_text(GameState.player_name, 16, Color("f4dfb0"))
+	identity.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	outfit.add_child(identity)
+	var stats := _inventory_text("攻击 %d · 防御 %d · 神识 %d\n气血 %d/%d · 灵力 %d/%d" % [
 		GameState.get_attack(), GameState.get_defense(), GameState.get_spirit_sense(),
 		GameState.hp, GameState.get_max_hp(), GameState.mp, GameState.get_max_mp()
-	]
-	stat_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	stat_l.add_theme_font_size_override("font_size", 13)
-	lv.add_child(stat_l)
+	], 12, Color("bdcdc6"))
+	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	outfit.add_child(stats)
+	outfit.add_child(HSeparator.new())
 
-	# 三大装备槽图标
-	var eq_hb := HBoxContainer.new()
-	eq_hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	eq_hb.add_theme_constant_override("separation", 14)
-	for sdef in [["weapon", "佩剑"], ["defense_artifact", "护身"], ["talisman", "灵符"]]:
-		var skey: String = sdef[0]
-		var stitle: String = sdef[1]
-		var iid: String = str(GameState.equipment.get(skey, ""))
-		var aff: Dictionary = GameState.equipment_affixes.get(skey, {})
-		var cell_vb := VBoxContainer.new()
-		var cap := Label.new()
-		cap.text = stitle
-		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		cap.add_theme_font_size_override("font_size", 12)
-		cell_vb.add_child(cap)
-		var slot_btn := UITheme.make_slot_button(iid, 1, aff, false, 58)
-		slot_btn.pressed.connect(func():
-			if iid == "":
-				return
-			if skey != "talisman":
-				if InventorySystem.add_item(iid, 1, aff):
-					GameState.equipment[skey] = ""
-					GameState.equipment_affixes[skey] = {}
-			else:
-				GameState.equipment["talisman"] = ""
+	for def in [["weapon", "兵刃"], ["defense_artifact", "护身"], ["talisman", "灵符"]]:
+		var slot: String = def[0]
+		var item_id := str(GameState.equipment.get(slot, ""))
+		var affixes: Dictionary = GameState.equipment_affixes.get(slot, {})
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		var equipped := UITheme.make_slot_button(item_id, 1, affixes, false, 40)
+		equipped.disabled = item_id.is_empty()
+		equipped.pressed.connect(func():
+			if slot == "talisman":
+				GameState.equipment[slot] = ""
+			elif InventorySystem.add_item(item_id, 1, affixes):
+				GameState.equipment[slot] = ""
+				GameState.equipment_affixes[slot] = {}
 			GameState.recalculate_and_clamp_vitals(false)
 			EventBus.equipment_changed.emit()
 			refresh_current_tab()
 		)
-		cell_vb.add_child(slot_btn)
-		eq_hb.add_child(cell_vb)
-	lv.add_child(eq_hb)
+		row.add_child(equipped)
+		var equip_name := "未装配" if item_id.is_empty() else str(DataManager.get_item(item_id).get("name", item_id))
+		var note := _inventory_text("%s\n%s" % [def[1], equip_name], 12, Color("d1c5a6"))
+		note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(note)
+		outfit.add_child(row)
 
-	var stone_l := Label.new()
-	stone_l.text = "随身灵石袋：\n%s" % InventorySystem.format_currency()
-	stone_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	stone_l.add_theme_font_size_override("font_size", 13)
-	stone_l.add_theme_color_override("font_color", Color(0.68, 0.90, 0.84))
-	lv.add_child(stone_l)
-	split.add_child(left_p)
-
-	# 右侧：6×6 品质边框物品网格 + 底部选中物品宣纸详览条
-	var right_vb := VBoxContainer.new()
-	right_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right_vb.add_theme_constant_override("separation", 10)
-	split.add_child(right_vb)
-
+	var slots := _inventory_card(split, 359, true)
+	slots.add_child(UITheme.make_section_caption("灵物  %02d / %d" % [InventorySystem.slots.size(), InventorySystem.MAX_SLOTS]))
 	var grid_scroll := ScrollContainer.new()
+	grid_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	grid_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var grid := GridContainer.new()
-	grid.columns = 8
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 8)
+	grid.columns = 6
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	grid.add_theme_constant_override("h_separation", 7)
+	grid.add_theme_constant_override("v_separation", 7)
 	grid_scroll.add_child(grid)
+	slots.add_child(grid_scroll)
 
 	for i in range(InventorySystem.MAX_SLOTS):
-		if i < InventorySystem.slots.size():
-			var s: Dictionary = InventorySystem.slots[i]
-			var btn := UITheme.make_slot_button(
-				str(s["item_id"]),
-				int(s["count"]),
-				s.get("meta", {}),
-				i == selected_inv_index,
-				58
-			)
-			var idx_copy: int = i
-			btn.pressed.connect(func():
-				AudioManager.play_sfx("ui_click")
-				selected_inv_index = idx_copy
-				refresh_current_tab()
-			)
-			grid.add_child(btn)
-		else:
-			var empty_btn := UITheme.make_slot_button("", 0, {}, false, 58)
-			empty_btn.disabled = true
-			grid.add_child(empty_btn)
-	right_vb.add_child(grid_scroll)
-
-	# 底部选中物品详情与使用操作条
-	var detail_p := PanelContainer.new()
-	detail_p.custom_minimum_size = Vector2(0, 108)
-	detail_p.add_theme_stylebox_override("panel", UITheme.make_xuan_panel_style())
-	var dhb := HBoxContainer.new()
-	dhb.add_theme_constant_override("separation", 12)
-	detail_p.add_child(dhb)
-
-	if selected_inv_index >= 0 and selected_inv_index < InventorySystem.slots.size():
-		var sel: Dictionary = InventorySystem.slots[selected_inv_index]
-		var iid: String = str(sel["item_id"])
-		var icfg := DataManager.get_item(iid)
-		var q_str: String = str(icfg.get("quality", "凡品"))
-		var dl := Label.new()
-		dl.text = "【%s】(%s) x%d\n%s\n来源：%s" % [
-			str(icfg.get("name", iid)), q_str, int(sel["count"]),
-			str(icfg.get("usage", "")), str(icfg.get("source", ""))
-		]
-		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		dl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		dl.add_theme_font_size_override("font_size", 13)
-		dl.add_theme_color_override("font_color", UITheme.get_quality_color(q_str).lightened(0.25))
-		dhb.add_child(dl)
-
-		var use_b := Button.new()
-		use_b.text = _get_item_action_verb(str(icfg.get("type", "")))
-		use_b.custom_minimum_size = Vector2(120, 42)
-		use_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var idx_u: int = selected_inv_index
-		use_b.pressed.connect(func():
-			InventorySystem.use_item(idx_u)
+		if i >= InventorySystem.slots.size():
+			var empty := UITheme.make_slot_button("", 0, {}, false, 48)
+			empty.disabled = true
+			grid.add_child(empty)
+			continue
+		var entry: Dictionary = InventorySystem.slots[i]
+		var slot_button := UITheme.make_slot_button(str(entry["item_id"]), int(entry["count"]), entry.get("meta", {}), i == selected_inv_index, 48)
+		slot_button.name = "InventorySlot%d" % i
+		slot_button.pressed.connect(func():
+			AudioManager.play_sfx("ui_click")
+			selected_inv_index = i
 			refresh_current_tab()
 		)
-		dhb.add_child(use_b)
+		grid.add_child(slot_button)
+
+	var detail := _inventory_card(split, 304)
+	detail.add_child(UITheme.make_section_caption("灵物详览"))
+	detail.add_child(HSeparator.new())
+	if selected_inv_index < 0:
+		detail.add_child(_inventory_text("请选择一件灵物", 17, Color("efdfbb")))
+		detail.add_child(_inventory_text("点击左侧格子，这里会显示它的用途、来源和可执行的操作。", 14, Color("aebeb5")))
+		return
+
+	var selected: Dictionary = InventorySystem.slots[selected_inv_index]
+	var item_id := str(selected["item_id"])
+	var cfg := DataManager.get_item(item_id)
+	var quality := str(cfg.get("quality", "凡品"))
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 10)
+	detail.add_child(head)
+	var icon := UITheme.make_slot_button(item_id, int(selected["count"]), selected.get("meta", {}), true, 54)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.add_child(icon)
+	var names := VBoxContainer.new()
+	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(names)
+	names.add_child(_inventory_text(str(cfg.get("name", item_id)), 19, Color("f5dc9f")))
+	names.add_child(_inventory_text("%s · 持有 %d" % [quality, int(selected["count"])], 13, UITheme.get_quality_color(quality).lightened(0.19)))
+
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	detail.add_child(scroll)
+	var info := VBoxContainer.new()
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.add_theme_constant_override("separation", 8)
+	scroll.add_child(info)
+	info.add_child(UITheme.make_section_caption("用途"))
+	info.add_child(_inventory_text(str(cfg.get("usage", "无额外说明")), 14, Color("e9dcc0")))
+	info.add_child(HSeparator.new())
+	info.add_child(UITheme.make_section_caption("来源"))
+	info.add_child(_inventory_text(str(cfg.get("source", "未知")), 13, Color("bacbc2")))
+	var meta: Dictionary = selected.get("meta", {})
+	if meta.has("summary"):
+		info.add_child(UITheme.make_section_caption("炼器词条"))
+		info.add_child(_inventory_text(str(meta["summary"]), 13, Color("e5cca1")))
+
+	var verb := _get_item_action_verb(str(cfg.get("type", "")), cfg.get("effects", {}))
+	if verb == "查看":
+		detail.add_child(_inventory_text("此物可查看详情，不能直接使用。", 12, Color("aebeb5")))
 	else:
-		var hint := Label.new()
-		hint.text = "点击上方储物袋中的灵物图标可查看详情、服用丹药、贴额参悟功法玉简或装配飞剑法器。"
-		hint.add_theme_font_size_override("font_size", 13)
-		dhb.add_child(hint)
-	right_vb.add_child(detail_p)
+		var item_index := selected_inv_index
+		var use := Button.new()
+		use.name = "InventoryUse"
+		use.text = verb
+		use.custom_minimum_size.y = 42
+		UITheme.style_primary_action(use)
+		use.pressed.connect(func():
+			InventorySystem.use_item(item_index)
+			if item_index >= InventorySystem.slots.size() or str(InventorySystem.slots[item_index]["item_id"]) != item_id:
+				selected_inv_index = -1
+			refresh_current_tab()
+		)
+		detail.add_child(use)
 
 
-func _get_item_action_verb(itype: String) -> String:
+func _inventory_card(parent: HBoxContainer, minimum: float, grow: bool = false) -> VBoxContainer:
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size.x = minimum
+	if grow:
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", UITheme.make_xuan_panel_style())
+	parent.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 9)
+	panel.add_child(box)
+	return box
+
+
+func _inventory_text(value: String, font_size: int, color: Color) -> Label:
+	var label := Label.new()
+	label.text = value
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	return label
+
+
+func _get_item_action_verb(itype: String, effects: Dictionary) -> String:
 	match itype:
 		"currency":
 			return "兑入灵石袋"
@@ -619,8 +644,11 @@ func _get_item_action_verb(itype: String) -> String:
 			return "贴额参悟"
 		"weapon", "defense_artifact", "talisman":
 			return "装配法器"
-		"pill", "herb", "spirit_herb", "manual_fragment":
-			return "服用 / 炼化"
+	if effects.has("cultivation_exp"):
+		return "炼化灵物" if itype != "pill" else "服用丹药"
+	for key in ["heal_hp", "heal_mp", "perm_spirit_sense", "breakthrough_buff", "cure_weakness"]:
+		if effects.has(key):
+			return "服用丹药" if itype == "pill" else "服用灵物"
 	return "查看"
 
 

@@ -16,6 +16,7 @@ var _current_shop_title: String = ""
 
 var _dlg_portrait: TextureRect
 var _dlg_header: Label
+var _dlg_title: Label
 var _dlg_meta: Label
 var _dlg_body: Label
 var _dlg_actions: VBoxContainer
@@ -72,63 +73,102 @@ func _open_only(target: Control) -> void:
 # =====================================================================
 func _build_dialogue_panel() -> void:
 	dialogue_panel = PanelContainer.new()
-	dialogue_panel.anchor_left = 0.5
-	dialogue_panel.anchor_right = 0.5
-	dialogue_panel.anchor_top = 0.5
-	dialogue_panel.anchor_bottom = 0.5
-	dialogue_panel.offset_left = -350
-	dialogue_panel.offset_right = 350
-	dialogue_panel.offset_top = -235
-	dialogue_panel.offset_bottom = 235
+	dialogue_panel.set_anchors_preset(Control.PRESET_CENTER)
+	dialogue_panel.offset_left = -442
+	dialogue_panel.offset_right = 442
+	dialogue_panel.offset_top = -176
+	dialogue_panel.offset_bottom = 248
 	add_child(dialogue_panel)
 
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
-	dialogue_panel.add_child(vb)
+	var split := HBoxContainer.new()
+	split.add_theme_constant_override("separation", 16)
+	dialogue_panel.add_child(split)
 
-	var top_profile := HBoxContainer.new()
-	top_profile.add_theme_constant_override("separation", 12)
-	vb.add_child(top_profile)
+	var identity := PanelContainer.new()
+	identity.custom_minimum_size.x = 184
+	identity.add_theme_stylebox_override("panel", UITheme.make_xuan_panel_style())
+	split.add_child(identity)
+	var profile := VBoxContainer.new()
+	profile.add_theme_constant_override("separation", 8)
+	identity.add_child(profile)
+	profile.add_child(UITheme.make_section_caption("人物小传"))
 
-	var p_frame := PanelContainer.new()
-	p_frame.custom_minimum_size = Vector2(84, 84)
+	var center := CenterContainer.new()
+	profile.add_child(center)
+	var frame := PanelContainer.new()
+	frame.add_theme_stylebox_override("panel", UITheme.make_ink_panel_style())
+	center.add_child(frame)
 	_dlg_portrait = TextureRect.new()
-	_dlg_portrait.custom_minimum_size = Vector2(68, 68)
+	_dlg_portrait.custom_minimum_size = Vector2(110, 110)
 	_dlg_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_dlg_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	p_frame.add_child(_dlg_portrait)
-	top_profile.add_child(p_frame)
-
-	var meta_vb := VBoxContainer.new()
-	meta_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	meta_vb.add_theme_constant_override("separation", 4)
-	top_profile.add_child(meta_vb)
+	frame.add_child(_dlg_portrait)
 
 	_dlg_header = Label.new()
-	_dlg_header.add_theme_font_size_override("font_size", 20)
-	_dlg_header.add_theme_color_override("font_color", Color(0.98, 0.88, 0.56))
-	meta_vb.add_child(_dlg_header)
+	_dlg_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_dlg_header.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_dlg_header.add_theme_font_size_override("font_size", 23)
+	_dlg_header.add_theme_color_override("font_color", Color("f5dc9f"))
+	profile.add_child(_dlg_header)
+
+	_dlg_title = Label.new()
+	_dlg_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_dlg_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_dlg_title.add_theme_font_size_override("font_size", 13)
+	_dlg_title.add_theme_color_override("font_color", Color("a4c4bc"))
+	profile.add_child(_dlg_title)
+	profile.add_child(HSeparator.new())
 
 	_dlg_meta = Label.new()
+	_dlg_meta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_dlg_meta.add_theme_font_size_override("font_size", 12)
-	_dlg_meta.add_theme_color_override("font_color", Color(0.66, 0.90, 0.88))
-	meta_vb.add_child(_dlg_meta)
+	_dlg_meta.add_theme_color_override("font_color", Color("bbcdc5"))
+	profile.add_child(_dlg_meta)
 
-	var body_box := PanelContainer.new()
-	body_box.custom_minimum_size = Vector2(0, 110)
+	var content := VBoxContainer.new()
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.add_theme_constant_override("separation", 9)
+	split.add_child(content)
+	content.add_child(UITheme.make_section_caption("交谈"))
+
+	var paper := PanelContainer.new()
+	paper.custom_minimum_size.y = 116
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("d8c5a0")
+	style.border_color = Color("9a744e")
+	style.set_border_width_all(1)
+	style.border_width_left = 4
+	style.set_content_margin_all(15)
+	paper.add_theme_stylebox_override("panel", style)
+	content.add_child(paper)
+
+	var speech_scroll := ScrollContainer.new()
+	speech_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	paper.add_child(speech_scroll)
 	_dlg_body = Label.new()
+	_dlg_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_dlg_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_dlg_body.add_theme_font_size_override("font_size", 15)
-	body_box.add_child(_dlg_body)
-	vb.add_child(body_box)
+	_dlg_body.add_theme_font_size_override("font_size", 18)
+	_dlg_body.add_theme_constant_override("line_spacing", 6)
+	_dlg_body.add_theme_color_override("font_color", Color("30231a"))
+	speech_scroll.add_child(_dlg_body)
 
+	content.add_child(UITheme.make_section_caption("回 应"))
 	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_dlg_actions = VBoxContainer.new()
 	_dlg_actions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_dlg_actions.add_theme_constant_override("separation", 6)
 	scroll.add_child(_dlg_actions)
-	vb.add_child(scroll)
+	content.add_child(scroll)
+
+	var close_btn := Button.new()
+	close_btn.text = "拱手告辞 [Esc]"
+	close_btn.custom_minimum_size.y = 34
+	close_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
+	close_btn.pressed.connect(close_all)
+	content.add_child(close_btn)
 
 
 func open_dialogue(npc_cfg: Dictionary) -> void:
@@ -143,22 +183,19 @@ func _refresh_dialogue_content(speech_text: String) -> void:
 	var fac_name: String = DataManager.factions.get(fac_id, {}).get("name", "散修")
 	var aff := int(GameState.npc_affinities.get(npc_id, 15))
 
-	var port_path: String = str(_current_npc.get("portrait", ""))
-	if _dlg_portrait != null and port_path != "" and ResourceLoader.exists(port_path):
-		_dlg_portrait.texture = load(port_path)
-
-	_dlg_header.text = "%s  —  %s" % [_current_npc.get("name", ""), _current_npc.get("title", "")]
-	_dlg_meta.text = "修为：%s  |  灵根：%s  |  势力：%s  |  性格：%s  |  好感度：%d\n当前目标：%s" % [
-		_current_npc.get("realm", "凡人"),
-		_current_npc.get("spirit_root", "未知"),
-		fac_name,
-		_current_npc.get("personality", "平和"),
-		aff,
-		_current_npc.get("current_goal", "")
+	var port_path: String = _current_npc.get("portrait", "")
+	_dlg_portrait.texture = load(port_path) if not port_path.is_empty() and ResourceLoader.exists(port_path) else null
+	_dlg_header.text = str(_current_npc.get("name", ""))
+	_dlg_title.text = str(_current_npc.get("title", ""))
+	_dlg_meta.text = "%s · %s\n灵根 %s · 好感 %d\n%s\n\n当前目标\n%s" % [
+		_current_npc.get("realm", "凡人"), fac_name,
+		_current_npc.get("spirit_root", "未知"), aff,
+		_current_npc.get("personality", "平和"), _current_npc.get("current_goal", "静候机缘")
 	]
-	_dlg_body.text = "「%s」" % speech_text
+	_dlg_body.text = speech_text
 
 	for ch in _dlg_actions.get_children():
+		_dlg_actions.remove_child(ch)
 		ch.queue_free()
 
 	# 1) 可交付任务按钮（支持多结局分支按钮）
@@ -172,7 +209,7 @@ func _refresh_dialogue_content(speech_text: String) -> void:
 				var res := QuestSystem.complete_quest(qid)
 				_refresh_dialogue_content(res["msg"])
 			)
-			_dlg_actions.add_child(btn)
+			_add_dialogue_action(btn, true)
 		else:
 			for choice in choices:
 				var cbtn := Button.new()
@@ -182,7 +219,7 @@ func _refresh_dialogue_content(speech_text: String) -> void:
 					var res := QuestSystem.complete_quest(qid, cid)
 					_refresh_dialogue_content(res["msg"])
 				)
-				_dlg_actions.add_child(cbtn)
+				_add_dialogue_action(cbtn, true)
 
 	# 2) 可接取支线/隐藏任务
 	for qid in QuestSystem.get_available_quests_for_npc(npc_id):
@@ -193,7 +230,7 @@ func _refresh_dialogue_content(speech_text: String) -> void:
 			QuestSystem.start_quest(qid)
 			_refresh_dialogue_content(q.get("description", "有劳小友了！"))
 		)
-		_dlg_actions.add_child(abtn)
+		_add_dialogue_action(abtn, true)
 
 	# 3) 商铺交易入口
 	var shop_id: String = _current_npc.get("shop_id", "")
@@ -204,7 +241,7 @@ func _refresh_dialogue_content(speech_text: String) -> void:
 			AudioManager.play_sfx("ui_click")
 			open_shop(shop_id, _current_npc.get("name", "掌柜"))
 		)
-		_dlg_actions.add_child(sbtn)
+		_add_dialogue_action(sbtn, _dlg_actions.get_child_count() == 0)
 
 	# 4) 赠礼提升好感度互动
 	var gift_btn := Button.new()
@@ -217,12 +254,17 @@ func _refresh_dialogue_content(speech_text: String) -> void:
 		else:
 			_refresh_dialogue_content("道友囊中羞涩，心意领了便是，留着灵石修行要紧。")
 	)
-	_dlg_actions.add_child(gift_btn)
+	_add_dialogue_action(gift_btn, false)
 
-	var close_btn := Button.new()
-	close_btn.text = "拱手告辞 [Esc]"
-	close_btn.pressed.connect(close_all)
-	_dlg_actions.add_child(close_btn)
+
+func _add_dialogue_action(button: Button, primary: bool) -> void:
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	button.tooltip_text = button.text
+	button.custom_minimum_size.y = 38
+	if primary:
+		UITheme.style_primary_action(button)
+	_dlg_actions.add_child(button)
 
 
 # =====================================================================

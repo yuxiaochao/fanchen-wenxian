@@ -151,6 +151,32 @@ static func make_seal_label(text_val: String, bg_col: Color = Color(0.56, 0.22, 
 	return p
 
 
+static func make_section_caption(value: String) -> Label:
+	var label := Label.new()
+	label.text = value
+	label.add_theme_font_size_override("font_size", 14)
+	label.add_theme_color_override("font_color", Color("cfaa66"))
+	return label
+
+
+static func style_primary_action(button: Button) -> void:
+	var base := StyleBoxFlat.new()
+	base.bg_color = Color("223c35")
+	base.border_color = Color("b08c4f")
+	base.set_border_width_all(1)
+	base.border_width_left = 3
+	base.set_corner_radius_all(3)
+	base.set_content_margin_all(9)
+	button.add_theme_stylebox_override("normal", base)
+	var hover := base.duplicate() as StyleBoxFlat
+	hover.bg_color = Color("335447")
+	hover.border_color = Color("edcb86")
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", hover)
+	button.add_theme_color_override("font_color", Color("f7e4ad"))
+	button.add_theme_color_override("font_hover_color", Color("fff1cb"))
+
+
 static func get_xianxia_theme() -> Theme:
 	if _cached_theme != null:
 		return _cached_theme
