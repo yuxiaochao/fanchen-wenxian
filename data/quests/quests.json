@@ -100,10 +100,10 @@
       "auto_start": false,
       "giver_npc": "master_wanbao",
       "turn_in_npc": "master_wanbao",
-      "description": "传闻血煞门劫修潜入【落霞森林】搜寻太虚古修遗迹。前往落霞森林采集灵草历练，并从劫修或遗迹石匣中夺取【古修洞府残图】。",
+      "description": "从【青云坊市】东侧山径进入【落霞森林】。凝露灵草分别长在溪西和石桥东南；过林中石桥往东北，可在遗迹的古旧宝箱找到【古修洞府残图】，也可从劫修身上取得。集齐后经树林北口回万宝阁，向钱万钧复命。",
       "objectives": [
-        {"type": "collect", "target": "ninglu_herb", "count": 2, "label": "采集凝露灵草 (2株)"},
-        {"type": "collect", "target": "cave_map_fragment", "count": 1, "label": "获取【古修洞府残图】"}
+        {"type": "collect", "target": "ninglu_herb", "count": 2, "label": "从坊市东侧入林，采两株凝露灵草"},
+        {"type": "collect", "target": "cave_map_fragment", "count": 1, "label": "到林东北遗迹寻宝箱，或从劫修取得残图"}
       ],
       "rewards": {
         "items": [
