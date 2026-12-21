@@ -49,7 +49,12 @@ func _verify_isolated_save_dir() -> bool:
 		print("[GUARD] 拒绝运行回归测试：SaveManager.active_save_dir ('%s') 与请求临时目录 ('%s') 不一致，已立即中止。" % [SaveManager.active_save_dir, requested_dir])
 		return false
 
-	print("[GUARD] 独立测试存档目录校验通过: %s" % SaveManager.active_save_dir)
+	if SaveManager.test_save_dir_existed_before_init or not SaveManager.test_save_dir_created_by_run:
+		push_error("[GUARD] 拒绝运行回归测试：目标存档目录 '%s' 在本次运行前已存在（回归测试仅允许使用本次运行新建的全新专用目录），已立即中止（未写入、未覆盖、未清理任何存档）。" % SaveManager.active_save_dir)
+		print("[GUARD] 拒绝运行回归测试：目标存档目录 '%s' 在本次运行前已存在（回归测试仅允许使用本次运行新建的全新专用目录），已立即中止（未写入、未覆盖、未清理任何存档）。" % SaveManager.active_save_dir)
+		return false
+
+	print("[GUARD] 独立新建测试存档目录校验通过: %s" % SaveManager.active_save_dir)
 	return true
 
 

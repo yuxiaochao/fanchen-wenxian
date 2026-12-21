@@ -13,7 +13,8 @@
 | 文件 | 改动内容 | 原因 |
 |---|---|---|
 | `data/quests/quests.json` | 将 `mq_ch4_market` 目标 0 追踪文案从 `抵达修仙交易地【青云坊市】` 改为 `经村西临川城北上（或村东落霞森林）抵达【青云坊市】` | 新人解锁第四章时仅看到“抵达【青云坊市】”，缺乏出村方向指引，易在青石村内迷路。修改后玩家可明确沿既有路线西行经临川城北上（或东行经落霞森林）前往坊市。 |
-| `tests/test_runner.gd` | 在所有测试与存档清理执行前新增 `_verify_isolated_save_dir()` 强校验：缺少 `--test-save-dir=<独立临时目录>` 或解析到正式/受保护存档目录时，立即以退出码 `2` 拒绝执行 | 防止回归测试误删或覆盖玩家正式存档目录中的 `0–3` 号槽与 `.bak` 备份文件。 |
+| `scripts/save/save_manager.gd` | 在 `--test-save-dir=` 创建目录之前先检查目标路径是否已存在，记录 `test_save_dir_existed_before_init` 与 `test_save_dir_created_by_run`；已存在时不重复创建也不改动内部文件 | 让回归测试能够在 `SaveManager` 创建目录前准确识别已有目录，杜绝接管任何既有存档目录。 |
+| `tests/test_runner.gd` | 在所有测试与存档清理执行前新增 `_verify_isolated_save_dir()` 强校验：缺少 `--test-save-dir=<独立临时目录>`、解析到正式/受保护存档目录、或目标目录在本次运行前已存在时，立即以退出码 `2` 拒绝执行 | 确保回归测试仅使用本次运行新建的专用目录，绝不写入、覆盖或清理正式存档或任何已有自定义目录中的存档与 `.bak`。 |
 
 ---
 
@@ -61,17 +62,19 @@
 
 ### 3.2 现有业务回归测试与存档隔离保护（45/45 PASS）
 
-- **回归入口**：`res://tests/test_scene.tscn`（已在 `tests/test_runner.gd` 所有测试前加入独立存档目录保护 `_verify_isolated_save_dir()`：缺少 `--test-save-dir=<独立临时目录>` 或解析到正式/受保护存档目录时，立即以退出码 `2` 中止，不写入也不清理任何存档）。
-- **验证路径 1（临时 `APPDATA` + 哨兵正式存档，拒绝路径）**：
-  - 不带参数：`& $godot --headless --path $proj res://tests/test_scene.tscn` → 退出码 `2`，哨兵存档 `saves/save_slot_0.json` 完好无损。
-  - 传入正式目录：`-- --test-save-dir=user://saves` → 退出码 `2`，哨兵存档 `saves/save_slot_0.json` 完好无损。
-- **验证路径 2（独立临时目录，完整回归）**：
+- **回归入口**：`res://tests/test_scene.tscn`（`SaveManager` 在创建目录前检查 `--test-save-dir` 是否已存在；`tests/test_runner.gd` 仅允许本次运行新建的全新专用目录，缺少参数、命中正式/受保护目录或目标目录已存在时均以退出码 `2` 中止，不写入、不覆盖、不清理任何存档）。
+- **验证路径 1（临时 `APPDATA` + 哨兵正式存档 `saves/save_slot_0.json`）**：
+  - 不带参数：`& $godot --headless --path $proj res://tests/test_scene.tscn` → 退出码 `2`，哨兵存档 SHA-256 不变。
+  - 传入正式目录：`-- --test-save-dir=user://saves` → 退出码 `2`，哨兵存档 SHA-256 不变。
+- **验证路径 2（已有自定义目录 `user://existing_custom_saves`，内含 `save_slot_1.json` 与 `save_slot_1.json.bak`）**：
+  - 传入已有目录：`-- --test-save-dir=user://existing_custom_saves` → 退出码 `2`，两份模拟文件 SHA-256 逐字节不变。
+- **验证路径 3（尚不存在的全新专用目录，完整回归）**：
   - 命令：
     ```powershell
     $saveDir = "user://tmp_ch4_regression_$([guid]::NewGuid().ToString('N'))"
     & $godot --headless --path $proj res://tests/test_scene.tscn -- "--test-save-dir=$saveDir"
     ```
-  - 结果：**45 Passed / 0 Failed / 0 Skipped**，退出码 `0`，哨兵正式存档完好无损。
+  - 结果：本次运行新建目录后跑完 **45 Passed / 0 Failed / 0 Skipped**，退出码 `0`，哨兵正式存档 SHA-256 不变。
 
 ### 3.3 1280×720「购入」按钮真实鼠标点击核查（非阻塞，本轮不改 UI）
 
